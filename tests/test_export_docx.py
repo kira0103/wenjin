@@ -47,23 +47,24 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('待核', document)
 
     def test_unmapped_pua_becomes_box_and_is_listed(self):
-        content = CONTENT + '　　附考\uedab。\r\n'
+        content = CONTENT + '　　附考\ue7e8。\r\n'
         data, warnings = export_docx.build(content, '前集第一卷', '合璧事類備要_点校', include_unresolved_list=True)
         self.assertEqual(warnings['pua'], 1)
         self.assertEqual(warnings['mapped'], 1)
-        self.assertEqual(warnings['unresolved'][0]['codepoint'], 'U+EDAB')
+        self.assertEqual(warnings['unresolved'][0]['codepoint'], 'U+E7E8')
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             document = archive.read('word/document.xml').decode('utf-8')
         self.assertIn('□', document)
-        self.assertNotIn('\uedab', document)
+        self.assertNotIn('\ue7e8', document)
         self.assertIn('未能自动还原', document)
-        self.assertIn('U+EDAB', document)
+        self.assertIn('U+E7E8', document)
 
     def test_pua_mapping_data_covers_known_codes(self):
         entries = export_docx.pua_entries()
         self.assertEqual(entries['EA20']['char'], '𤣥')
         self.assertEqual(entries['EA5B']['char'], '𫝊')
-        self.assertIn('description', entries['EDAB'])
+        self.assertEqual(entries['EDAB']['char'], '絃')
+        self.assertIn('description', entries['E7E8'])
 
     def test_book_title_uses_project_not_first_quoted_source(self):
         content = ('　　別集第七十一卷\r\n　　宋　謝維新　撰\r\n　　事類\r\n'
@@ -200,7 +201,7 @@ class ApiTests(unittest.TestCase):
 
     def test_batch_export_writes_unresolved_list(self):
         timestamp = service.utc_now()
-        content = CONTENT + '　　附考\uedab。\r\n'
+        content = CONTENT + '　　附考\ue7e8。\r\n'
         with service.connection() as db:
             db.execute(
                 "INSERT INTO research_units(id,project_id,kind,title,volume,category,material_id,page_from,page_to,location_label,original_text,content,notes_json,status,revision,created_at,updated_at) "
@@ -216,7 +217,7 @@ class ApiTests(unittest.TestCase):
             names = bundle.namelist()
             self.assertIn('_私用区待人工处理清单.txt', names)
             report = bundle.read('_私用区待人工处理清单.txt').decode('utf-8')
-        self.assertIn('U+EDAB', report)
+        self.assertIn('U+E7E8', report)
         self.assertIn('待人工处理：1 处', report)
 
 
