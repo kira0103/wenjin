@@ -1,0 +1,3941 @@
+{
+ "label": "原最佳自动稿",
+ "reference_chars": 2375,
+ "output_chars": 2284,
+ "edits": 257,
+ "substitutions": 136,
+ "missing": 106,
+ "extra": 15,
+ "character_types": 169,
+ "pair_types": 211,
+ "type_error_rate": 0.0711578947368421,
+ "per_occurrence_CER": 0.10821052631578948,
+ "pairs": [
+  {
+   "op": "S",
+   "ref": "于",
+   "out": "於",
+   "count": 5
+  },
+  {
+   "op": "S",
+   "ref": "決",
+   "out": "决",
+   "count": 5
+  },
+  {
+   "op": "S",
+   "ref": "已",
+   "out": "巳",
+   "count": 4
+  },
+  {
+   "op": "D",
+   "ref": "事",
+   "out": "",
+   "count": 4
+  },
+  {
+   "op": "D",
+   "ref": "疑",
+   "out": "",
+   "count": 4
+  },
+  {
+   "op": "D",
+   "ref": "不",
+   "out": "",
+   "count": 3
+  },
+  {
+   "op": "D",
+   "ref": "決",
+   "out": "",
+   "count": 3
+  },
+  {
+   "op": "D",
+   "ref": "續",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "集",
+   "out": "卷",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "卷",
+   "out": "之",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "事",
+   "out": "性",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "有",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "臯",
+   "out": "皐",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "注",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "後",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "覺",
+   "out": "竟",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "覺",
+   "out": "一",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "穰",
+   "out": "稼",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "已",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "薪",
+   "out": "新",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "幼",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "婦",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "臼",
+   "out": "曰",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "吾",
+   "out": "朕",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "嘗",
+   "out": "甞",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "卜",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "意",
+   "out": "",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "鈇",
+   "out": "缺",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "説",
+   "out": "說",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "船",
+   "out": "舡",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "逺",
+   "out": "遠",
+   "count": 2
+  },
+  {
+   "op": "S",
+   "ref": "學",
+   "out": "斈",
+   "count": 2
+  },
+  {
+   "op": "D",
+   "ref": "宋",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "謝",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "維",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "新",
+   "out": "續",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "撰",
+   "out": "集",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "幾",
+   "out": "殘",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "母",
+   "out": "毋",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "遲",
+   "out": "二",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "晝",
+   "out": "書",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "二",
+   "out": "四",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "悔",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "敏",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "趑",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "趄",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "臯",
+   "out": "皇",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "緩",
+   "out": "國",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "臯",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "緩",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "知",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "荅",
+   "out": "吞",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "需",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "疑",
+   "out": "雪",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "佩",
+   "out": "禍",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "弦",
+   "out": "絃",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "佩",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "弦",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "圖",
+   "out": "圗",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "噬",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "嚌",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "拾",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "瀋",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "瀋",
+   "out": "潘",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "備",
+   "out": "俻",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "晚",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "成",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "進",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "宿",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "諾",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "語",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "覺",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "後",
+   "out": "竟",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "困",
+   "out": "1",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "知",
+   "out": "人",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "記",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "狷",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "者",
+   "out": "語",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "語",
+   "out": "孟",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "穰",
+   "out": "稷",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "客",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "見",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "遲",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "史",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "記",
+   "out": "巳",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "及",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "宜",
+   "out": "冝",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "無",
+   "out": "死",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "滅",
+   "out": "威",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "有",
+   "out": "佇",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "薪",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "嘿",
+   "out": "喁",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "應",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "錄",
+   "out": "録",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "嚮",
+   "out": "鄉",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "正",
+   "out": "止",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "焦",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "頭",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "爛",
+   "out": "後",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "額",
+   "out": "漢",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "漢",
+   "out": "文",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "修",
+   "out": "脩",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "黄",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "絹",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "孫",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "韲",
+   "out": "墾",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "之",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "令",
+   "out": "今",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "字",
+   "out": "子",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "韲",
+   "out": "蠡",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "無",
+   "out": "光",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "達",
+   "out": "逹",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "葢",
+   "out": "蓋",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "驊",
+   "out": "驩",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "戀",
+   "out": "慤",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "黙",
+   "out": "異",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "一",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "卷",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "十",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "迃",
+   "out": "十",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "回",
+   "out": "一",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "蓄",
+   "out": "蓋",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "敗",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "謀",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "害",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "卜",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "決",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "從",
+   "out": "以",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "龜",
+   "out": "疑",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "筮",
+   "out": "龜",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "以",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "龍",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "戰",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "野",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "豕",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "負",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "塗",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "脱",
+   "out": "脫",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "竊",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "鈇",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "俄",
+   "out": "伐",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "久",
+   "out": "乆",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "𫎇",
+   "out": "蒙",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "既",
+   "out": "旣",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "廰",
+   "out": "廳",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "弓",
+   "out": "方",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "荅",
+   "out": "答",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "沈",
+   "out": "沉",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "疴",
+   "out": "痾",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "晉",
+   "out": "普",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "三",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "三",
+   "out": "一",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "告",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "投",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "杼",
+   "out": "一",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "牆",
+   "out": "墻",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "三",
+   "out": "二",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "鑑",
+   "out": "監",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "毛",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "遂",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "按",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "劒",
+   "out": "决",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "云",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "云",
+   "out": "玉",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "上",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "厮",
+   "out": "廝",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "乗",
+   "out": "衆",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "成",
+   "out": "誠",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "局",
+   "out": "跼",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "孟",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "賁",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "狐",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "敞",
+   "out": "二",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "已",
+   "out": "之",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "楊",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "敞",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "與",
+   "out": "類",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "代",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "王",
+   "out": "與",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "髙",
+   "out": "高",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "太",
+   "out": "大",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "新",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "喋",
+   "out": "蹀",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "猶",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "豫",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "啟",
+   "out": "啓",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "寶",
+   "out": "寳",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "腰",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "寶",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "傳",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "郎",
+   "out": "即",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "明",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "珠",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "暗",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "學",
+   "out": "豕",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "幼",
+   "out": "幻",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "愛",
+   "out": "爰",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "恥",
+   "out": "耻",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "者",
+   "out": "己",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "已",
+   "out": "己",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "明",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "當",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "千",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "里",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "公",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "篇",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "掇",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "D",
+   "ref": "蜂",
+   "out": "",
+   "count": 1
+  },
+  {
+   "op": "S",
+   "ref": "顔",
+   "out": "頗",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "續",
+   "count": 1
+  },
+  {
+   "op": "I",
+   "ref": "",
+   "out": "集",
+   "count": 1
+  }
+ ],
+ "grouped": {
+  "決": [
+   {
+    "op": "S",
+    "reference": "決",
+    "output": "决",
+    "reference_position": 972,
+    "page": 2,
+    "page_offset": 484,
+    "context": "而莫知所當決利與害相持"
+   },
+   {
+    "op": "I",
+    "reference": "",
+    "output": "決",
+    "reference_position": 1050,
+    "page": 3,
+    "page_offset": 45,
+    "context": "及卜筮汝則從龜從筮從卿"
+   },
+   {
+    "op": "D",
+    "reference": "決",
+    "output": "",
+    "reference_position": 1068,
+    "page": 3,
+    "page_offset": 63,
+    "context": "謂大同書卜決卜以決疑不"
+   },
+   {
+    "op": "D",
+    "reference": "決",
+    "output": "",
+    "reference_position": 1071,
+    "page": 3,
+    "page_offset": 63,
+    "context": "書卜決卜以決疑不疑何卜"
+   },
+   {
+    "op": "D",
+    "reference": "決",
+    "output": "",
+    "reference_position": 1504,
+    "page": 3,
+    "page_offset": 482,
+    "context": "而言日中不決毛遂按劒歴"
+   },
+   {
+    "op": "S",
+    "reference": "決",
+    "output": "决",
+    "reference_position": 1525,
+    "page": 3,
+    "page_offset": 499,
+    "context": "利害兩言而決耳今日中不"
+   },
+   {
+    "op": "S",
+    "reference": "決",
+    "output": "决",
+    "reference_position": 1531,
+    "page": 3,
+    "page_offset": 505,
+    "context": "耳今日中不決何也云云楚"
+   },
+   {
+    "op": "S",
+    "reference": "決",
+    "output": "决",
+    "reference_position": 1581,
+    "page": 3,
+    "page_offset": 553,
+    "context": "計成知之而決不敢行者百"
+   },
+   {
+    "op": "S",
+    "reference": "決",
+    "output": "决",
+    "reference_position": 1725,
+    "page": 4,
+    "page_offset": 136,
+    "context": "疾應猶與無決先事誅矣楊"
+   }
+  ],
+  "已": [
+   {
+    "op": "S",
+    "reference": "已",
+    "output": "巳",
+    "reference_position": 112,
+    "page": 1,
+    "page_offset": 108,
+    "context": "揆諸理焉而已若是者又何"
+   },
+   {
+    "op": "D",
+    "reference": "已",
+    "output": "",
+    "reference_position": 421,
+    "page": 1,
+    "page_offset": 387,
+    "context": "車中無客乃已史記不及事"
+   },
+   {
+    "op": "S",
+    "reference": "已",
+    "output": "巳",
+    "reference_position": 1702,
+    "page": 4,
+    "page_offset": 113,
+    "context": "背徒唯唯而已敞夫人謂敞"
+   },
+   {
+    "op": "S",
+    "reference": "已",
+    "output": "之",
+    "reference_position": 1715,
+    "page": 4,
+    "page_offset": 126,
+    "context": "國大事今議已定君侯不疾"
+   },
+   {
+    "op": "S",
+    "reference": "已",
+    "output": "巳",
+    "reference_position": 1791,
+    "page": 4,
+    "page_offset": 198,
+    "context": "太后威耳今已誅諸吕喋血"
+   },
+   {
+    "op": "S",
+    "reference": "已",
+    "output": "巳",
+    "reference_position": 1973,
+    "page": 4,
+    "page_offset": 375,
+    "context": "其同舍郎金已而同舍郎覺"
+   },
+   {
+    "op": "D",
+    "reference": "已",
+    "output": "",
+    "reference_position": 2311,
+    "page": 5,
+    "page_offset": 116,
+    "context": "叔通書公於已者公於人未"
+   },
+   {
+    "op": "S",
+    "reference": "已",
+    "output": "己",
+    "reference_position": 2321,
+    "page": 5,
+    "page_offset": 125,
+    "context": "未有不公於已而能公於人"
+   }
+  ],
+  "事": [
+   {
+    "op": "S",
+    "reference": "事",
+    "output": "性",
+    "reference_position": 25,
+    "page": 1,
+    "page_offset": 21,
+    "context": "性行門遲鈍事理發揮遲者"
+   },
+   {
+    "op": "D",
+    "reference": "事",
+    "output": "",
+    "reference_position": 208,
+    "page": 1,
+    "page_offset": 196,
+    "context": "注需疑則害事佩弦董安于"
+   },
+   {
+    "op": "D",
+    "reference": "事",
+    "output": "",
+    "reference_position": 387,
+    "page": 1,
+    "page_offset": 355,
+    "context": "侯智士而見事遲嚮疑車中"
+   },
+   {
+    "op": "D",
+    "reference": "事",
+    "output": "",
+    "reference_position": 435,
+    "page": 1,
+    "page_offset": 397,
+    "context": "號遲頓不及事本傳焦頭爛"
+   },
+   {
+    "op": "S",
+    "reference": "事",
+    "output": "性",
+    "reference_position": 869,
+    "page": 2,
+    "page_offset": 381,
+    "context": "遲后山疑惑事理發揮疑生"
+   },
+   {
+    "op": "D",
+    "reference": "事",
+    "output": "",
+    "reference_position": 1023,
+    "page": 3,
+    "page_offset": 18,
+    "context": "注需疑則害事左筮從汝則"
+   }
+  ],
+  "于": [
+   {
+    "op": "S",
+    "reference": "于",
+    "output": "於",
+    "reference_position": 875,
+    "page": 2,
+    "page_offset": 387,
+    "context": "理發揮疑生于不明古之君"
+   },
+   {
+    "op": "S",
+    "reference": "于",
+    "output": "於",
+    "reference_position": 889,
+    "page": 2,
+    "page_offset": 401,
+    "context": "取決於理當于理者行之不"
+   },
+   {
+    "op": "S",
+    "reference": "于",
+    "output": "於",
+    "reference_position": 896,
+    "page": 2,
+    "page_offset": 408,
+    "context": "者行之不合于理者不之行"
+   },
+   {
+    "op": "S",
+    "reference": "于",
+    "output": "於",
+    "reference_position": 933,
+    "page": 2,
+    "page_offset": 445,
+    "context": "非其據顛倒于醉來夢往之"
+   },
+   {
+    "op": "S",
+    "reference": "于",
+    "output": "於",
+    "reference_position": 1261,
+    "page": 3,
+    "page_offset": 242,
+    "context": "影也復置酒于前處謂曰酒"
+   }
+  ],
+  "疑": [
+   {
+    "op": "S",
+    "reference": "疑",
+    "output": "雪",
+    "reference_position": 205,
+    "page": 1,
+    "page_offset": 193,
+    "context": "之賊也注需疑則害事佩弦"
+   },
+   {
+    "op": "D",
+    "reference": "疑",
+    "output": "",
+    "reference_position": 1072,
+    "page": 3,
+    "page_offset": 63,
+    "context": "卜決卜以決疑不疑何卜左"
+   },
+   {
+    "op": "D",
+    "reference": "疑",
+    "output": "",
+    "reference_position": 1620,
+    "page": 4,
+    "page_offset": 32,
+    "context": "步孟賁之狐疑不如庸夫之"
+   },
+   {
+    "op": "D",
+    "reference": "疑",
+    "output": "",
+    "reference_position": 1737,
+    "page": 4,
+    "page_offset": 146,
+    "context": "傳猶獸名善疑與與豫同代"
+   },
+   {
+    "op": "D",
+    "reference": "疑",
+    "output": "",
+    "reference_position": 1982,
+    "page": 4,
+    "page_offset": 383,
+    "context": "郎覺亡意不疑不疑謝有之"
+   }
+  ],
+  "覺": [
+   {
+    "op": "S",
+    "reference": "覺",
+    "output": "竟",
+    "reference_position": 289,
+    "page": 1,
+    "page_offset": 262,
+    "context": "後覺以先知覺後知以先覺"
+   },
+   {
+    "op": "D",
+    "reference": "覺",
+    "output": "",
+    "reference_position": 294,
+    "page": 1,
+    "page_offset": 267,
+    "context": "覺後知以先覺覺後覺孟困"
+   },
+   {
+    "op": "S",
+    "reference": "覺",
+    "output": "一",
+    "reference_position": 295,
+    "page": 1,
+    "page_offset": 267,
+    "context": "後知以先覺覺後覺孟困知"
+   },
+   {
+    "op": "S",
+    "reference": "覺",
+    "output": "一",
+    "reference_position": 297,
+    "page": 1,
+    "page_offset": 269,
+    "context": "以先覺覺後覺孟困知或困"
+   },
+   {
+    "op": "S",
+    "reference": "覺",
+    "output": "竟",
+    "reference_position": 1978,
+    "page": 4,
+    "page_offset": 380,
+    "context": "已而同舍郎覺亡意不疑不"
+   }
+  ],
+  "臯": [
+   {
+    "op": "S",
+    "reference": "臯",
+    "output": "皐",
+    "reference_position": 168,
+    "page": 1,
+    "page_offset": 158,
+    "context": "其行趑趄易臯緩魯人之臯"
+   },
+   {
+    "op": "S",
+    "reference": "臯",
+    "output": "皐",
+    "reference_position": 173,
+    "page": 1,
+    "page_offset": 163,
+    "context": "臯緩魯人之臯注臯緩也言"
+   },
+   {
+    "op": "S",
+    "reference": "臯",
+    "output": "皇",
+    "reference_position": 175,
+    "page": 1,
+    "page_offset": 165,
+    "context": "魯人之臯注臯緩也言魯人"
+   },
+   {
+    "op": "D",
+    "reference": "臯",
+    "output": "",
+    "reference_position": 181,
+    "page": 1,
+    "page_offset": 171,
+    "context": "緩也言魯人臯緩數年不荅"
+   }
+  ],
+  "三": [
+   {
+    "op": "D",
+    "reference": "三",
+    "output": "",
+    "reference_position": 1368,
+    "page": 3,
+    "page_offset": 349,
+    "context": "王察之韓子三告投杼秦王"
+   },
+   {
+    "op": "S",
+    "reference": "三",
+    "output": "一",
+    "reference_position": 1429,
+    "page": 3,
+    "page_offset": 409,
+    "context": "織自若也及三人告之其母"
+   },
+   {
+    "op": "S",
+    "reference": "三",
+    "output": "二",
+    "reference_position": 1464,
+    "page": 3,
+    "page_offset": 442,
+    "context": "疑臣者非特三人臣恐大王"
+   }
+  ],
+  "不": [
+   {
+    "op": "D",
+    "reference": "不",
+    "output": "",
+    "reference_position": 158,
+    "page": 1,
+    "page_offset": 152,
+    "context": "豫不敏敢謝不敏左趑趄其"
+   },
+   {
+    "op": "D",
+    "reference": "不",
+    "output": "",
+    "reference_position": 433,
+    "page": 1,
+    "page_offset": 397,
+    "context": "方進號遲頓不及事本傳焦"
+   },
+   {
+    "op": "D",
+    "reference": "不",
+    "output": "",
+    "reference_position": 524,
+    "page": 2,
+    "page_offset": 46,
+    "context": "患主人嘿然不應俄而失火"
+   }
+  ],
+  "卜": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "卜",
+    "reference_position": 1050,
+    "page": 3,
+    "page_offset": 44,
+    "context": "及卜筮汝則從龜從筮從卿"
+   },
+   {
+    "op": "D",
+    "reference": "卜",
+    "output": "",
+    "reference_position": 1067,
+    "page": 3,
+    "page_offset": 63,
+    "context": "之謂大同書卜決卜以決疑"
+   },
+   {
+    "op": "D",
+    "reference": "卜",
+    "output": "",
+    "reference_position": 1069,
+    "page": 3,
+    "page_offset": 63,
+    "context": "大同書卜決卜以決疑不疑"
+   }
+  ],
+  "卷": [
+   {
+    "op": "S",
+    "reference": "卷",
+    "output": "之",
+    "reference_position": 11,
+    "page": 1,
+    "page_offset": 10,
+    "context": "類備要續集卷三十三宋謝"
+   },
+   {
+    "op": "I",
+    "reference": "",
+    "output": "卷",
+    "reference_position": 860,
+    "page": 2,
+    "page_offset": 370,
+    "context": "集迃回臨事迃回種種遲后"
+   },
+   {
+    "op": "S",
+    "reference": "卷",
+    "output": "之",
+    "reference_position": 2372,
+    "page": 5,
+    "page_offset": 179,
+    "context": "類備要續集卷三十三"
+   }
+  ],
+  "學": [
+   {
+    "op": "S",
+    "reference": "學",
+    "output": "豕",
+    "reference_position": 2060,
+    "page": 4,
+    "page_offset": 457,
+    "context": "之師説古之學者必有師師"
+   },
+   {
+    "op": "S",
+    "reference": "學",
+    "output": "斈",
+    "reference_position": 2216,
+    "page": 5,
+    "page_offset": 21,
+    "context": "亦逺矣而耻學於師是故聖"
+   },
+   {
+    "op": "S",
+    "reference": "學",
+    "output": "斈",
+    "reference_position": 2294,
+    "page": 5,
+    "page_offset": 99,
+    "context": "焉或不焉小學而大遺吾未"
+   }
+  ],
+  "幼": [
+   {
+    "op": "D",
+    "reference": "幼",
+    "output": "",
+    "reference_position": 608,
+    "page": 2,
+    "page_offset": 126,
+    "context": "宣帝紀黄絹幼婦後漢楊修"
+   },
+   {
+    "op": "D",
+    "reference": "幼",
+    "output": "",
+    "reference_position": 630,
+    "page": 2,
+    "page_offset": 143,
+    "context": "八字曰黄絹幼婦外孫韲臼"
+   },
+   {
+    "op": "S",
+    "reference": "幼",
+    "output": "幻",
+    "reference_position": 2157,
+    "page": 4,
+    "page_offset": 554,
+    "context": "無賤無長無幼道之所存師"
+   }
+  ],
+  "後": [
+   {
+    "op": "D",
+    "reference": "後",
+    "output": "",
+    "reference_position": 268,
+    "page": 1,
+    "page_offset": 246,
+    "context": "大器晚成老後進後進於禮"
+   },
+   {
+    "op": "S",
+    "reference": "後",
+    "output": "竟",
+    "reference_position": 296,
+    "page": 1,
+    "page_offset": 268,
+    "context": "知以先覺覺後覺孟困知或"
+   },
+   {
+    "op": "D",
+    "reference": "後",
+    "output": "",
+    "reference_position": 610,
+    "page": 2,
+    "page_offset": 126,
+    "context": "紀黄絹幼婦後漢楊修至江"
+   }
+  ],
+  "有": [
+   {
+    "op": "D",
+    "reference": "有",
+    "output": "",
+    "reference_position": 150,
+    "page": 1,
+    "page_offset": 146,
+    "context": "二盱豫悔遲有悔易豫不敏"
+   },
+   {
+    "op": "S",
+    "reference": "有",
+    "output": "佇",
+    "reference_position": 499,
+    "page": 2,
+    "page_offset": 22,
+    "context": "其竈直突傍有積薪客謂主"
+   },
+   {
+    "op": "D",
+    "reference": "有",
+    "output": "",
+    "reference_position": 1926,
+    "page": 4,
+    "page_offset": 331,
+    "context": "亡將腰下當有寶器金玉目"
+   }
+  ],
+  "穰": [
+   {
+    "op": "S",
+    "reference": "穰",
+    "output": "稷",
+    "reference_position": 333,
+    "page": 1,
+    "page_offset": 303,
+    "context": "入秦逢丞相穰侯行縣睢曰"
+   },
+   {
+    "op": "S",
+    "reference": "穰",
+    "output": "稼",
+    "reference_position": 354,
+    "page": 1,
+    "page_offset": 324,
+    "context": "我且匿車中穰侯至勞稽因"
+   },
+   {
+    "op": "S",
+    "reference": "穰",
+    "output": "稼",
+    "reference_position": 381,
+    "page": 1,
+    "page_offset": 350,
+    "context": "即別去睢曰穰侯智士而見"
+   }
+  ],
+  "續": [
+   {
+    "op": "D",
+    "reference": "續",
+    "output": "",
+    "reference_position": 9,
+    "page": 1,
+    "page_offset": 9,
+    "context": "璧事類備要續集卷三十三"
+   },
+   {
+    "op": "D",
+    "reference": "續",
+    "output": "",
+    "reference_position": 2370,
+    "page": 5,
+    "page_offset": 178,
+    "context": "璧事類備要續集卷三十三"
+   },
+   {
+    "op": "I",
+    "reference": "",
+    "output": "續",
+    "reference_position": 2376,
+    "page": 5,
+    "page_offset": 183,
+    "context": "集卷三十三"
+   }
+  ],
+  "薪": [
+   {
+    "op": "D",
+    "reference": "薪",
+    "output": "",
+    "reference_position": 501,
+    "page": 2,
+    "page_offset": 24,
+    "context": "直突傍有積薪客謂主人更"
+   },
+   {
+    "op": "S",
+    "reference": "薪",
+    "output": "新",
+    "reference_position": 513,
+    "page": 2,
+    "page_offset": 35,
+    "context": "曲突逺徙其薪不聽且有火"
+   },
+   {
+    "op": "S",
+    "reference": "薪",
+    "output": "新",
+    "reference_position": 582,
+    "page": 2,
+    "page_offset": 102,
+    "context": "請賔曲突徙薪無恩澤焦頭"
+   }
+  ],
+  "鈇": [
+   {
+    "op": "D",
+    "reference": "鈇",
+    "output": "",
+    "reference_position": 1154,
+    "page": 3,
+    "page_offset": 136,
+    "context": "子視其行竊鈇也言語竊鈇"
+   },
+   {
+    "op": "S",
+    "reference": "鈇",
+    "output": "缺",
+    "reference_position": 1159,
+    "page": 3,
+    "page_offset": 140,
+    "context": "鈇也言語竊鈇也動作態度"
+   },
+   {
+    "op": "S",
+    "reference": "鈇",
+    "output": "缺",
+    "reference_position": 1170,
+    "page": 3,
+    "page_offset": 151,
+    "context": "無為而不竊鈇也俄而得其"
+   }
+  ],
+  "集": [
+   {
+    "op": "S",
+    "reference": "集",
+    "output": "卷",
+    "reference_position": 10,
+    "page": 1,
+    "page_offset": 9,
+    "context": "事類備要續集卷三十三宋"
+   },
+   {
+    "op": "S",
+    "reference": "集",
+    "output": "卷",
+    "reference_position": 2371,
+    "page": 5,
+    "page_offset": 178,
+    "context": "事類備要續集卷三十三"
+   },
+   {
+    "op": "I",
+    "reference": "",
+    "output": "集",
+    "reference_position": 2376,
+    "page": 5,
+    "page_offset": 184,
+    "context": "集卷三十三"
+   }
+  ],
+  "云": [
+   {
+    "op": "D",
+    "reference": "云",
+    "output": "",
+    "reference_position": 1534,
+    "page": 3,
+    "page_offset": 508,
+    "context": "中不決何也云云楚王曰唯"
+   },
+   {
+    "op": "S",
+    "reference": "云",
+    "output": "玉",
+    "reference_position": 1535,
+    "page": 3,
+    "page_offset": 508,
+    "context": "不決何也云云楚王曰唯唯"
+   }
+  ],
+  "佩": [
+   {
+    "op": "S",
+    "reference": "佩",
+    "output": "禍",
+    "reference_position": 209,
+    "page": 1,
+    "page_offset": 196,
+    "context": "需疑則害事佩弦董安于性"
+   },
+   {
+    "op": "D",
+    "reference": "佩",
+    "output": "",
+    "reference_position": 217,
+    "page": 1,
+    "page_offset": 204,
+    "context": "安于性寛緩佩弦以自警噬"
+   }
+  ],
+  "吾": [
+   {
+    "op": "S",
+    "reference": "吾",
+    "output": "朕",
+    "reference_position": 655,
+    "page": 2,
+    "page_offset": 165,
+    "context": "曰且勿言待吾思之行三十"
+   },
+   {
+    "op": "S",
+    "reference": "吾",
+    "output": "朕",
+    "reference_position": 698,
+    "page": 2,
+    "page_offset": 207,
+    "context": "字操曰一如吾意俗云有智"
+   }
+  ],
+  "嘗": [
+   {
+    "op": "S",
+    "reference": "嘗",
+    "output": "甞",
+    "reference_position": 804,
+    "page": 2,
+    "page_offset": 313,
+    "context": "字曰進夫葢嘗觀之視鞭影"
+   },
+   {
+    "op": "S",
+    "reference": "嘗",
+    "output": "甞",
+    "reference_position": 1199,
+    "page": 3,
+    "page_offset": 180,
+    "context": "列子意盃蛇嘗有親客久闊"
+   }
+  ],
+  "婦": [
+   {
+    "op": "D",
+    "reference": "婦",
+    "output": "",
+    "reference_position": 609,
+    "page": 2,
+    "page_offset": 126,
+    "context": "帝紀黄絹幼婦後漢楊修至"
+   },
+   {
+    "op": "D",
+    "reference": "婦",
+    "output": "",
+    "reference_position": 631,
+    "page": 2,
+    "page_offset": 143,
+    "context": "字曰黄絹幼婦外孫韲臼操"
+   }
+  ],
+  "寶": [
+   {
+    "op": "S",
+    "reference": "寶",
+    "output": "寳",
+    "reference_position": 1885,
+    "page": 4,
+    "page_offset": 291,
+    "context": "帝紀腰疑有寶漢攻下殷平"
+   },
+   {
+    "op": "D",
+    "reference": "寶",
+    "output": "",
+    "reference_position": 1927,
+    "page": 4,
+    "page_offset": 331,
+    "context": "將腰下當有寶器金玉目之"
+   }
+  ],
+  "弦": [
+   {
+    "op": "S",
+    "reference": "弦",
+    "output": "絃",
+    "reference_position": 210,
+    "page": 1,
+    "page_offset": 197,
+    "context": "疑則害事佩弦董安于性寛"
+   },
+   {
+    "op": "D",
+    "reference": "弦",
+    "output": "",
+    "reference_position": 218,
+    "page": 1,
+    "page_offset": 204,
+    "context": "于性寛緩佩弦以自警噬嚌"
+   }
+  ],
+  "意": [
+   {
+    "op": "D",
+    "reference": "意",
+    "output": "",
+    "reference_position": 1145,
+    "page": 3,
+    "page_offset": 129,
+    "context": "鈇人有亡鈇意其鄰之子視"
+   },
+   {
+    "op": "D",
+    "reference": "意",
+    "output": "",
+    "reference_position": 1980,
+    "page": 4,
+    "page_offset": 382,
+    "context": "同舍郎覺亡意不疑不疑謝"
+   }
+  ],
+  "成": [
+   {
+    "op": "D",
+    "reference": "成",
+    "output": "",
+    "reference_position": 266,
+    "page": 1,
+    "page_offset": 245,
+    "context": "晚成大器晚成老後進後進"
+   },
+   {
+    "op": "S",
+    "reference": "成",
+    "output": "誠",
+    "reference_position": 1577,
+    "page": 3,
+    "page_offset": 549,
+    "context": "卿相之位計成知之而決不"
+   }
+  ],
+  "敞": [
+   {
+    "op": "S",
+    "reference": "敞",
+    "output": "二",
+    "reference_position": 1687,
+    "page": 4,
+    "page_offset": 98,
+    "context": "延年報楊敞敞驚懼不知所"
+   },
+   {
+    "op": "D",
+    "reference": "敞",
+    "output": "",
+    "reference_position": 1731,
+    "page": 4,
+    "page_offset": 141,
+    "context": "先事誅矣楊敞傳猶獸名善"
+   }
+  ],
+  "新": [
+   {
+    "op": "S",
+    "reference": "新",
+    "output": "續",
+    "reference_position": 18,
+    "page": 1,
+    "page_offset": 14,
+    "context": "十三宋謝維新撰性行門遲"
+   },
+   {
+    "op": "I",
+    "reference": "",
+    "output": "新",
+    "reference_position": 1795,
+    "page": 4,
+    "page_offset": 202,
+    "context": "今已誅諸吕喋血京師以迎"
+   }
+  ],
+  "明": [
+   {
+    "op": "D",
+    "reference": "明",
+    "output": "",
+    "reference_position": 2016,
+    "page": 4,
+    "page_offset": 416,
+    "context": "陽曰明月之明夜光之璧以"
+   },
+   {
+    "op": "I",
+    "reference": "",
+    "output": "明",
+    "reference_position": 2338,
+    "page": 5,
+    "page_offset": 142,
+    "context": "生謂能疑為明何啻千里公"
+   }
+  ],
+  "注": [
+   {
+    "op": "D",
+    "reference": "注",
+    "output": "",
+    "reference_position": 245,
+    "page": 1,
+    "page_offset": 226,
+    "context": "者猶拾瀋也注瀋汁也言不"
+   },
+   {
+    "op": "D",
+    "reference": "注",
+    "output": "",
+    "reference_position": 1018,
+    "page": 3,
+    "page_offset": 15,
+    "context": "需事之賊也注需疑則害事"
+   }
+  ],
+  "瀋": [
+   {
+    "op": "D",
+    "reference": "瀋",
+    "output": "",
+    "reference_position": 243,
+    "page": 1,
+    "page_offset": 225,
+    "context": "官辦者猶拾瀋也注瀋汁也"
+   },
+   {
+    "op": "S",
+    "reference": "瀋",
+    "output": "潘",
+    "reference_position": 246,
+    "page": 1,
+    "page_offset": 226,
+    "context": "猶拾瀋也注瀋汁也言不備"
+   }
+  ],
+  "無": [
+   {
+    "op": "S",
+    "reference": "無",
+    "output": "死",
+    "reference_position": 465,
+    "page": 1,
+    "page_offset": 426,
+    "context": "宜以時抑制無使至亡其後"
+   },
+   {
+    "op": "S",
+    "reference": "無",
+    "output": "光",
+    "reference_position": 731,
+    "page": 2,
+    "page_offset": 240,
+    "context": "駸載驟日進無疆也夫人之"
+   }
+  ],
+  "知": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "知",
+    "reference_position": 186,
+    "page": 1,
+    "page_offset": 174,
+    "context": "臯緩數年不荅齊稽首左需"
+   },
+   {
+    "op": "S",
+    "reference": "知",
+    "output": "人",
+    "reference_position": 304,
+    "page": 1,
+    "page_offset": 276,
+    "context": "困知或困而知之記狷者狷"
+   }
+  ],
+  "緩": [
+   {
+    "op": "S",
+    "reference": "緩",
+    "output": "國",
+    "reference_position": 176,
+    "page": 1,
+    "page_offset": 166,
+    "context": "人之臯注臯緩也言魯人臯"
+   },
+   {
+    "op": "D",
+    "reference": "緩",
+    "output": "",
+    "reference_position": 182,
+    "page": 1,
+    "page_offset": 171,
+    "context": "也言魯人臯緩數年不荅齊"
+   }
+  ],
+  "者": [
+   {
+    "op": "S",
+    "reference": "者",
+    "output": "語",
+    "reference_position": 308,
+    "page": 1,
+    "page_offset": 278,
+    "context": "而知之記狷者狷者有所不"
+   },
+   {
+    "op": "S",
+    "reference": "者",
+    "output": "己",
+    "reference_position": 2312,
+    "page": 5,
+    "page_offset": 116,
+    "context": "通書公於已者公於人未有"
+   }
+  ],
+  "臼": [
+   {
+    "op": "S",
+    "reference": "臼",
+    "output": "曰",
+    "reference_position": 635,
+    "page": 2,
+    "page_offset": 145,
+    "context": "幼婦外孫韲臼操不解問脩"
+   },
+   {
+    "op": "S",
+    "reference": "臼",
+    "output": "曰",
+    "reference_position": 689,
+    "page": 2,
+    "page_offset": 198,
+    "context": "女子好字韲臼受辛辭字操"
+   }
+  ],
+  "船": [
+   {
+    "op": "S",
+    "reference": "船",
+    "output": "舡",
+    "reference_position": 1910,
+    "page": 4,
+    "page_offset": 316,
+    "context": "杖劒亡度河船人見其美丈"
+   },
+   {
+    "op": "S",
+    "reference": "船",
+    "output": "舡",
+    "reference_position": 1946,
+    "page": 4,
+    "page_offset": 349,
+    "context": "衣羸而佐刺船陳平傳意疑"
+   }
+  ],
+  "荅": [
+   {
+    "op": "S",
+    "reference": "荅",
+    "output": "吞",
+    "reference_position": 186,
+    "page": 1,
+    "page_offset": 175,
+    "context": "臯緩數年不荅齊稽首左需"
+   },
+   {
+    "op": "S",
+    "reference": "荅",
+    "output": "答",
+    "reference_position": 1273,
+    "page": 3,
+    "page_offset": 254,
+    "context": "復有所見否荅曰所見如初"
+   }
+  ],
+  "記": [
+   {
+    "op": "D",
+    "reference": "記",
+    "output": "",
+    "reference_position": 306,
+    "page": 1,
+    "page_offset": 278,
+    "context": "或困而知之記狷者狷者有"
+   },
+   {
+    "op": "S",
+    "reference": "記",
+    "output": "巳",
+    "reference_position": 423,
+    "page": 1,
+    "page_offset": 387,
+    "context": "無客乃已史記不及事翟方"
+   }
+  ],
+  "語": [
+   {
+    "op": "D",
+    "reference": "語",
+    "output": "",
+    "reference_position": 283,
+    "page": 1,
+    "page_offset": 257,
+    "context": "子路無宿諾語後覺以先知"
+   },
+   {
+    "op": "S",
+    "reference": "語",
+    "output": "孟",
+    "reference_position": 316,
+    "page": 1,
+    "page_offset": 286,
+    "context": "有所不為也語見事遲范睢"
+   }
+  ],
+  "説": [
+   {
+    "op": "S",
+    "reference": "説",
+    "output": "說",
+    "reference_position": 1550,
+    "page": 3,
+    "page_offset": 522,
+    "context": "狐疑漢蒯通説韓信曰隨厮"
+   },
+   {
+    "op": "S",
+    "reference": "説",
+    "output": "說",
+    "reference_position": 2057,
+    "page": 4,
+    "page_offset": 454,
+    "context": "金韓退之師説古之學者必"
+   }
+  ],
+  "逺": [
+   {
+    "op": "S",
+    "reference": "逺",
+    "output": "遠",
+    "reference_position": 2042,
+    "page": 4,
+    "page_offset": 439,
+    "context": "金衆鑠臣身逺與寡莫為之"
+   },
+   {
+    "op": "S",
+    "reference": "逺",
+    "output": "遠",
+    "reference_position": 2212,
+    "page": 5,
+    "page_offset": 17,
+    "context": "去聖人也亦逺矣而耻學於"
+   }
+  ],
+  "遲": [
+   {
+    "op": "S",
+    "reference": "遲",
+    "output": "二",
+    "reference_position": 83,
+    "page": 1,
+    "page_offset": 79,
+    "context": "子去魯曰遲遲吾行孟子去"
+   },
+   {
+    "op": "D",
+    "reference": "遲",
+    "output": "",
+    "reference_position": 388,
+    "page": 1,
+    "page_offset": 355,
+    "context": "智士而見事遲嚮疑車中有"
+   }
+  ],
+  "韲": [
+   {
+    "op": "S",
+    "reference": "韲",
+    "output": "墾",
+    "reference_position": 634,
+    "page": 2,
+    "page_offset": 144,
+    "context": "絹幼婦外孫韲臼操不解問"
+   },
+   {
+    "op": "S",
+    "reference": "韲",
+    "output": "蠡",
+    "reference_position": 688,
+    "page": 2,
+    "page_offset": 197,
+    "context": "孫女子好字韲臼受辛辭字"
+   }
+  ],
+  "一": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "一",
+    "reference_position": 860,
+    "page": 2,
+    "page_offset": 369,
+    "context": "集迃回臨事迃回種種遲后"
+   }
+  ],
+  "上": [
+   {
+    "op": "D",
+    "reference": "上",
+    "output": "",
+    "reference_position": 1542,
+    "page": 3,
+    "page_offset": 515,
+    "context": "王曰唯唯同上孟賁狐疑漢"
+   }
+  ],
+  "久": [
+   {
+    "op": "S",
+    "reference": "久",
+    "output": "乆",
+    "reference_position": 1203,
+    "page": 3,
+    "page_offset": 184,
+    "context": "蛇嘗有親客久闊不復來廣"
+   }
+  ],
+  "之": [
+   {
+    "op": "D",
+    "reference": "之",
+    "output": "",
+    "reference_position": 657,
+    "page": 2,
+    "page_offset": 167,
+    "context": "勿言待吾思之行三十里乃"
+   }
+  ],
+  "乗": [
+   {
+    "op": "S",
+    "reference": "乗",
+    "output": "衆",
+    "reference_position": 1562,
+    "page": 3,
+    "page_offset": 534,
+    "context": "之役者失萬乗之權守儋石"
+   }
+  ],
+  "二": [
+   {
+    "op": "S",
+    "reference": "二",
+    "output": "四",
+    "reference_position": 145,
+    "page": 1,
+    "page_offset": 141,
+    "context": "事類有悔六二盱豫悔遲有"
+   }
+  ],
+  "代": [
+   {
+    "op": "D",
+    "reference": "代",
+    "output": "",
+    "reference_position": 1752,
+    "page": 4,
+    "page_offset": 160,
+    "context": "臣使人迎立代王張武等議"
+   }
+  ],
+  "令": [
+   {
+    "op": "S",
+    "reference": "令",
+    "output": "今",
+    "reference_position": 665,
+    "page": 2,
+    "page_offset": 174,
+    "context": "十里乃得之令脩解脩曰黄"
+   }
+  ],
+  "以": [
+   {
+    "op": "D",
+    "reference": "以",
+    "output": "",
+    "reference_position": 1070,
+    "page": 3,
+    "page_offset": 63,
+    "context": "同書卜決卜以決疑不疑何"
+   }
+  ],
+  "俄": [
+   {
+    "op": "S",
+    "reference": "俄",
+    "output": "伐",
+    "reference_position": 1172,
+    "page": 3,
+    "page_offset": 153,
+    "context": "而不竊鈇也俄而得其鈇他"
+   }
+  ],
+  "修": [
+   {
+    "op": "S",
+    "reference": "修",
+    "output": "脩",
+    "reference_position": 613,
+    "page": 2,
+    "page_offset": 128,
+    "context": "幼婦後漢楊修至江南讀曹"
+   }
+  ],
+  "備": [
+   {
+    "op": "S",
+    "reference": "備",
+    "output": "俻",
+    "reference_position": 251,
+    "page": 1,
+    "page_offset": 231,
+    "context": "瀋汁也言不備而責辦不可"
+   }
+  ],
+  "傳": [
+   {
+    "op": "D",
+    "reference": "傳",
+    "output": "",
+    "reference_position": 1949,
+    "page": 4,
+    "page_offset": 352,
+    "context": "佐刺船陳平傳意疑竊金直"
+   }
+  ],
+  "公": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "公",
+    "reference_position": 2338,
+    "page": 5,
+    "page_offset": 146,
+    "context": "生謂能疑為明何啻千里公"
+   }
+  ],
+  "劒": [
+   {
+    "op": "S",
+    "reference": "劒",
+    "output": "决",
+    "reference_position": 1508,
+    "page": 3,
+    "page_offset": 482,
+    "context": "不決毛遂按劒歴階而上謂"
+   }
+  ],
+  "十": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "十",
+    "reference_position": 860,
+    "page": 2,
+    "page_offset": 371,
+    "context": "集迃回臨事迃回種種遲后"
+   }
+  ],
+  "千": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "千",
+    "reference_position": 2338,
+    "page": 5,
+    "page_offset": 144,
+    "context": "生謂能疑為明何啻千里公"
+   }
+  ],
+  "厮": [
+   {
+    "op": "S",
+    "reference": "厮",
+    "output": "廝",
+    "reference_position": 1555,
+    "page": 3,
+    "page_offset": 527,
+    "context": "説韓信曰隨厮養之役者失"
+   }
+  ],
+  "及": [
+   {
+    "op": "D",
+    "reference": "及",
+    "output": "",
+    "reference_position": 434,
+    "page": 1,
+    "page_offset": 397,
+    "context": "進號遲頓不及事本傳焦頭"
+   }
+  ],
+  "史": [
+   {
+    "op": "D",
+    "reference": "史",
+    "output": "",
+    "reference_position": 422,
+    "page": 1,
+    "page_offset": 387,
+    "context": "中無客乃已史記不及事翟"
+   }
+  ],
+  "告": [
+   {
+    "op": "D",
+    "reference": "告",
+    "output": "",
+    "reference_position": 1431,
+    "page": 3,
+    "page_offset": 411,
+    "context": "若也及三人告之其母投杼"
+   }
+  ],
+  "啟": [
+   {
+    "op": "S",
+    "reference": "啟",
+    "output": "啓",
+    "reference_position": 1871,
+    "page": 4,
+    "page_offset": 277,
+    "context": "余為天王夏啟以光注猶獸"
+   }
+  ],
+  "喋": [
+   {
+    "op": "S",
+    "reference": "喋",
+    "output": "蹀",
+    "reference_position": 1795,
+    "page": 4,
+    "page_offset": 203,
+    "context": "今已誅諸吕喋血京師以迎"
+   }
+  ],
+  "嘿": [
+   {
+    "op": "S",
+    "reference": "嘿",
+    "output": "喁",
+    "reference_position": 522,
+    "page": 2,
+    "page_offset": 44,
+    "context": "有火患主人嘿然不應俄而"
+   }
+  ],
+  "噬": [
+   {
+    "op": "D",
+    "reference": "噬",
+    "output": "",
+    "reference_position": 230,
+    "page": 1,
+    "page_offset": 215,
+    "context": "不早圖後將噬嚌左拾瀋無"
+   }
+  ],
+  "嚌": [
+   {
+    "op": "D",
+    "reference": "嚌",
+    "output": "",
+    "reference_position": 231,
+    "page": 1,
+    "page_offset": 215,
+    "context": "早圖後將噬嚌左拾瀋無備"
+   }
+  ],
+  "嚮": [
+   {
+    "op": "S",
+    "reference": "嚮",
+    "output": "鄉",
+    "reference_position": 560,
+    "page": 2,
+    "page_offset": 80,
+    "context": "人謂主人曰嚮使聽客言不"
+   }
+  ],
+  "回": [
+   {
+    "op": "S",
+    "reference": "回",
+    "output": "一",
+    "reference_position": 861,
+    "page": 2,
+    "page_offset": 373,
+    "context": "迃回臨事迃回種種遲后山"
+   }
+  ],
+  "困": [
+   {
+    "op": "S",
+    "reference": "困",
+    "output": "1",
+    "reference_position": 302,
+    "page": 1,
+    "page_offset": 274,
+    "context": "覺孟困知或困而知之記狷"
+   }
+  ],
+  "圖": [
+   {
+    "op": "S",
+    "reference": "圖",
+    "output": "圗",
+    "reference_position": 227,
+    "page": 1,
+    "page_offset": 212,
+    "context": "噬嚌若不早圖後將噬嚌左"
+   }
+  ],
+  "塗": [
+   {
+    "op": "D",
+    "reference": "塗",
+    "output": "",
+    "reference_position": 1105,
+    "page": 3,
+    "page_offset": 90,
+    "context": "負塗見豕負塗載鬼一車先"
+   }
+  ],
+  "太": [
+   {
+    "op": "S",
+    "reference": "太",
+    "output": "大",
+    "reference_position": 1786,
+    "page": 4,
+    "page_offset": 193,
+    "context": "也特畏髙帝太后威耳今已"
+   }
+  ],
+  "字": [
+   {
+    "op": "S",
+    "reference": "字",
+    "output": "子",
+    "reference_position": 681,
+    "page": 2,
+    "page_offset": 190,
+    "context": "幼婦少女妙字外孫女子好"
+   }
+  ],
+  "孟": [
+   {
+    "op": "D",
+    "reference": "孟",
+    "output": "",
+    "reference_position": 1616,
+    "page": 4,
+    "page_offset": 31,
+    "context": "駑馬之安步孟賁之狐疑不"
+   }
+  ],
+  "孫": [
+   {
+    "op": "D",
+    "reference": "孫",
+    "output": "",
+    "reference_position": 633,
+    "page": 2,
+    "page_offset": 144,
+    "context": "黄絹幼婦外孫韲臼操不解"
+   }
+  ],
+  "宋": [
+   {
+    "op": "D",
+    "reference": "宋",
+    "output": "",
+    "reference_position": 15,
+    "page": 1,
+    "page_offset": 14,
+    "context": "集卷三十三宋謝維新撰性"
+   }
+  ],
+  "宜": [
+   {
+    "op": "S",
+    "reference": "宜",
+    "output": "冝",
+    "reference_position": 460,
+    "page": 1,
+    "page_offset": 421,
+    "context": "氏泰盛陛下宜以時抑制無"
+   }
+  ],
+  "客": [
+   {
+    "op": "D",
+    "reference": "客",
+    "output": "",
+    "reference_position": 368,
+    "page": 1,
+    "page_offset": 338,
+    "context": "得無與諸侯客俱來乎稽曰"
+   }
+  ],
+  "害": [
+   {
+    "op": "D",
+    "reference": "害",
+    "output": "",
+    "reference_position": 1022,
+    "page": 3,
+    "page_offset": 18,
+    "context": "也注需疑則害事左筮從汝"
+   }
+  ],
+  "宿": [
+   {
+    "op": "D",
+    "reference": "宿",
+    "output": "",
+    "reference_position": 281,
+    "page": 1,
+    "page_offset": 257,
+    "context": "宿諾子路無宿諾語後覺以"
+   }
+  ],
+  "局": [
+   {
+    "op": "S",
+    "reference": "局",
+    "output": "跼",
+    "reference_position": 1607,
+    "page": 4,
+    "page_offset": 22,
+    "context": "致螫騏驥之局躅不如駑馬"
+   }
+  ],
+  "幾": [
+   {
+    "op": "S",
+    "reference": "幾",
+    "output": "殘",
+    "reference_position": 45,
+    "page": 1,
+    "page_offset": 41,
+    "context": "稟之偏也見幾而不作撫機"
+   }
+  ],
+  "廰": [
+   {
+    "op": "S",
+    "reference": "廰",
+    "output": "廳",
+    "reference_position": 1240,
+    "page": 3,
+    "page_offset": 221,
+    "context": "疾于時河南廰事壁上有角"
+   }
+  ],
+  "弓": [
+   {
+    "op": "S",
+    "reference": "弓",
+    "output": "方",
+    "reference_position": 1246,
+    "page": 3,
+    "page_offset": 227,
+    "context": "事壁上有角弓畫作蛇廣意"
+   }
+  ],
+  "從": [
+   {
+    "op": "S",
+    "reference": "從",
+    "output": "以",
+    "reference_position": 1050,
+    "page": 3,
+    "page_offset": 46,
+    "context": "及卜筮汝則從龜從筮從卿"
+   }
+  ],
+  "恥": [
+   {
+    "op": "S",
+    "reference": "恥",
+    "output": "耻",
+    "reference_position": 2246,
+    "page": 5,
+    "page_offset": 51,
+    "context": "於其身也則恥師焉惑矣彼"
+   }
+  ],
+  "悔": [
+   {
+    "op": "D",
+    "reference": "悔",
+    "output": "",
+    "reference_position": 151,
+    "page": 1,
+    "page_offset": 146,
+    "context": "盱豫悔遲有悔易豫不敏敢"
+   }
+  ],
+  "愛": [
+   {
+    "op": "S",
+    "reference": "愛",
+    "output": "爰",
+    "reference_position": 2233,
+    "page": 5,
+    "page_offset": 38,
+    "context": "皆出於此乎愛其子擇師而"
+   }
+  ],
+  "應": [
+   {
+    "op": "D",
+    "reference": "應",
+    "output": "",
+    "reference_position": 525,
+    "page": 2,
+    "page_offset": 46,
+    "context": "主人嘿然不應俄而失火鄰"
+   }
+  ],
+  "戀": [
+   {
+    "op": "S",
+    "reference": "戀",
+    "output": "慤",
+    "reference_position": 825,
+    "page": 2,
+    "page_offset": 334,
+    "context": "進者次也儻戀豆遲回屢鞭"
+   }
+  ],
+  "戰": [
+   {
+    "op": "D",
+    "reference": "戰",
+    "output": "",
+    "reference_position": 1082,
+    "page": 3,
+    "page_offset": 71,
+    "context": "左龍戰野龍戰于野其血玄"
+   }
+  ],
+  "投": [
+   {
+    "op": "D",
+    "reference": "投",
+    "output": "",
+    "reference_position": 1435,
+    "page": 3,
+    "page_offset": 414,
+    "context": "人告之其母投杼下機踰牆"
+   }
+  ],
+  "拾": [
+   {
+    "op": "D",
+    "reference": "拾",
+    "output": "",
+    "reference_position": 242,
+    "page": 1,
+    "page_offset": 225,
+    "context": "而官辦者猶拾瀋也注瀋汁"
+   }
+  ],
+  "按": [
+   {
+    "op": "D",
+    "reference": "按",
+    "output": "",
+    "reference_position": 1507,
+    "page": 3,
+    "page_offset": 482,
+    "context": "中不決毛遂按劒歴階而上"
+   }
+  ],
+  "掇": [
+   {
+    "op": "D",
+    "reference": "掇",
+    "output": "",
+    "reference_position": 2348,
+    "page": 5,
+    "page_offset": 158,
+    "context": "公明篇詩集掇蜂掇蜂滅天"
+   }
+  ],
+  "撰": [
+   {
+    "op": "S",
+    "reference": "撰",
+    "output": "集",
+    "reference_position": 19,
+    "page": 1,
+    "page_offset": 15,
+    "context": "三宋謝維新撰性行門遲鈍"
+   }
+  ],
+  "敏": [
+   {
+    "op": "D",
+    "reference": "敏",
+    "output": "",
+    "reference_position": 159,
+    "page": 1,
+    "page_offset": 152,
+    "context": "不敏敢謝不敏左趑趄其行"
+   }
+  ],
+  "敗": [
+   {
+    "op": "D",
+    "reference": "敗",
+    "output": "",
+    "reference_position": 1008,
+    "page": 3,
+    "page_offset": 7,
+    "context": "類敗謀蓄疑敗謀書害事需"
+   }
+  ],
+  "既": [
+   {
+    "op": "S",
+    "reference": "既",
+    "output": "旣",
+    "reference_position": 1232,
+    "page": 3,
+    "page_offset": 213,
+    "context": "蛇意甚惡之既飲而疾于時"
+   }
+  ],
+  "晉": [
+   {
+    "op": "S",
+    "reference": "晉",
+    "output": "普",
+    "reference_position": 1295,
+    "page": 3,
+    "page_offset": 276,
+    "context": "解沈疴頓愈晉樂廣傳三言"
+   }
+  ],
+  "晚": [
+   {
+    "op": "D",
+    "reference": "晚",
+    "output": "",
+    "reference_position": 265,
+    "page": 1,
+    "page_offset": 245,
+    "context": "三晚成大器晚成老後進後"
+   }
+  ],
+  "晝": [
+   {
+    "op": "S",
+    "reference": "晝",
+    "output": "書",
+    "reference_position": 95,
+    "page": 1,
+    "page_offset": 91,
+    "context": "三宿而後出晝則亦曰於予"
+   }
+  ],
+  "暗": [
+   {
+    "op": "D",
+    "reference": "暗",
+    "output": "",
+    "reference_position": 2023,
+    "page": 4,
+    "page_offset": 421,
+    "context": "光之璧以珠暗人於道衆莫"
+   }
+  ],
+  "杼": [
+   {
+    "op": "S",
+    "reference": "杼",
+    "output": "一",
+    "reference_position": 1436,
+    "page": 3,
+    "page_offset": 414,
+    "context": "告之其母投杼下機踰牆而"
+   }
+  ],
+  "楊": [
+   {
+    "op": "D",
+    "reference": "楊",
+    "output": "",
+    "reference_position": 1730,
+    "page": 4,
+    "page_offset": 141,
+    "context": "決先事誅矣楊敞傳猶獸名"
+   }
+  ],
+  "正": [
+   {
+    "op": "S",
+    "reference": "正",
+    "output": "止",
+    "reference_position": 570,
+    "page": 2,
+    "page_offset": 90,
+    "context": "不費牛酒終正火患今論功"
+   }
+  ],
+  "母": [
+   {
+    "op": "S",
+    "reference": "母",
+    "output": "毋",
+    "reference_position": 68,
+    "page": 1,
+    "page_offset": 64,
+    "context": "變亟矣而曰母動遲鈍者為"
+   }
+  ],
+  "毛": [
+   {
+    "op": "D",
+    "reference": "毛",
+    "output": "",
+    "reference_position": 1505,
+    "page": 3,
+    "page_offset": 482,
+    "context": "言日中不決毛遂按劒歴階"
+   }
+  ],
+  "沈": [
+   {
+    "op": "S",
+    "reference": "沈",
+    "output": "沉",
+    "reference_position": 1291,
+    "page": 3,
+    "page_offset": 272,
+    "context": "客豁然意解沈疴頓愈晉樂"
+   }
+  ],
+  "滅": [
+   {
+    "op": "S",
+    "reference": "滅",
+    "output": "威",
+    "reference_position": 474,
+    "page": 1,
+    "page_offset": 435,
+    "context": "其後霍氏誅滅而告者皆封"
+   }
+  ],
+  "漢": [
+   {
+    "op": "S",
+    "reference": "漢",
+    "output": "文",
+    "reference_position": 611,
+    "page": 2,
+    "page_offset": 126,
+    "context": "黄絹幼婦後漢楊修至江南"
+   }
+  ],
+  "焦": [
+   {
+    "op": "D",
+    "reference": "焦",
+    "output": "",
+    "reference_position": 586,
+    "page": 2,
+    "page_offset": 106,
+    "context": "徙薪無恩澤焦頭爛額為上"
+   }
+  ],
+  "爛": [
+   {
+    "op": "S",
+    "reference": "爛",
+    "output": "後",
+    "reference_position": 588,
+    "page": 2,
+    "page_offset": 106,
+    "context": "無恩澤焦頭爛額為上客邪"
+   }
+  ],
+  "牆": [
+   {
+    "op": "S",
+    "reference": "牆",
+    "output": "墻",
+    "reference_position": 1440,
+    "page": 3,
+    "page_offset": 418,
+    "context": "投杼下機踰牆而走臣之賢"
+   }
+  ],
+  "狐": [
+   {
+    "op": "D",
+    "reference": "狐",
+    "output": "",
+    "reference_position": 1619,
+    "page": 4,
+    "page_offset": 32,
+    "context": "安步孟賁之狐疑不如庸夫"
+   }
+  ],
+  "狷": [
+   {
+    "op": "D",
+    "reference": "狷",
+    "output": "",
+    "reference_position": 307,
+    "page": 1,
+    "page_offset": 278,
+    "context": "困而知之記狷者狷者有所"
+   }
+  ],
+  "猶": [
+   {
+    "op": "D",
+    "reference": "猶",
+    "output": "",
+    "reference_position": 1850,
+    "page": 4,
+    "page_offset": 258,
+    "context": "王報太后計猶豫未定卜之"
+   }
+  ],
+  "王": [
+   {
+    "op": "S",
+    "reference": "王",
+    "output": "與",
+    "reference_position": 1753,
+    "page": 4,
+    "page_offset": 160,
+    "context": "使人迎立代王張武等議皆"
+   }
+  ],
+  "珠": [
+   {
+    "op": "D",
+    "reference": "珠",
+    "output": "",
+    "reference_position": 2022,
+    "page": 4,
+    "page_offset": 421,
+    "context": "夜光之璧以珠暗人於道衆"
+   }
+  ],
+  "當": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "當",
+    "reference_position": 2338,
+    "page": 5,
+    "page_offset": 143,
+    "context": "生謂能疑為明何啻千里公"
+   }
+  ],
+  "疴": [
+   {
+    "op": "S",
+    "reference": "疴",
+    "output": "痾",
+    "reference_position": 1292,
+    "page": 3,
+    "page_offset": 273,
+    "context": "豁然意解沈疴頓愈晉樂廣"
+   }
+  ],
+  "竊": [
+   {
+    "op": "D",
+    "reference": "竊",
+    "output": "",
+    "reference_position": 1153,
+    "page": 3,
+    "page_offset": 136,
+    "context": "之子視其行竊鈇也言語竊"
+   }
+  ],
+  "筮": [
+   {
+    "op": "S",
+    "reference": "筮",
+    "output": "龜",
+    "reference_position": 1053,
+    "page": 3,
+    "page_offset": 49,
+    "context": "汝則從龜從筮從卿士從庶"
+   }
+  ],
+  "篇": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "篇",
+    "reference_position": 2338,
+    "page": 5,
+    "page_offset": 147,
+    "context": "生謂能疑為明何啻千里公"
+   }
+  ],
+  "絹": [
+   {
+    "op": "D",
+    "reference": "絹",
+    "output": "",
+    "reference_position": 629,
+    "page": 2,
+    "page_offset": 143,
+    "context": "有八字曰黄絹幼婦外孫韲"
+   }
+  ],
+  "維": [
+   {
+    "op": "D",
+    "reference": "維",
+    "output": "",
+    "reference_position": 17,
+    "page": 1,
+    "page_offset": 14,
+    "context": "三十三宋謝維新撰性行門"
+   }
+  ],
+  "脱": [
+   {
+    "op": "S",
+    "reference": "脱",
+    "output": "脫",
+    "reference_position": 1115,
+    "page": 3,
+    "page_offset": 99,
+    "context": "先張之弧後脱之弧匪寇婚"
+   }
+  ],
+  "腰": [
+   {
+    "op": "D",
+    "reference": "腰",
+    "output": "",
+    "reference_position": 1923,
+    "page": 4,
+    "page_offset": 329,
+    "context": "行疑其亡將腰下當有寶器"
+   }
+  ],
+  "與": [
+   {
+    "op": "S",
+    "reference": "與",
+    "output": "類",
+    "reference_position": 1738,
+    "page": 4,
+    "page_offset": 146,
+    "context": "猶獸名善疑與與豫同代王"
+   }
+  ],
+  "葢": [
+   {
+    "op": "S",
+    "reference": "葢",
+    "output": "蓋",
+    "reference_position": 803,
+    "page": 2,
+    "page_offset": 312,
+    "context": "而字曰進夫葢嘗觀之視鞭"
+   }
+  ],
+  "蓄": [
+   {
+    "op": "S",
+    "reference": "蓄",
+    "output": "蓋",
+    "reference_position": 1006,
+    "page": 3,
+    "page_offset": 5,
+    "context": "里事類敗謀蓄疑敗謀書害"
+   }
+  ],
+  "蜂": [
+   {
+    "op": "D",
+    "reference": "蜂",
+    "output": "",
+    "reference_position": 2349,
+    "page": 5,
+    "page_offset": 158,
+    "context": "明篇詩集掇蜂掇蜂滅天性"
+   }
+  ],
+  "見": [
+   {
+    "op": "D",
+    "reference": "見",
+    "output": "",
+    "reference_position": 386,
+    "page": 1,
+    "page_offset": 355,
+    "context": "穰侯智士而見事遲嚮疑車"
+   }
+  ],
+  "諾": [
+   {
+    "op": "D",
+    "reference": "諾",
+    "output": "",
+    "reference_position": 282,
+    "page": 1,
+    "page_offset": 257,
+    "context": "諾子路無宿諾語後覺以先"
+   }
+  ],
+  "謀": [
+   {
+    "op": "D",
+    "reference": "謀",
+    "output": "",
+    "reference_position": 1009,
+    "page": 3,
+    "page_offset": 7,
+    "context": "敗謀蓄疑敗謀書害事需事"
+   }
+  ],
+  "謝": [
+   {
+    "op": "D",
+    "reference": "謝",
+    "output": "",
+    "reference_position": 16,
+    "page": 1,
+    "page_offset": 14,
+    "context": "卷三十三宋謝維新撰性行"
+   }
+  ],
+  "豕": [
+   {
+    "op": "D",
+    "reference": "豕",
+    "output": "",
+    "reference_position": 1103,
+    "page": 3,
+    "page_offset": 90,
+    "context": "易豕負塗見豕負塗載鬼一"
+   }
+  ],
+  "豫": [
+   {
+    "op": "D",
+    "reference": "豫",
+    "output": "",
+    "reference_position": 1851,
+    "page": 4,
+    "page_offset": 258,
+    "context": "報太后計猶豫未定卜之兆"
+   }
+  ],
+  "負": [
+   {
+    "op": "D",
+    "reference": "負",
+    "output": "",
+    "reference_position": 1104,
+    "page": 3,
+    "page_offset": 90,
+    "context": "豕負塗見豕負塗載鬼一車"
+   }
+  ],
+  "賁": [
+   {
+    "op": "D",
+    "reference": "賁",
+    "output": "",
+    "reference_position": 1617,
+    "page": 4,
+    "page_offset": 31,
+    "context": "馬之安步孟賁之狐疑不如"
+   }
+  ],
+  "趄": [
+   {
+    "op": "D",
+    "reference": "趄",
+    "output": "",
+    "reference_position": 166,
+    "page": 1,
+    "page_offset": 157,
+    "context": "趑趄其行趑趄易臯緩魯人"
+   }
+  ],
+  "趑": [
+   {
+    "op": "D",
+    "reference": "趑",
+    "output": "",
+    "reference_position": 165,
+    "page": 1,
+    "page_offset": 157,
+    "context": "左趑趄其行趑趄易臯緩魯"
+   }
+  ],
+  "迃": [
+   {
+    "op": "S",
+    "reference": "迃",
+    "output": "十",
+    "reference_position": 860,
+    "page": 2,
+    "page_offset": 372,
+    "context": "集迃回臨事迃回種種遲后"
+   }
+  ],
+  "進": [
+   {
+    "op": "D",
+    "reference": "進",
+    "output": "",
+    "reference_position": 269,
+    "page": 1,
+    "page_offset": 246,
+    "context": "器晚成老後進後進於禮樂"
+   }
+  ],
+  "遂": [
+   {
+    "op": "D",
+    "reference": "遂",
+    "output": "",
+    "reference_position": 1506,
+    "page": 3,
+    "page_offset": 482,
+    "context": "日中不決毛遂按劒歴階而"
+   }
+  ],
+  "達": [
+   {
+    "op": "S",
+    "reference": "達",
+    "output": "逹",
+    "reference_position": 763,
+    "page": 2,
+    "page_offset": 272,
+    "context": "里人之進可達聖賢中道而"
+   }
+  ],
+  "郎": [
+   {
+    "op": "S",
+    "reference": "郎",
+    "output": "即",
+    "reference_position": 2001,
+    "page": 4,
+    "page_offset": 401,
+    "context": "而歸金亡金郎大慙本傳明"
+   }
+  ],
+  "里": [
+   {
+    "op": "I",
+    "reference": "",
+    "output": "里",
+    "reference_position": 2338,
+    "page": 5,
+    "page_offset": 145,
+    "context": "生謂能疑為明何啻千里公"
+   }
+  ],
+  "野": [
+   {
+    "op": "D",
+    "reference": "野",
+    "output": "",
+    "reference_position": 1084,
+    "page": 3,
+    "page_offset": 72,
+    "context": "戰野龍戰于野其血玄黄文"
+   }
+  ],
+  "錄": [
+   {
+    "op": "S",
+    "reference": "錄",
+    "output": "録",
+    "reference_position": 550,
+    "page": 2,
+    "page_offset": 70,
+    "context": "於上行而不錄言曲突者人"
+   }
+  ],
+  "鑑": [
+   {
+    "op": "S",
+    "reference": "鑑",
+    "output": "監",
+    "reference_position": 1475,
+    "page": 3,
+    "page_offset": 453,
+    "context": "之投杼也通鑑周赧王毛遂"
+   }
+  ],
+  "需": [
+   {
+    "op": "D",
+    "reference": "需",
+    "output": "",
+    "reference_position": 204,
+    "page": 1,
+    "page_offset": 193,
+    "context": "事之賊也注需疑則害事佩"
+   }
+  ],
+  "頭": [
+   {
+    "op": "D",
+    "reference": "頭",
+    "output": "",
+    "reference_position": 587,
+    "page": 2,
+    "page_offset": 106,
+    "context": "薪無恩澤焦頭爛額為上客"
+   }
+  ],
+  "額": [
+   {
+    "op": "S",
+    "reference": "額",
+    "output": "漢",
+    "reference_position": 589,
+    "page": 2,
+    "page_offset": 107,
+    "context": "恩澤焦頭爛額為上客邪主"
+   }
+  ],
+  "顔": [
+   {
+    "op": "S",
+    "reference": "顔",
+    "output": "頗",
+    "reference_position": 2359,
+    "page": 5,
+    "page_offset": 167,
+    "context": "性拾塵貳孔顔陸機古今合"
+   }
+  ],
+  "驊": [
+   {
+    "op": "S",
+    "reference": "驊",
+    "output": "驩",
+    "reference_position": 813,
+    "page": 2,
+    "page_offset": 322,
+    "context": "鞭影而奔者驊騮山子也策"
+   }
+  ],
+  "髙": [
+   {
+    "op": "S",
+    "reference": "髙",
+    "output": "高",
+    "reference_position": 1765,
+    "page": 4,
+    "page_offset": 172,
+    "context": "漢大臣皆故髙帝時將習兵"
+   }
+  ],
+  "黄": [
+   {
+    "op": "D",
+    "reference": "黄",
+    "output": "",
+    "reference_position": 628,
+    "page": 2,
+    "page_offset": 143,
+    "context": "上有八字曰黄絹幼婦外孫"
+   }
+  ],
+  "黙": [
+   {
+    "op": "S",
+    "reference": "黙",
+    "output": "異",
+    "reference_position": 846,
+    "page": 2,
+    "page_offset": 355,
+    "context": "矣驤其勉之黙齋文清游公"
+   }
+  ],
+  "龍": [
+   {
+    "op": "D",
+    "reference": "龍",
+    "output": "",
+    "reference_position": 1081,
+    "page": 3,
+    "page_offset": 71,
+    "context": "卜左龍戰野龍戰于野其血"
+   }
+  ],
+  "龜": [
+   {
+    "op": "S",
+    "reference": "龜",
+    "output": "疑",
+    "reference_position": 1051,
+    "page": 3,
+    "page_offset": 47,
+    "context": "卜筮汝則從龜從筮從卿士"
+   }
+  ],
+  "𫎇": [
+   {
+    "op": "S",
+    "reference": "𫎇",
+    "output": "蒙",
+    "reference_position": 1217,
+    "page": 3,
+    "page_offset": 198,
+    "context": "荅曰前在坐𫎇賜酒方欲飲"
+   }
+  ]
+ },
+ "pages": [
+  "古今合璧事類備要卷之三十三續集性行門遲鈍性理發揮遲者速之對鈍者利之反性稟之偏也見殘而不作撫機而不發日月逝矣而坐失時事變亟矣而曰毋動遲鈍者為之乎然孔子去魯曰遲二吾行孟子去齊三宿而後出書則亦曰於予心猶以為速亦揆諸理焉而巳若是者又何遲鈍之病哉自非有得乎時中之道而能弗失之者鮮矣事類有悔六四盱豫悔遲易豫不敏敢謝左趑趄其行易皐緩魯人之皐注皇國也言魯人數年不知吞齊稽首左需疑子行抽劒曰需事之賊也注雪則害禍絃董安于性寛緩以自警噬嚌若不早圗後將左拾瀋無備而官辦者猶也潘汁也言不俻而責辦不可得左哀三晚成大器老後進於禮樂語宿諾子路無後覺以先知竟後知以先一竟一孟困知或1而人之語狷者有所不為也孟見事遲范睢與秦謁者王稽入秦逢丞相稷侯行縣睢曰穰侯專秦權惡内諸侯客我且匿車中稼侯至勞稽因曰謁君得無與諸侯俱來乎稽曰不敢即別去睢曰稼侯智士而嚮疑車中有人忘索之睢下車走曰此必悔之行十餘里果使騎還索車中無客乃巳不及事翟方進號遲頓本傳焦頭爛額初霍氏奢侈茂陵徐生上疏言霍氏泰盛陛下冝以時抑制死使至亡其後霍氏誅威而告者",
+  "皆封人為徐生上書曰客有過主人者見其竈直突傍佇積客謂主人更為曲突逺徙其新不聽且有火患主人喁然俄而失火鄰里共救殺牛置酒謝鄰人灼爛者在於上行而不録言曲突者人謂主人曰鄉使聽客言不費牛酒終止火患今論功而請賔曲突徙新無恩澤後漢為上客邪主人乃寤而請之云云宣帝紀黄絹文楊脩至江南讀曹娥碑碑背上有八字曰外墾曰操不解問脩曰卿知否脩曰知之操曰且勿言待朕思行三十里乃得之今脩解脩曰黄絹色絲絶字幼婦少女妙子外孫女子好字蠡曰受辛辭字操曰一如朕意俗云有智無智校三十里語林李驤字說馬之行地曰騰驤取其駸駸載驟日進光疆也夫人之為善儻亦如是騰驤焉其進豈易量哉馬之進可至千里人之進可逹聖賢中道而止不如毋進李氏外兄之子曰楊孫謂其名不自勵也求易之余為名之驤而字曰進夫蓋甞觀之視鞭影而奔者驩騮山子也策而進者次也儻慤豆遲回屢鞭不前雖有良樂末如之何矣驤其勉之異齋文清游公文集詩集迃回臨事一卷十十一種種遲后山疑惑性理發揮疑生於不明古之君子事事取決於理當於理者行之不合於理者不之行也故胷中洞然了無可疑之事自世道浸微人欲横流取非其有處非其據顛倒於醉來夢往之鄉迷繆於此是彼非之境而疑生矣一可一否而莫知所適從一取一舍而莫知所當决利與害相持正與邪相守率意而行之而悔吝生焉謂能疑為明何啻千里",
+  "事類敗謀蓋疑書害事需事之賊也需疑則左筮從汝則有大疑謀及乃心謀及卿士謀及庶人謀及卜筮汝則卜決以疑從龜從卿士從庶民從是之謂大同書不疑何卜左龍戰野于其血玄黄文言曰隂疑於陽必戰易豕負塗見載鬼一車先張之弧後脫之弧匪寇婚媾往遇雨則吉象曰遇雨之吉羣疑亡也易意竊鈇人有亡鈇其鄰之子視其行也言語竊缺也動作態度無為而不竊缺也伐而得其鈇他日復見其鄰之子動作態度無似竊鈇者列子意盃蛇甞有親客乆闊不復來廣問其故荅曰前在坐蒙賜酒方欲飲見盃中有蛇意甚惡之旣飲而疾于時河南廳事壁上有角方畫作蛇廣意盃中即角影也復置酒於前處謂曰酒中復有所見否答曰所見如初廣乃告之以所以客豁然意解沉痾頓愈普樂廣傳三言市虎龐共與太子質於邯鄲謂魏王曰今一人言市有虎王信乎曰不二人言信乎曰不三人言王信乎曰寡人信之龐共曰夫市無虎明矣而三人言成市虎願王察之韓子告投杼秦王使甘茂約魏以伐韓茂還息壤曰宜陽大縣其實郡也今王倍數險行千里攻之難魯人有與曽參同姓名者殺人人告其母其母織自若也及一人之其母一下機踰墻而走臣之賢不若曽參王之信臣又不如其母疑臣者非特二人臣恐大王之投杼也通監周赧王毛遂按劒平原君至楚與楚王言合從之利害日出而言日中不决歴階而上謂平原君曰從之利害兩言而决耳今日中不决何也玉楚王曰唯唯同孟賁狐疑漢蒯通說韓信曰隨廝養之役者失萬衆之權守儋石之祿者闕卿相之位計誠知之而决不敢行者",
+  "百事之禍也故猛虎之猶豫不如蜂蠆之致螫騏驥之跼躅不如駑馬之安步之不如庸夫之必至雖有舜禹之智嘿而不言不如瘖子之指麾也此言貴能行之本傳楊敞猶與昌邑王淫亂大將軍與車騎將軍張安世謀廢立使大司農田延年報楊敞二驚懼不知所言汗出浹背徒唯唯而巳敞夫人謂敞曰此國大事今議之定君侯不疾應猶與無决先事誅矣傳猶獸名善類與豫同代王猶豫大臣使人迎立與張武等議皆曰漢大臣皆故高帝時將習兵事多謀詐其屬意非止此也特畏髙帝大后威耳今巳誅諸吕新蹀血京師以迎大王為名實不可信願稱疾無往宋昌進曰羣臣之議皆非也云云大臣因天下心而欲迎立大王大王勿疑也代王報太后計未定卜之兆得大横占曰大横庚庚余為天王夏啓以光注猶獸名漢文帝紀腰疑有寳漢攻下殷平懼誅乃封其金與印使使歸羽而平杖劒亡度河舡人見其美丈夫獨行疑其亡將下當器金玉目之欲殺平平心恐乃解衣羸而佐刺舡陳平意疑竊金直不疑文帝時其同舍有告歸誤持其同舍郎金巳而同舍郎竟亡不不疑謝有之買金償後告歸者至而歸金亡金即大慙本傳明珠暗投鄒陽曰明月之夜光之璧以人於道衆莫不按劒相眄本傳黄金衆鑠臣身遠與寡莫為之先衆口鑠金韓退之師說古之豕者必有師師者所以傳道授業解惑也人非生而知之者孰能無惑惑而不從師其為惑也終不解矣生乎吾前其聞道也固先乎吾吾從而師之生乎吾後其聞道也亦先乎吾吾從而師之吾師道也夫庸知其先後生於吾乎是故無貴無賤無長無幻道之所存師之所存也嗟乎師道之不傳也久矣欲人之無惑也難矣古之聖人其出人也逺矣猶",
+  "且從師而問焉今之衆人其去聖人也亦遠矣而耻斈於師是故聖益聖愚益愚其皆出於此乎爰其子擇師而教之於其身也則耻師焉惑矣彼童子之師授之書而習其句讀者也非吾所謂傳道授業解惑者也句讀之不知惑之不解或師焉或不焉小斈而大遺吾未見其明也周茂叔通書公於己公於人未有不公於己而能公於人者明不至則疑生謂能疑為明當千里公篇明何啻千里公明篇詩集掇蜂滅天性拾塵貳孔頗陸機古今合璧事類備要卷之三十三續集"
+ ]
+}

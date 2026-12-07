@@ -1,0 +1,49 @@
+{
+ "page": 3,
+ "column": 12,
+ "crop_sha256": "a89b3bb93cbcb8ffeefcff73af51879d9cbf984fad49c44b0831862fe0f1d088",
+ "text": "母疑臣者非特二人臣恐大\n王之投杼也通監周赧王\n毛遂按劒\n平原君王楚與楚王\n言合從之利害日出",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 126,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "母疑臣者非特二人臣恐大\n王之投杼也通監周赧王\n毛遂按劒\n平原君王楚與楚王\n言合從之利害日出",
+     "block_bbox": [
+      0,
+      0,
+      126,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "page": 2,
+ "column": 7,
+ "crop_sha256": "5c99ded6b5b7177ebcbf1084a68b7a49e54442caf76f8fe21c7e3d69a39e5d37",
+ "text": "量哉馬之進可至千里人之進可逹聖賢中道而止不如毋進\n李氏外兄之子曰楊孫謂其名不自勵也求易之余爲名之驤",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 123,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "量哉馬之進可至千里人之進可逹聖賢中道而止不如毋進\n李氏外兄之子曰楊孫謂其名不自勵也求易之余爲名之驤",
+     "block_bbox": [
+      0,
+      0,
+      123,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

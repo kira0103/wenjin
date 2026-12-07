@@ -1,0 +1,49 @@
+{
+ "page": 5,
+ "column": 1,
+ "crop_sha256": "3c056a048edf5b9f1b019ef8cfa0c25db93411790bce914ddf771fa015d23b39",
+ "text": "且從師而問焉今之衆人其去聖人也亦遠矣而耻斈於師是\n故聖益聖愚益愚其皆出於此乎爰其子擇師而教之於其身",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 124,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "且從師而問焉今之衆人其去聖人也亦遠矣而耻斈於師是\n故聖益聖愚益愚其皆出於此乎爰其子擇師而教之於其身",
+     "block_bbox": [
+      0,
+      0,
+      124,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

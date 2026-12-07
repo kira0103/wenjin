@@ -1,0 +1,46 @@
+{
+  "整页OCR": {
+    "reference_length": 2375,
+    "output_length": 2266,
+    "matches": 2069,
+    "substitutions": 185,
+    "deletions": 121,
+    "insertions": 12,
+    "edit_distance": 318,
+    "CER": 0.13389473684210526,
+    "one_minus_CER": 0.8661052631578947
+  },
+  "整栏OCR": {
+    "reference_length": 2375,
+    "output_length": 2268,
+    "matches": 2037,
+    "substitutions": 205,
+    "deletions": 133,
+    "insertions": 26,
+    "edit_distance": 364,
+    "CER": 0.15326315789473685,
+    "one_minus_CER": 0.8467368421052631
+  },
+  "细分OCR": {
+    "reference_length": 2375,
+    "output_length": 2320,
+    "matches": 2053,
+    "substitutions": 233,
+    "deletions": 89,
+    "insertions": 34,
+    "edit_distance": 356,
+    "CER": 0.14989473684210528,
+    "one_minus_CER": 0.8501052631578947
+  },
+  "影印校读稿": {
+    "reference_length": 2375,
+    "output_length": 2367,
+    "matches": 2265,
+    "substitutions": 98,
+    "deletions": 12,
+    "insertions": 4,
+    "edit_distance": 114,
+    "CER": 0.048,
+    "one_minus_CER": 0.952
+  }
+}

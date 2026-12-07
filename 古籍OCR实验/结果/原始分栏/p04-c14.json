@@ -1,0 +1,49 @@
+{
+ "page": 4,
+ "column": 14,
+ "crop_sha256": "e408a774aeb7b8cf8eba019fc74f039a120e7570d97a0ff82d65050cf8b3cff0",
+ "text": "是故无貴无賤无長无幻道之所存師之所存也嗟乎師道之\n不傳也乆矣欲人之无惑也難矣古之聖人其出人也逺矣猶",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 125,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "是故无貴无賤无長无幻道之所存師之所存也嗟乎師道之\n不傳也乆矣欲人之无惑也難矣古之聖人其出人也逺矣猶",
+     "block_bbox": [
+      0,
+      0,
+      125,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

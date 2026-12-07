@@ -1,0 +1,42 @@
+{
+ "KR2a0001": {
+  "title": "史記",
+  "url": "https://github.com/kanripo/KR2a0001",
+  "sha256": "35bd6f645f86a6c28867049944980b1b4a3d78d404b2b4989d29209c7de7e8d3"
+ },
+ "KR2a0007": {
+  "title": "前漢書",
+  "url": "https://github.com/kanripo/KR2a0007",
+  "sha256": "9b1171ece15b18fd40a6f6562c5e667683ca3a90a6b1238d5e05c1fd335248e8"
+ },
+ "KR2a0015": {
+  "title": "晉書",
+  "url": "https://github.com/kanripo/KR2a0015",
+  "sha256": "5be6f6ba30ea21b75f23de2a0e790521b4b2ed19f224a8cc1e2b79016bdf2a32"
+ },
+ "KR2e0003": {
+  "title": "戰國策",
+  "url": "https://github.com/kanripo/KR2e0003",
+  "sha256": "6ef2e23eacaccad248d0890b8a81f8de7c7e58367cc4d11fff6ebc20b7767b7a"
+ },
+ "KR3c0005": {
+  "title": "韓非子",
+  "url": "https://github.com/kanripo/KR3c0005",
+  "sha256": "206ed5805f1670157f350c6302ba6d4c69035dafdd6e1a3bd4b9c04455e615b7"
+ },
+ "KR4c0045": {
+  "title": "五百家注昌黎文集",
+  "url": "https://github.com/kanripo/KR4c0045",
+  "sha256": "377265112dcfc8e2cfb9c23a48816ad56b2290ae490b82b586c4ce2c30308523"
+ },
+ "KR1b0003": {
+  "title": "尚書正義",
+  "url": "https://github.com/kanripo/KR1b0003",
+  "sha256": "8f57918f56c86aca3e4681d89d9e85f880b908abdde044c7d7dc4cc95bfe8aa4"
+ },
+ "KR1h0003": {
+  "title": "孟子注疏",
+  "url": "https://github.com/kanripo/KR1h0003",
+  "sha256": "5a8d14a8c1cc128e9a3c211512947245bb9861cb31c27333c12773d8b544f617"
+ }
+}

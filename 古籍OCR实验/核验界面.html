@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>续集第三十三卷 · 影印核验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282720;background:#f8f7f3;font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:28px 34px 56px}header,.toolbar,.controls,.actions,.links{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:16px;border-bottom:2px solid #35342d}h1,h2,p{margin:0}h1{font:600 27px/1.35 "Songti SC",SimSun,serif}h2{font-size:18px}button,select,input{font:inherit;color:inherit}button,select,input{border:1px solid #aaa89c;background:#fffefa;border-radius:4px;padding:6px 10px}button{cursor:pointer}button:hover{background:#eeeae2}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a34436;outline-offset:2px}button.dark{background:#34372e;color:white;border-color:#34372e}button:disabled{opacity:.45;cursor:default}small,.muted{color:#625e55;font-size:13px}a{color:#783c2f;text-underline-offset:3px}details{padding:12px 0;border-bottom:1px solid #c7c3b9}summary{cursor:pointer}table{width:100%;border-collapse:collapse}td,th{padding:5px 8px;text-align:left;border-bottom:1px solid #dedbd3}th{font-size:13px}.toolbar{padding:16px 0;justify-content:space-between}.work{border-top:1px solid #b8b5aa;display:grid;grid-template-columns:minmax(250px,.82fr) minmax(310px,1.25fr);gap:28px;padding-top:16px}.plate{background:#e8e5dc;display:flex;align-items:center;justify-content:center;min-height:320px;margin:9px 0;padding:10px}.plate img{display:block;max-width:100%;max-height:480px;width:auto;height:auto}.plate a{display:block}.reading{font:22px/1.55 "SimSun-ExtB","SimSun","PMingLiU",serif;overflow-wrap:anywhere}.context{background:white;border:1px solid #d6d2c8;padding:12px 14px;margin:12px 0}.context mark{background:#f2d5b5;color:#502f1f;padding:1px 3px}.entry{border-bottom:1px solid #d8d4ca;padding:8px 0;display:grid;grid-template-columns:145px 1fr;align-items:baseline}.entry span:first-child{color:#5d594e}.controls{margin:14px 0}.controls select{min-width:175px}.custom{width:100%}.actions{justify-content:space-between;margin-top:18px}.links{gap:14px}.notice{min-height:1.5em;color:#623622}#jump{max-width:265px}.next{margin-left:auto}.context:empty{display:none}aside p{margin:5px 0}#item[hidden],#custom[hidden]{display:none}#summaryTable{overflow-x:auto}#status{font-variant-numeric:tabular-nums}#search{max-width:150px}
+@media(max-width:720px){main{padding:15px 14px 30px}.work{grid-template-columns:1fr;gap:12px}.plate{min-height:190px}.plate img{max-height:310px}h1{font-size:22px}.toolbar{align-items:flex-start}.entry{grid-template-columns:120px 1fr}.controls{gap:5px}#jump{max-width:180px}}
+</style>
+<main><header><div><h1>续集第三十三卷 · 影印核验</h1><small>《古今合璧事類備要》　点校稿第 15 版</small></div><div class="links"><button id="import">导入已有核验</button><input id="file" type="file" accept=".json" hidden><button class="dark" id="export">导出核验结果</button></div></header>
+<details><summary id="overview"></summary><aside id="summaryTable"></aside></details>
+<div class="toolbar"><div class="links"><label>查看 <select id="filter"><option value="all">全部差异</option><option value="pending">待核验</option><option value="agree">三稿一致、与点校稿不同</option><option value="auto">自动稿有差异</option><option value="reviewed">已记录</option></select></label><label>检索 <input id="search" placeholder="字、上下文或编号"></label></div><span id="status"></span></div>
+<div class="links"><label>跳到 <select id="jump"></select></label><button id="prev">上一条</button><button id="next">下一条</button></div>
+<section class="work" id="item"><div><h2 id="location"></h2><div class="plate"><a id="large" target="_blank"><img id="image" alt="影印局部"></a></div><div class="links"><a id="full" target="_blank">打开整栏原图</a><a id="pdf" target="_blank">打开 PDF 原页</a></div><small>局部按识别文本估位。遇到跨栏或漏字，请查整栏和相邻栏。</small></div>
+<div><h2 id="caseTitle"></h2><p class="context reading" id="context"></p><div id="readings"></div><div class="controls"><label for="decision">我的判读</label><select id="decision"></select></div><input class="custom" id="custom" hidden placeholder="录入原图所见文字；原图无此字，可留空后保存。"><div class="actions"><button id="save" class="dark">保存判读</button><button id="saveNext">保存并看下一条</button></div><p class="notice" id="notice" aria-live="polite"></p><small>记录会保存在当前浏览器。导出的 JSON 可在下次继续核验，也可交回复评。</small></div></section></main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+"use strict";
+const M=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id), key="xj033-review-"+M.pack;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shown=s=>s||"∅", percent=n=>n.toFixed(2)+"%";
+let records={}, list=[], selected=null;
+try{records=JSON.parse(localStorage.getItem(key)||"{}")}catch{}
+const modes=["keep","auto","calibrated","reading","custom","defer"], labels=["保留点校稿","采纳自动 OCR","采纳留页校准稿","采纳影印校读候选","自行录字","暂存疑"];
+function store(){try{localStorage.setItem(key,JSON.stringify(records));return true}catch{return false}}
+function filtered(c){const mode=$("filter").value,q=$("search").value.trim(),d=records[c.id];
+ return (mode==="all"||(mode==="pending"&&(!d||d.mode==="defer"))||(mode==="reviewed"&&d)||(mode==="auto"&&c.errors[0])||(mode==="agree"&&c.options.every(w=>w===c.options[0])&&c.old!==c.options[0]))&&(!q||(c.id+" "+c.left+c.old+c.right+" "+c.options.join(" ")).includes(q))}
+function rebuild(want){list=M.cases.filter(filtered);selected=list.find(c=>c.id===want)||list[0];$("jump").innerHTML=list.map(c=>'<option value="'+c.id+'">'+c.id+'　页'+c.page+' 栏'+c.column+'　'+esc(shown(c.old))+'</option>').join("");paint()}
+function paint(){const done=Object.values(records).filter(r=>r.mode!=="defer").length;$("status").textContent="已判 "+done+" / "+M.cases.length+" 条";$("item").hidden=!selected;$("prev").disabled=!selected||list[0]===selected;$("next").disabled=!selected||list.at(-1)===selected;
+ if(!selected){$("notice").textContent="";return}const c=selected;$("jump").value=c.id;$("location").textContent="影印第 "+c.page+" 页 · 右起第 "+c.column+" 栏";$("caseTitle").textContent=c.id+"　字位 "+(c.start===c.end?"第 "+(c.start+1)+" 字前":c.start+1+(c.end>c.start+1?"–"+c.end:""));
+ $("context").innerHTML=esc(c.left)+"<mark>"+esc(shown(c.old))+"</mark>"+esc(c.right);$("readings").innerHTML=["点校稿","自动 OCR","留页校准稿","影印校读候选"].map((s,i)=>'<div class="entry"><span>'+s+'</span><span class="reading">'+esc(shown(i?c.options[i-1]:c.old))+'</span></div>').join("");
+ $("image").src=c.crop;$("large").href=c.full;$("full").href=c.full;$("pdf").href=M.pdf+"#page="+c.page;
+ $("decision").innerHTML='<option value="">请选择</option>'+modes.map((s,i)=>'<option value="'+s+'">'+labels[i]+'</option>').join("");const d=records[c.id];$("decision").value=d?.mode||"";$("custom").value=d?.text||"";$("custom").hidden=$("decision").value!=="custom";$("notice").textContent=d?"已记录 · "+labels[modes.indexOf(d.mode)]:""}
+function step(n){const k=list.indexOf(selected)+n;if(k>=0&&k<list.length){selected=list[k];paint()}}
+function save(forward){const mode=$("decision").value;if(!mode){$("notice").textContent="请先选择判读。";return}
+ const c=selected,next=list[list.indexOf(c)+1]?.id,txt=$("custom").value.trim();
+ if(mode==="custom"&&!txt&&!confirm("将这一段改为空字串？"))return;
+ records[c.id]={mode,...(mode==="custom"?{text:txt}:{})};const ok=store();rebuild(forward?next:c.id);$("notice").textContent=ok?"判读已保存。":"当前浏览器未保存，请导出核验结果。"}
+$("overview").textContent="核验说明、已确认的 3 处勘误及当前成绩";
+const rows=M.names.slice(0,2).map((n,i)=>{const a=M.scores[n]["已勘误"];return "<tr><td>"+["自动 OCR＋体例整理","同卷四页校准，逐页留出"][i]+"</td><td>"+a.edits+"</td><td>"+percent(100-a.cer_percent)+"</td><td>"+a.types+"</td><td>"+percent(a.type_percent)+"</td></tr>"}).join("");
+$("summaryTable").innerHTML="<p>点校稿去标点后 2,375 字，扣除影印竖划对应的 91 个字位，计分 2,284 字。∅ 表示该稿在此处无字。</p><p>同一参考字的错识和漏识合并计一种，多识按多出的字归类。全卷允许至多 22 种。影印校读候选曾参考点校稿，供辨字时参考。各稿一致的字位也可能有误。</p><p>已确认：第 1 页第 6 栏「六二」改「六四」；第 1 页第 3 栏及第 2 页第 12 栏的「事理發揮」均改「性理發揮」。</p><table><tr><th>方法</th><th>逐字差错</th><th>逐字准确率</th><th>错字种类</th><th>去重错误率</th></tr>"+rows+"</table>";
+$("decision").onchange=()=>{$("custom").hidden=$("decision").value!=="custom";if(!$("custom").hidden)$("custom").focus()};
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("jump").onchange=e=>{selected=list.find(c=>c.id===e.target.value);paint()};$("filter").onchange=$("search").oninput=()=>rebuild(selected?.id);
+$("save").onclick=()=>save(false);$("saveNext").onclick=()=>save(true);
+$("export").onclick=()=>{const data={pack:M.pack,revision:15,unit:M.unit,decisions:records};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="续集第三十三卷_人工核验结果.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("import").onclick=()=>$("file").click();$("file").onchange=async e=>{try{const file=JSON.parse(await e.target.files[0].text());
+ if(file.pack!==M.pack||!file.decisions||typeof file.decisions!=="object"||Array.isArray(file.decisions))throw Error("核验文件与本清单不匹配");
+ for(const [id,d] of Object.entries(file.decisions))if(!M.cases.some(c=>c.id===id)||!modes.includes(d?.mode)||(d.mode==="custom"&&typeof d.text!=="string"))throw Error("判读格式有误");
+ const conflicts=Object.keys(file.decisions).filter(id=>records[id]&&JSON.stringify(records[id])!==JSON.stringify(file.decisions[id]));
+ if(conflicts.length&&!confirm("导入文件将替换 "+conflicts.length+" 条已有判读，继续？"))return;
+ Object.assign(records,file.decisions);store();rebuild(selected?.id);$("notice").textContent="已导入核验记录。"}catch(err){alert(err.message)}finally{e.target.value=""}};
+rebuild();
+</script></html>

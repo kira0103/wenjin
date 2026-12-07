@@ -1,0 +1,35 @@
+[
+ {
+  "page": 1,
+  "column": 3,
+  "reference_position": 25,
+  "old": "事",
+  "new": "性",
+  "context": "性行門遲鈍事理發揮遲者速之對",
+  "label": "栏目题",
+  "authority": "用户确认影印读法",
+  "image": "版面异文/p1c3.png"
+ },
+ {
+  "page": 1,
+  "column": 6,
+  "reference_position": 145,
+  "old": "二",
+  "new": "四",
+  "context": "事類有悔六二盱豫悔遲有悔",
+  "label": "六四",
+  "authority": "用户确认影印读法",
+  "image": "版面异文/p1c6.png"
+ },
+ {
+  "page": 2,
+  "column": 12,
+  "reference_position": 869,
+  "old": "事",
+  "new": "性",
+  "context": "種種遲后山疑惑事理發揮疑生于不明",
+  "label": "栏目题",
+  "authority": "用户确认影印读法",
+  "image": "版面异文/p2c12.png"
+ }
+]

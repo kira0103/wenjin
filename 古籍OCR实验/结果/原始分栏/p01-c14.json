@@ -1,0 +1,49 @@
+{
+ "page": 1,
+ "column": 14,
+ "crop_sha256": "5f5ae88437f30b0f5b0a3e8e9fc2f2643390c04669182a9174bd79212337879b",
+ "text": "焦頭爛額\n初霍氏奢侈茂陵徐生上䟽言霍氏泰盛陛下\n冝以時抑制死使至亡其後霍氏誅威而告者",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 126,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "焦頭爛額\n初霍氏奢侈茂陵徐生上䟽言霍氏泰盛陛下\n冝以時抑制死使至亡其後霍氏誅威而告者",
+     "block_bbox": [
+      0,
+      0,
+      126,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

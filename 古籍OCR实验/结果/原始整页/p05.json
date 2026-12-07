@@ -1,0 +1,314 @@
+{
+ "page": 5,
+ "text": "且從師而問焉今之衆人其去聖人也亦逺矣而耻斈於師是\n故聖益聖愚益愚其皆出於此乎愛其子擇師而教之於其身\n也則耻師焉惑矣彼童子之師授之書而習其句讀者也非吾\n所謂傳道授業解惑者也句讀之不知惑之不解或師焉或不\n焉小斈而大遺\n吾未見其明也\n周茂叔通書\n公於己公於人未有不公\n於己而能公於人者明不\n至則疑生謂能疑爲\n明可當千里公明篇\n明何啻千里公明篇\n詩集\n掇蜂\n滅天性拾\n塵貳孔頗陸機\n古今合璧事類備要卷之三十三\n續集",
+ "raw": {
+  "res": {
+   "input_path": "/mnt/e/写作软件/古籍OCR实验/运行缓存/ocr-vl16/pages/5.png",
+   "page_index": null,
+   "page_count": null,
+   "width": 2006,
+   "height": 1536,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": true,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "vertical_text",
+     "block_content": "且從師而問焉今之衆人其去聖人也亦逺矣而耻斈於師是\n故聖益聖愚益愚其皆出於此乎愛其子擇師而教之於其身\n也則耻師焉惑矣彼童子之師授之書而習其句讀者也非吾\n所謂傳道授業解惑者也句讀之不知惑之不解或師焉或不\n焉小斈而大遺\n吾未見其明也\n周茂叔通書\n公於己公於人未有不公\n於己而能公於人者明不\n至則疑生謂能疑爲\n明可當千里公明篇",
+     "block_bbox": [
+      1428,
+      113,
+      1902,
+      1439
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0,
+     "block_polygon_points": [
+      [
+       1428.0,
+       113.0
+      ],
+      [
+       1902.0,
+       113.0
+      ],
+      [
+       1902.0,
+       1439.0
+      ],
+      [
+       1428.0,
+       1439.0
+      ]
+     ]
+    },
+    {
+     "block_label": "vertical_text",
+     "block_content": "明何啻千里公明篇",
+     "block_bbox": [
+      1410,
+      127,
+      1469,
+      573
+     ],
+     "block_id": 1,
+     "block_order": 2,
+     "group_id": 1,
+     "block_polygon_points": [
+      [
+       1410.0,
+       127.0
+      ],
+      [
+       1469.0,
+       127.0
+      ],
+      [
+       1469.0,
+       573.0
+      ],
+      [
+       1410.0,
+       573.0
+      ]
+     ]
+    },
+    {
+     "block_label": "vertical_text",
+     "block_content": "詩集\n掇蜂\n滅天性拾\n塵貳孔頗陸機",
+     "block_bbox": [
+      1297,
+      128,
+      1404,
+      1344
+     ],
+     "block_id": 2,
+     "block_order": 3,
+     "group_id": 2,
+     "block_polygon_points": [
+      [
+       1297.0,
+       128.0
+      ],
+      [
+       1404.0,
+       128.0
+      ],
+      [
+       1404.0,
+       1344.0
+      ],
+      [
+       1297.0,
+       1344.0
+      ]
+     ]
+    },
+    {
+     "block_label": "vertical_text",
+     "block_content": "古今合璧事類備要卷之三十三\n續集",
+     "block_bbox": [
+      620,
+      119,
+      1239,
+      1445
+     ],
+     "block_id": 3,
+     "block_order": 4,
+     "group_id": 3,
+     "block_polygon_points": [
+      [
+       620.0,
+       119.0
+      ],
+      [
+       1239.0,
+       119.0
+      ],
+      [
+       1239.0,
+       1445.0
+      ],
+      [
+       620.0,
+       1445.0
+      ]
+     ]
+    }
+   ],
+   "layout_det_res": {
+    "input_path": null,
+    "page_index": null,
+    "boxes": [
+     {
+      "cls_id": 23,
+      "label": "vertical_text",
+      "score": 0.7676649689674377,
+      "coordinate": [
+       1428,
+       113,
+       1902,
+       1439
+      ],
+      "order": 1,
+      "polygon_points": [
+       [
+        1428.0,
+        113.0
+       ],
+       [
+        1902.0,
+        113.0
+       ],
+       [
+        1902.0,
+        1439.0
+       ],
+       [
+        1428.0,
+        1439.0
+       ]
+      ]
+     },
+     {
+      "cls_id": 23,
+      "label": "vertical_text",
+      "score": 0.3480316400527954,
+      "coordinate": [
+       1410,
+       127,
+       1469,
+       573
+      ],
+      "order": 2,
+      "polygon_points": [
+       [
+        1410.0,
+        127.0
+       ],
+       [
+        1469.0,
+        127.0
+       ],
+       [
+        1469.0,
+        573.0
+       ],
+       [
+        1410.0,
+        573.0
+       ]
+      ]
+     },
+     {
+      "cls_id": 23,
+      "label": "vertical_text",
+      "score": 0.31114915013313293,
+      "coordinate": [
+       1297,
+       128,
+       1404,
+       1344
+      ],
+      "order": 3,
+      "polygon_points": [
+       [
+        1297.0,
+        128.0
+       ],
+       [
+        1404.0,
+        128.0
+       ],
+       [
+        1404.0,
+        1344.0
+       ],
+       [
+        1297.0,
+        1344.0
+       ]
+      ]
+     },
+     {
+      "cls_id": 23,
+      "label": "vertical_text",
+      "score": 0.33802488446235657,
+      "coordinate": [
+       620,
+       119,
+       1239,
+       1445
+      ],
+      "order": 4,
+      "polygon_points": [
+       [
+        620.0,
+        119.0
+       ],
+       [
+        1239.0,
+        119.0
+       ],
+       [
+        1239.0,
+        1445.0
+       ],
+       [
+        620.0,
+        1445.0
+       ]
+      ]
+     },
+     {
+      "cls_id": 23,
+      "label": "vertical_text",
+      "score": 0.34326282143592834,
+      "coordinate": [
+       613,
+       125,
+       797,
+       1443
+      ],
+      "order": 5,
+      "polygon_points": [
+       [
+        613.0,
+        125.0
+       ],
+       [
+        797.0,
+        125.0
+       ],
+       [
+        797.0,
+        1443.0
+       ],
+       [
+        613.0,
+        1443.0
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

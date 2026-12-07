@@ -1,0 +1,49 @@
+{
+ "page": 2,
+ "column": 13,
+ "crop_sha256": "4ab1f22969e1f56d32a4baf14e67982a1ab0f15d80aeadf2d4b32d4b30b9a20d",
+ "text": "疑之事自丗道浸微人欲橫流取非其有處非其據顛倒於\n醉來夢往之鄉迷繆於此是彼非之境而疑生矣一可一否",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 126,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "疑之事自丗道浸微人欲橫流取非其有處非其據顛倒於\n醉來夢往之鄉迷繆於此是彼非之境而疑生矣一可一否",
+     "block_bbox": [
+      0,
+      0,
+      126,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

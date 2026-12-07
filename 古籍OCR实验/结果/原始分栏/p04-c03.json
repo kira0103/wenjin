@@ -1,0 +1,49 @@
+{
+ "page": 4,
+ "column": 3,
+ "crop_sha256": "86679051a893a1539da5415b75c519bb0cbbcd52e4f6fcfea8592c63cc9c0093",
+ "text": "謀廢立使大司農田延年報楊敞二驚懼不知所言汗出浹背\n徒唯唯而巳敞夫人謂敞曰此国大事今議之定君侯不疾應",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 124,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "謀廢立使大司農田延年報楊敞二驚懼不知所言汗出浹背\n徒唯唯而巳敞夫人謂敞曰此国大事今議之定君侯不疾應",
+     "block_bbox": [
+      0,
+      0,
+      124,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

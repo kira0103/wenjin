@@ -1,0 +1,12 @@
+{
+  "database": "E:\\写作软件\\.local\\portal-data-current\\workspaces\\5f802b4c0d5a4dea84d1f21e5fd9a251\\library.sqlite",
+  "container_path": "/data/workspaces/5f802b4c0d5a4dea84d1f21e5fd9a251/library.sqlite",
+  "unit_id": "4b850137c0efe2e844d244f2",
+  "title": "续集第三十三卷",
+  "revision": 15,
+  "created_at": "2026-12-01T15:22:26+00:00",
+  "current_revision": 15,
+  "equals_current": true,
+  "table": "unit_versions.content",
+  "sha256": "ef873b56078cdb7e751c81bcc5ed8149365b685c5f9792a34581dbd9cd02f580"
+}

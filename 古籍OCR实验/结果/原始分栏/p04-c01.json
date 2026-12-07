@@ -1,0 +1,49 @@
+{
+ "page": 4,
+ "column": 1,
+ "crop_sha256": "1c46461ed6779acb766a3dbe3e7600777ba0d3b2ade7d6356bb48b460c52780b",
+ "text": "百事之禍也故猛虎之猶豫不如蜂蠆之致螫騏驥之跼躅不\n如駑馬之安步之不如庸夫之必至雖有舜禹之智",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 124,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "百事之禍也故猛虎之猶豫不如蜂蠆之致螫騏驥之跼躅不\n如駑馬之安步之不如庸夫之必至雖有舜禹之智",
+     "block_bbox": [
+      0,
+      0,
+      124,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

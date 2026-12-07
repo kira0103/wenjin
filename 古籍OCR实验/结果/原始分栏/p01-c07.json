@@ -1,0 +1,49 @@
+{
+ "page": 1,
+ "column": 7,
+ "crop_sha256": "1b5258c0dd3d1f2c3bf369f230adb632c094800c79c27332f222a00075098a61",
+ "text": "皐緩魯人之皐注一一也言魯人\n數年不知吞齊稽首左\n雲而疑子行抽劒曰需事\n之賊也注一一則",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 124,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "皐緩魯人之皐注一一也言魯人\n數年不知吞齊稽首左\n雲而疑子行抽劒曰需事\n之賊也注一一則",
+     "block_bbox": [
+      0,
+      0,
+      124,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

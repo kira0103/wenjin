@@ -1,0 +1,49 @@
+{
+ "page": 2,
+ "column": 2,
+ "crop_sha256": "69a7d50592d0948f44d9c85a8827ffbba5a4b0a00c2a4d2ff4776298c2d92d50",
+ "text": "俄而失火鄰里共救殺牛置酒謝鄰人灼爛者在於上行而不\n録言曲突者人謂主人曰鄉使聽客言不費牛酒終止火患今",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 123,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "俄而失火鄰里共救殺牛置酒謝鄰人灼爛者在於上行而不\n録言曲突者人謂主人曰鄉使聽客言不費牛酒終止火患今",
+     "block_bbox": [
+      0,
+      0,
+      123,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

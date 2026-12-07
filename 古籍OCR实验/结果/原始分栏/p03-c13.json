@@ -1,0 +1,49 @@
+{
+ "page": 3,
+ "column": 13,
+ "crop_sha256": "6cbfb39c13bfc7a818c1e1b9aaa44f9467e0f29dca6b4e05433f31f7b8d6d2b2",
+ "text": "而言曰中不决\n歷階而上謂平原君曰從之利\n害两言而决耳今日中不决何也\n楚王曰唯唯同\n孟",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 126,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "而言曰中不决\n歷階而上謂平原君曰從之利\n害两言而决耳今日中不决何也\n楚王曰唯唯同\n孟",
+     "block_bbox": [
+      0,
+      0,
+      126,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}

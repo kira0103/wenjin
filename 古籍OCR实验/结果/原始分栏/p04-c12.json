@@ -1,0 +1,49 @@
+{
+ "page": 4,
+ "column": 12,
+ "crop_sha256": "ff314e139cb3ee1e0bbf5adc33fdd9994fac237e7f88af9204d082c1c48e38b3",
+ "text": "師說\n古之豕者必有師師者所以傳道授業解惑也人非生\n而知之者孰能无惑惑而不從師其為惑也終不解矣",
+ "raw": {
+  "res": {
+   "input_path": null,
+   "page_index": null,
+   "page_count": null,
+   "width": 125,
+   "height": 1338,
+   "model_settings": {
+    "use_doc_preprocessor": false,
+    "use_layout_detection": false,
+    "use_chart_recognition": false,
+    "use_seal_recognition": false,
+    "use_ocr_for_image_block": false,
+    "format_block_content": false,
+    "merge_layout_blocks": true,
+    "markdown_ignore_labels": [
+     "number",
+     "footnote",
+     "header",
+     "header_image",
+     "footer",
+     "footer_image",
+     "aside_text"
+    ],
+    "return_layout_polygon_points": true
+   },
+   "parsing_res_list": [
+    {
+     "block_label": "ocr",
+     "block_content": "師說\n古之豕者必有師師者所以傳道授業解惑也人非生\n而知之者孰能无惑惑而不從師其為惑也終不解矣",
+     "block_bbox": [
+      0,
+      0,
+      125,
+      1338
+     ],
+     "block_id": 0,
+     "block_order": 1,
+     "group_id": 0
+    }
+   ]
+  }
+ }
+}
