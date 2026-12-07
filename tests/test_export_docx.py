@@ -1,6 +1,7 @@
 """Unit tests for the single-volume Word manuscript export."""
 import io
 import json
+import re
 import tempfile
 import unittest
 import zipfile
@@ -25,10 +26,11 @@ CONTENT = (
 
 
 class BuildTests(unittest.TestCase):
-    def test_builds_docx_with_structure_and_warning_header_data(self):
+    def test_builds_docx_with_structure_and_preserves_pua(self):
         data, warnings = export_docx.build(CONTENT, '前集第一卷', '合璧事類備要_点校')
         self.assertEqual(warnings['pua'], 0)
-        self.assertEqual(warnings['mapped'], 1)
+        self.assertEqual(warnings['mapped'], 0)
+        self.assertEqual(warnings['preserved'], 1)
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             document = archive.read('word/document.xml').decode('utf-8')
             styles = archive.read('word/styles.xml').decode('utf-8')
@@ -39,16 +41,37 @@ class BuildTests(unittest.TestCase):
         self.assertIn('黑体', styles)
         self.assertIn('《合璧事類備要》', header)
         self.assertIn('PAGE', footer)
-        # 私用区字已还原成扩展 B 区真字，并使用 SimSun-ExtB 字体。
-        self.assertIn('𤣥', document)
-        self.assertIn('SimSun-ExtB', document)
-        self.assertNotIn('\uea20', document)
+        # 默认保留原稿私用区字，不自动映射成常用字。
+        self.assertIn('\uea20', document)
+        self.assertNotIn('玄', document)
+        self.assertNotIn('SimSun-ExtB', document)
         # Pending notes are never included.
         self.assertNotIn('待核', document)
 
-    def test_unmapped_pua_becomes_box_and_is_listed(self):
+    def test_opt_in_pua_mapping_remains_available(self):
+        data, warnings = export_docx.build(CONTENT, '前集第一卷', '合璧事類備要_点校', preserve_pua=False)
+        self.assertEqual(warnings['mapped'], 1)
+        self.assertEqual(warnings['preserved'], 0)
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            document = archive.read('word/document.xml').decode('utf-8')
+        self.assertIn('玄', document)
+        self.assertNotIn('\uea20', document)
+
+    def test_unmapped_pua_is_preserved_by_default(self):
         content = CONTENT + '　　附考\ue7e8。\r\n'
         data, warnings = export_docx.build(content, '前集第一卷', '合璧事類備要_点校', include_unresolved_list=True)
+        self.assertEqual(warnings['pua'], 0)
+        self.assertEqual(warnings['preserved'], 2)
+        self.assertEqual(warnings['unresolved'], [])
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            document = archive.read('word/document.xml').decode('utf-8')
+        self.assertIn('\ue7e8', document)
+        self.assertNotIn('□', document)
+        self.assertNotIn('未能自动还原', document)
+
+    def test_opt_in_unmapped_pua_becomes_box_and_is_listed(self):
+        content = CONTENT + '　　附考\ue7e8。\r\n'
+        data, warnings = export_docx.build(content, '前集第一卷', '合璧事類備要_点校', include_unresolved_list=True, preserve_pua=False)
         self.assertEqual(warnings['pua'], 1)
         self.assertEqual(warnings['mapped'], 1)
         self.assertEqual(warnings['unresolved'][0]['codepoint'], 'U+E7E8')
@@ -59,11 +82,33 @@ class BuildTests(unittest.TestCase):
         self.assertIn('未能自动还原', document)
         self.assertIn('U+E7E8', document)
 
+    def test_semantic_format_spans_apply_to_docx_runs(self):
+        content = '甲小字部分乙丙丁\n'
+        data, _ = export_docx.build(content, '前集第一卷', '合璧事類備要_点校',
+                                    formats=[{'start': 1, 'end': 5, 'style': 'small'},
+                                             {'start': 5, 'end': 7, 'style': 'kai'}])
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            document = archive.read('word/document.xml').decode('utf-8')
+        runs = re.findall(r'<w:r>.*?</w:r>', document)
+        def run_for(text):
+            return next((run for run in runs if text in run), '')
+        plain = run_for('甲')
+        small = run_for('小字部分')
+        kai = run_for('乙丙')
+        self.assertIn('w:val="24"', plain)
+        self.assertIn('w:val="18"', small)
+        self.assertIn('楷体', kai)
+        self.assertIn('w:val="24"', kai)
+        # 待核/标记类文字不会被格式区间误伤
+        self.assertNotIn('w:val="18"', plain)
+
     def test_pua_mapping_data_covers_known_codes(self):
         entries = export_docx.pua_entries()
-        self.assertEqual(entries['EA20']['char'], '𤣥')
+        self.assertEqual(entries['EA20']['char'], '玄')
         self.assertEqual(entries['EA5B']['char'], '𫝊')
         self.assertEqual(entries['EDAB']['char'], '絃')
+        self.assertEqual(entries['E7B5']['char'], '候')
+        self.assertEqual(entries['E7B6']['char'], '候')
         self.assertIn('description', entries['E7E8'])
 
     def test_book_title_uses_project_not_first_quoted_source(self):
@@ -146,7 +191,7 @@ class ApiTests(unittest.TestCase):
             json={'expected_revision': revision, 'content': content, 'notes': [], 'status': 'review'},
         )
 
-    def test_export_returns_word_attachment_with_warning_headers(self):
+    def test_export_returns_word_attachment_with_preserved_pua(self):
         response = self.export()
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.headers['content-type'], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
@@ -154,12 +199,14 @@ class ApiTests(unittest.TestCase):
         self.assertIn('.docx', response.headers['content-disposition'])
         self.assertEqual(response.headers['x-wenjin-export-pua'], '0')
         self.assertEqual(response.headers['x-wenjin-export-warnings'], '0')
-        self.assertEqual(response.headers['x-wenjin-export-mapped'], '1')
+        self.assertEqual(response.headers['x-wenjin-export-mapped'], '0')
+        self.assertEqual(response.headers['x-wenjin-export-preserved'], '1')
         with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
             self.assertIn('word/document.xml', archive.namelist())
             document = archive.read('word/document.xml').decode('utf-8')
         self.assertIn('前集第一卷', document)
-        self.assertIn('𤣥', document)
+        self.assertIn('\uea20', document)
+        self.assertNotIn('玄', document)
         self.assertNotIn('待核', document)
 
     def test_stale_revision_is_rejected(self):
@@ -187,7 +234,8 @@ class ApiTests(unittest.TestCase):
         self.assertIn('.zip', response.headers['content-disposition'])
         self.assertEqual(response.headers['x-wenjin-export-pua'], '0')
         self.assertEqual(response.headers['x-wenjin-export-warnings'], '0')
-        self.assertEqual(response.headers['x-wenjin-export-mapped'], '2')
+        self.assertEqual(response.headers['x-wenjin-export-mapped'], '0')
+        self.assertEqual(response.headers['x-wenjin-export-preserved'], '2')
         with zipfile.ZipFile(io.BytesIO(response.content)) as bundle:
             names = bundle.namelist()
             self.assertEqual(len(names), 2)
@@ -199,7 +247,29 @@ class ApiTests(unittest.TestCase):
         empty = self.client.post('/api/exports/units/docx', json={'unit_ids': []})
         self.assertEqual(empty.status_code, 422)
 
-    def test_batch_export_writes_unresolved_list(self):
+    def test_unit_formats_are_saved_with_versions_and_applied_to_export(self):
+        start = CONTENT.index('羣物之祖')
+        end = start + len('羣物之祖')
+        formats = [{'start': start, 'end': end, 'style': 'small'}]
+        saved = self.client.put(f'/api/units/{self.unit_id}', json={
+            'expected_revision': 1, 'content': CONTENT, 'notes': [], 'formats': formats, 'status': 'review'})
+        self.assertEqual(saved.status_code, 200, saved.text)
+        body = saved.json()
+        self.assertEqual(body['formats'], formats)
+        self.assertEqual(body['revision'], 2)
+        version = self.client.get(f'/api/units/{self.unit_id}/versions/2')
+        self.assertEqual(version.status_code, 200, version.text)
+        self.assertEqual(version.json()['formats'], formats)
+        response = self.client.post(f'/api/units/{self.unit_id}/export/docx', json={
+            'expected_revision': 2, 'content': CONTENT, 'notes': [], 'status': 'review', 'formats': formats})
+        self.assertEqual(response.status_code, 200, response.text)
+        with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+            document = archive.read('word/document.xml').decode('utf-8')
+        runs = re.findall(r'<w:r>.*?</w:r>', document)
+        target = next((run for run in runs if '羣物之祖' in run), '')
+        self.assertIn('w:val="18"', target)
+
+    def test_batch_export_preserves_pua_without_warning_list(self):
         timestamp = service.utc_now()
         content = CONTENT + '　　附考\ue7e8。\r\n'
         with service.connection() as db:
@@ -211,14 +281,15 @@ class ApiTests(unittest.TestCase):
             )
         response = self.client.post('/api/exports/units/docx', json={'unit_ids': [self.unit_id, 'unit-docx-unresolved']})
         self.assertEqual(response.status_code, 200, response.text)
-        self.assertEqual(response.headers['x-wenjin-export-pua'], '1')
-        self.assertEqual(response.headers['x-wenjin-export-mapped'], '2')
+        self.assertEqual(response.headers['x-wenjin-export-pua'], '0')
+        self.assertEqual(response.headers['x-wenjin-export-mapped'], '0')
+        self.assertEqual(response.headers['x-wenjin-export-preserved'], '3')
         with zipfile.ZipFile(io.BytesIO(response.content)) as bundle:
             names = bundle.namelist()
-            self.assertIn('_私用区待人工处理清单.txt', names)
-            report = bundle.read('_私用区待人工处理清单.txt').decode('utf-8')
-        self.assertIn('U+E7E8', report)
-        self.assertIn('待人工处理：1 处', report)
+            self.assertNotIn('_私用区待人工处理清单.txt', names)
+            first = bundle.read(next(name for name in names if '前集第一卷' in name))
+        document = zipfile.ZipFile(io.BytesIO(first)).read('word/document.xml').decode('utf-8')
+        self.assertIn('\uea20', document)
 
 
 class BatchExportLimitTests(unittest.TestCase):

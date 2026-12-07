@@ -33,6 +33,8 @@ except ModuleNotFoundError:
     from preprocess_engine import Recipe, digest, formatted, prepared, punctuation_error, split_texts
     from collation_prompt import DEFAULT_SYSTEM, CONTRACT, LEGACY_CONTRACT, read_profile, request_options, OutputLimitError, NoPunctuationError, SourceFidelityError
 
+_PUA_MAP = None
+
 PROMPT_VERSION = 'collation-v1'
 MAX_ATTEMPTS = 3
 # Lease 只用于保证“同一工作区只有一个执行器/一个批次”；并行在同进程线程池内完成。
@@ -681,9 +683,10 @@ class Runner:
     def write_unit(self, db, unit, content, notes):
         revision = unit['revision']+1
         notes_json,timestamp = json.dumps(notes,ensure_ascii=False),self.now()
-        db.execute("UPDATE research_units SET content=?,notes_json=?,status='review',revision=?,updated_at=? WHERE id=? AND revision=?",
+        # 批量点校重写正文后旧格式区间会错位，统一清空，由人工在复核页重新标注。
+        db.execute("UPDATE research_units SET content=?,notes_json=?,formats_json='[]',status='review',revision=?,updated_at=? WHERE id=? AND revision=?",
                    (content,notes_json,revision,timestamp,unit['id'],unit['revision']))
-        db.execute('INSERT INTO unit_versions(id,unit_id,revision,content,notes_json,status,created_at) VALUES(?,?,?,?,?,?,?)',(secrets.token_hex(12),unit['id'],revision,content,notes_json,'review',timestamp))
+        db.execute('INSERT INTO unit_versions(id,unit_id,revision,content,notes_json,formats_json,status,created_at) VALUES(?,?,?,?,?,?,?,?)',(secrets.token_hex(12),unit['id'],revision,content,notes_json,'[]','review',timestamp))
 
     def _chunk(self, root, batch, item, chunk, owner):
         model = json.loads(batch['model_json'])
@@ -835,6 +838,21 @@ class Runner:
                 pass
 
 def register(app, connection, now, call, model_settings, public_settings, service, unit_creator):
+    @app.get('/api/collation/pua-map')
+    def pua_map():
+        """Compare-view normalization: only include PUA entries with a known target."""
+        global _PUA_MAP
+        if _PUA_MAP is not None:
+            return _PUA_MAP
+        path = Path(__file__).resolve().parent / 'data' / 'siku_pua.json'
+        try:
+            entries = json.loads(path.read_text(encoding='utf-8')).get('entries') or {}
+        except (OSError, ValueError):
+            entries = {}
+        _PUA_MAP = {str(code).upper(): str(entry['char']) for code, entry in entries.items()
+                    if isinstance(entry, dict) and entry.get('char')}
+        return _PUA_MAP
+
     @app.post('/api/collation/compare')
     def compare(payload: ComparisonInput):
         return compare_text(payload.baseline,payload.content)

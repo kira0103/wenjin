@@ -25,7 +25,7 @@ export function useBodyScrollLock(active = true) {
   }, [active]);
 }
 
-export function Modal({ title, onClose, children, zIndex }: { title: string; onClose(): void; children: ReactNode; zIndex?: number }) {
+export function Modal({ title, onClose, children, zIndex, fullscreen }: { title: string; onClose(): void; children: ReactNode; zIndex?: number; fullscreen?: boolean }) {
   const visible=useContext(PortalVisibility);
   const panel = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose); closeRef.current = onClose;
@@ -43,7 +43,7 @@ export function Modal({ title, onClose, children, zIndex }: { title: string; onC
     return () => { document.removeEventListener('keydown', keyboard, true); previous?.focus(); };
   }, [visible]);
   if(!visible)return null;
-  return createPortal(<div className={`modal-overlay ${document.querySelector('.portal-workspace,.portal-admin')?'portal-modal':''}`} style={zIndex === undefined ? undefined : { zIndex }} onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}><div ref={panel} className="modal-panel" role="dialog" aria-modal="true" aria-label={title}><div className="modal-heading"><h2>{title}</h2><button className="icon-btn" aria-label="关闭对话框" onClick={onClose}><X size={18} /></button></div>{children}</div></div>,document.body);
+  return createPortal(<div className={`modal-overlay ${fullscreen ? 'modal-overlay-fullscreen' : ''} ${document.querySelector('.portal-workspace,.portal-admin')?'portal-modal':''}`} style={zIndex === undefined ? undefined : { zIndex }} onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}><div ref={panel} className={`modal-panel ${fullscreen ? 'modal-panel-fullscreen' : ''}`} role="dialog" aria-modal="true" aria-label={title}><div className="modal-heading"><h2>{title}</h2><button className="icon-btn" aria-label="关闭对话框" onClick={onClose}><X size={18} /></button></div>{children}</div></div>,document.body);
 }
 
 export function TaskPage({ history,tasks, task, selectedId, onSelect, onBack, onRetry, onSource, onResult, onSettings, onExport }: { history?:ReactNode;tasks: WorkTask[]; task?: WorkTask; selectedId: string | null; onSelect(id: string): void; onBack(): void; onRetry(id: string): Promise<void>; onSource: SourceHandler; onResult(task: WorkTask): void; onSettings(): void; onExport: ExportHandler }) {

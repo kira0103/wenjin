@@ -14,6 +14,7 @@ export const batchApi = {
   deletePreview: (id: string) => request<import('./DeleteDialogs').DeletePreview>(`/api/collation/batches/${id}/delete-preview`),
   delete: (id: string, preview_token: string) => request(`/api/collation/batches/${id}`, 'DELETE', { confirmation: id, preview_token }),
   compare: (baseline: string, content: string) => request<TextComparison>('/api/collation/compare', 'POST', { baseline, content }),
+  puaMap: () => request<Record<string, string>>('/api/collation/pua-map'),
   baseline: (id: string) => request<Baseline>(`/api/units/${id}/baseline`),
   sourceIssues: (id: string, offset = 0) => request<{ total: number; items: { start: number; original: string; replacement: string; reason: string; context: string }[] }>(`/api/units/${id}/source-issues?offset=${offset}`),
   scope: (project: string, run: string) => request<BatchChoice[]>(`/api/projects/${project}/collation/scope?run_id=${run}`),

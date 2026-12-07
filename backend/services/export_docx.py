@@ -25,6 +25,14 @@ FONT_HEI = '黑体'
 # 扩展 B 区（U+20000 以上）常用字体没有字形，指定 Windows 自带的 SimSun-ExtB 以免再显示方框。
 FONT_EXT_B = 'SimSun-ExtB'
 DEFAULT_MARGINS_CM = {'top': 2.5, 'bottom': 2.5, 'left': 3.0, 'right': 2.5}
+# 语义格式 -> Word 字体/字号（正文默认宋体 12pt）。
+FORMAT_EXPORT = {
+    'small': {'font': FONT_SONG, 'pt': 9},
+    'xsmall': {'font': FONT_SONG, 'pt': 8},
+    'kai': {'font': '楷体', 'pt': 12},
+    'fangsong': {'font': '仿宋', 'pt': 12},
+    'hei': {'font': FONT_HEI, 'pt': 12},
+}
 LABELS = {'事类', '诗集', '詩集'}
 PUA_RE = re.compile('[\ue000-\uf8ff]')
 REPLACEMENT_RE = re.compile('[\ufffd□]')
@@ -89,6 +97,61 @@ def _add_mixed_runs(paragraph, text, size, *, font=FONT_SONG, bold=False, color=
     for is_ext, chars in groupby(text, key=lambda char: ord(char) > 0xFFFF):
         run = paragraph.add_run(''.join(chars))
         _set_font(run, FONT_EXT_B if is_ext else font, size, bold=bold, color=color)
+
+
+def _add_formatted_runs(paragraph, text, start, formats, *, font=FONT_SONG, size=12, bold=False, color=None):
+    """按语义格式区间输出 Word run；区间偏移与正文一致（码点偏移）。
+
+    兼容扩展 B 区：命中生僻字时仍用 SimSun-ExtB，但保留该区间的字号。
+    """
+    spans = []
+    for item in formats or []:
+        try:
+            begin, end, style = int(item['start']), int(item['end']), item['style']
+        except (KeyError, TypeError, ValueError):
+            continue
+        if end <= begin or style not in FORMAT_EXPORT:
+            continue
+        spans.append((begin, end, style))
+    spans.sort(key=lambda item: item[0])
+    index, current, buffer = 0, None, ''
+
+    def flush():
+        nonlocal buffer
+        if not buffer:
+            return
+        run_font, run_size, run_bold = current or (font, size, bold)
+        run = paragraph.add_run(buffer)
+        _set_font(run, run_font, run_size, bold=run_bold, color=color)
+        buffer = ''
+
+    position = start
+    for char in text:
+        while index < len(spans) and spans[index][1] <= position:
+            index += 1
+        override = spans[index] if index < len(spans) and spans[index][0] <= position < spans[index][1] else None
+        if override:
+            style = FORMAT_EXPORT[override[2]]
+            run_font, run_size, run_bold = style['font'], style['pt'], bold
+        else:
+            run_font, run_size, run_bold = font, size, bold
+        if ord(char) > 0xFFFF:
+            run_font = FONT_EXT_B
+        key = (run_font, run_size, run_bold)
+        if current != key:
+            flush()
+            current = key
+        buffer += char
+        position += 1
+    flush()
+
+
+def _lines_with_offsets(content: str):
+    """与 _lines 相同的非空行，但同时给出每行在正文中的起始码点偏移。"""
+    for match in re.finditer(r'([^\r\n]*)(?:\r\n|\r|\n|$)', _clean(content)):
+        raw = match.group(1).rstrip(' \t\u3000')
+        if raw.strip():
+            yield raw, match.start(1)
 # 这些是“通用项目名”，不能当作书名；只有它们才回退到正文里找《书名》。
 GENERIC_PROJECT_NAMES = {'', '我的研究', '研究工作', '研究项目', '未命名项目', '点校稿', '工作稿', '项目'}
 
@@ -206,17 +269,24 @@ def _is_author(line: str) -> bool:
 
 
 def build(content: str, unit_title: str, project_name: str, *, status: str = '',
-          include_unresolved_list: bool = False) -> tuple[bytes, dict]:
+          include_unresolved_list: bool = False, formats=None,
+          preserve_pua: bool = True) -> tuple[bytes, dict]:
     """Return (docx bytes, warnings). The caller owns the response metadata.
 
-    正文中的私用区字符先按四库全书僻字表还原成标准 Unicode；无法还原的显示为
-    □，并在 warnings['unresolved'] 中返回位置/编码/上下文，供单卷文末清单和
-    批量 ZIP 清单使用。
+    默认保留正文中的 PUA 原字，不自动映射、不替换为「□」。只有显式传入
+    preserve_pua=False 时才使用旧的四库僻字表还原流程。
     """
-    resolved, mapped, unresolved = resolve_pua(content)
-    pua_unresolved = sum(1 for item in unresolved if item['codepoint'] != 'U+FFFD')
-    warnings = {'pua': pua_unresolved, 'replacement': len(unresolved) - pua_unresolved,
-                'mapped': mapped, 'unresolved': unresolved}
+    if preserve_pua:
+        resolved = _clean(content)
+        preserved = sum(1 for char in resolved if 0xe000 <= ord(char) <= 0xf8ff)
+        mapped, unresolved = 0, []
+        warnings = {'pua': 0, 'replacement': 0, 'mapped': 0,
+                    'preserved': preserved, 'unresolved': unresolved}
+    else:
+        resolved, mapped, unresolved = resolve_pua(content)
+        pua_unresolved = sum(1 for item in unresolved if item['codepoint'] != 'U+FFFD')
+        warnings = {'pua': pua_unresolved, 'replacement': len(unresolved) - pua_unresolved,
+                    'mapped': mapped, 'preserved': 0, 'unresolved': unresolved}
     book = _book_title(resolved, project_name, unit_title)
     document = Document()
 
@@ -291,47 +361,49 @@ def build(content: str, unit_title: str, project_name: str, *, status: str = '',
 
     # 卷题
     document.add_heading(unit_title, level=1)
-    lines = list(_lines(resolved))
+    lines = list(_lines_with_offsets(resolved))
     skip_title = False
-    if lines and _contains_volume_title(lines[0]) and ('卷' in lines[0] or BOOK_TITLE_RE.search(lines[0])):
+    if lines and _contains_volume_title(lines[0][0]) and ('卷' in lines[0][0] or BOOK_TITLE_RE.search(lines[0][0])):
         skip_title = True
 
-    for index, raw in enumerate(lines):
+    for index, (raw, line_start) in enumerate(lines):
         if skip_title and index == 0:
             continue
         text = raw.lstrip('\u3000 ')
         if not text:
             continue
+        text_offset = line_start + (len(raw) - len(text))
         if text in LABELS:
             p = document.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.space_before = Pt(10)
             p.paragraph_format.space_after = Pt(4)
-            _add_mixed_runs(p, text, 12, font=FONT_HEI, bold=True)
+            _add_formatted_runs(p, text, text_offset, formats, font=FONT_HEI, size=12, bold=True)
             continue
         if _is_author(text):
             p = document.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.space_after = Pt(12)
-            _add_mixed_runs(p, text, 14)
+            _add_formatted_runs(p, text, text_offset, formats, size=14)
             continue
         if text.endswith('门') and len(text) <= 12:
             heading = document.add_paragraph(style='Heading 2')
-            _add_mixed_runs(heading, text, 15, font=FONT_HEI, bold=True)
+            _add_formatted_runs(heading, text, text_offset, formats, font=FONT_HEI, size=15, bold=True)
             continue
         if raw.startswith('\u3000\u3000') and len(text) <= 8 and not PUNCTUATION_RE.search(text):
             heading = document.add_paragraph(style='Heading 3')
-            _add_mixed_runs(heading, text, 12, font=FONT_HEI, bold=True)
+            _add_formatted_runs(heading, text, text_offset, formats, font=FONT_HEI, size=12, bold=True)
             continue
         match = ENTRY_RE.match(text)
         p = document.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         _first_line(p, 2)
         if match:
-            _add_mixed_runs(p, match.group(1), 12, bold=True)
-            _add_mixed_runs(p, '　' + match.group(2), 12)
+            _add_formatted_runs(p, match.group(1), text_offset, formats, size=12, bold=True)
+            _add_formatted_runs(p, '　', text_offset + match.end(1), formats, size=12)
+            _add_formatted_runs(p, match.group(2), text_offset + match.start(2), formats, size=12)
         else:
-            _add_mixed_runs(p, text, 12)
+            _add_formatted_runs(p, text, text_offset, formats, size=12)
 
     if include_unresolved_list and unresolved:
         document.add_page_break()

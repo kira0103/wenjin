@@ -22,7 +22,9 @@ type ArtifactBody = { content: string; source_context?: SourceContext; source_ex
 export type WorkArtifact = { id: string; project_id: string; task_id: string; material_id: string | null; material_title?: string; title: string; artifact_type: string; body: string; created_at: string };
 export type ModelSettings = { api_key_managed?: boolean; service_mode?: string; context_tokens?: number | null; max_output_tokens?: number | null; price_input_per_million?: number | null; price_output_per_million?: number | null; price_cached_per_million?: number | null; currency?: string; price_date?: string; base_url: string; model: string; provider_name: string; model_id?: string; model_name?: string; configured?: boolean; has_api_key?: boolean; data_dir?: string };
 export type UnitNote = { id: string; kind: 'variant' | 'citation' | 'question' | 'ai'; location: string; base_reading: string; witness_id: string; witness_reading: string; decision: string; evidence: string; status: 'pending' | 'accepted' | 'rejected' };
-export type ResearchUnit = { baseline_text?: string | null; preprocess?: { run_id?: string; node_id?: string; source_start?: number; source_end?: number; recipe_name?: string; source_hash?: string; output_hash?: string }; id: string; project_id: string; kind: 'collation' | 'translation' | 'reading'; title: string; volume: string; category: string; material_id: string; page_from: number; page_to: number; location_label: string; status: 'working' | 'review' | 'approved'; revision: number; notes: UnitNote[]; content?: string; original_text?: string; created_at: string; updated_at: string; versions?: { revision: number; status: string; created_at: string }[]; tasks?: string[] };
+export type UnitFormatSpan = { start: number; end: number; style: 'small' | 'xsmall' | 'kai' | 'fangsong' | 'hei' };
+export type UnitPuaMark = { start: number; end: number };
+export type ResearchUnit = { baseline_text?: string | null; preprocess?: { run_id?: string; node_id?: string; source_start?: number; source_end?: number; recipe_name?: string; source_hash?: string; output_hash?: string }; id: string; project_id: string; kind: 'collation' | 'translation' | 'reading'; title: string; volume: string; category: string; material_id: string; page_from: number; page_to: number; location_label: string; status: 'working' | 'review' | 'approved'; revision: number; notes: UnitNote[]; formats?: UnitFormatSpan[]; pua_marks?: UnitPuaMark[]; pua_count?: number; content?: string; original_text?: string; created_at: string; updated_at: string; versions?: { revision: number; status: string; created_at: string }[]; tasks?: string[] };
 export type Bootstrap = { catalog_error?: string; collation_activity?: { id: string; status: string; total: number; ended: number } | null; prepared_material_count?: number; projects: Project[]; materials: Material[]; global_materials: Material[]; units: ResearchUnit[]; tasks: WorkTask[]; artifacts: WorkArtifact[]; settings: ModelSettings; model_pool?: ModelPool };
 
 export type SikuVolume = { seq: number; ji: string; juan: number; pages: number; file: string };
@@ -44,19 +46,19 @@ export const api = {
   restoreProject: (id: string) => request(`/api/projects/${id}/restore`, 'POST', {}),
   createUnit: (projectId: string, config: object) => request<ResearchUnit>(`/api/projects/${projectId}/units`, 'POST', config),
   unit: (id: string) => request<ResearchUnit>(`/api/units/${id}`),
-  saveUnit: (unit: ResearchUnit, status = unit.status, confirm = false) => request<ResearchUnit>(`/api/units/${unit.id}`, 'PUT', { expected_revision: unit.revision, content: unit.content || '', notes: unit.notes, status, confirm_review: confirm }),
+  saveUnit: (unit: ResearchUnit, status = unit.status, confirm = false) => request<ResearchUnit>(`/api/units/${unit.id}`, 'PUT', { expected_revision: unit.revision, content: unit.content || '', notes: unit.notes, formats: unit.formats || [], pua_marks: unit.pua_marks || [], status, confirm_review: confirm }),
   exportUnit: (unit: ResearchUnit) => request<{filename:string;content:string}>(`/api/units/${unit.id}/export`, 'POST', { expected_revision:unit.revision,content:unit.content||'',notes:unit.notes,status:unit.status }),
-  exportUnitDocx: async (unit: ResearchUnit): Promise<{ filename: string; data: ArrayBuffer; warnings: number; mapped: number }> => {
-    const response = await send({ path: `/api/units/${unit.id}/export/docx`, method: 'POST', body: { expected_revision: unit.revision, content: unit.content || '', notes: unit.notes, status: unit.status } });
+  exportUnitDocx: async (unit: ResearchUnit): Promise<{ filename: string; data: ArrayBuffer; warnings: number; mapped: number; preserved: number }> => {
+    const response = await send({ path: `/api/units/${unit.id}/export/docx`, method: 'POST', body: { expected_revision: unit.revision, content: unit.content || '', notes: unit.notes, formats: unit.formats || [], status: unit.status } });
     if (response.status < 200 || response.status >= 300) throw new Error(errorMessage(response.body, response.status));
     const headers = response.headers || {};
     const disposition = headers['content-disposition'] || '';
     const encoded = /filename\*=UTF-8''([^;]+)/i.exec(disposition);
     let filename = `${unit.title}_点校稿.docx`;
     if (encoded) { try { filename = decodeURIComponent(encoded[1]); } catch { /* keep fallback */ } }
-    return { filename, data: response.body as ArrayBuffer, warnings: Number(headers['x-wenjin-export-warnings'] || 0) || 0, mapped: Number(headers['x-wenjin-export-mapped'] || 0) || 0 };
+    return { filename, data: response.body as ArrayBuffer, warnings: Number(headers['x-wenjin-export-warnings'] || 0) || 0, mapped: Number(headers['x-wenjin-export-mapped'] || 0) || 0, preserved: Number(headers['x-wenjin-export-preserved'] || 0) || 0 };
   },
-  exportUnitsDocx: async (unitIds: string[]): Promise<{ filename: string; data: ArrayBuffer; warnings: number; mapped: number }> => {
+  exportUnitsDocx: async (unitIds: string[]): Promise<{ filename: string; data: ArrayBuffer; warnings: number; mapped: number; preserved: number }> => {
     const response = await send({ path: '/api/exports/units/docx', method: 'POST', body: { unit_ids: unitIds } });
     if (response.status < 200 || response.status >= 300) throw new Error(errorMessage(response.body, response.status));
     const headers = response.headers || {};
@@ -64,7 +66,7 @@ export const api = {
     const encoded = /filename\*=UTF-8''([^;]+)/i.exec(disposition);
     let filename = `点校稿_选中${unitIds.length}卷.zip`;
     if (encoded) { try { filename = decodeURIComponent(encoded[1]); } catch { /* keep fallback */ } }
-    return { filename, data: response.body as ArrayBuffer, warnings: Number(headers['x-wenjin-export-warnings'] || 0) || 0, mapped: Number(headers['x-wenjin-export-mapped'] || 0) || 0 };
+    return { filename, data: response.body as ArrayBuffer, warnings: Number(headers['x-wenjin-export-warnings'] || 0) || 0, mapped: Number(headers['x-wenjin-export-mapped'] || 0) || 0, preserved: Number(headers['x-wenjin-export-preserved'] || 0) || 0 };
   },
   unitVersion: (id: string, revision: number) => request<ResearchUnit>(`/api/units/${id}/versions/${revision}`),
   unitSiku: (id: string) => request<SikuMatch>(`/api/units/${encodeURIComponent(id)}/siku`),

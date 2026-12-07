@@ -37,7 +37,9 @@ def compare_text(source, result):
             return {'source_spans':left,'result_spans':right,**counts}
     # SequenceMatcher keeps work bounded on very long repetitive manuscripts;
     # ambiguous regions may be grouped, but neither side drops any characters.
-    matcher=SequenceMatcher(None,source,result,autojunk=len(source)+len(result)>8000)
+    # Most research units are below 20k characters; disabling autojunk there
+    # avoids the coarse whole-paragraph alignment seen on long punctuated texts.
+    matcher=SequenceMatcher(None,source,result,autojunk=len(source)+len(result)>40000)
     for tag,a,b,c,d in matcher.get_opcodes():
         old,new=source[a:b],result[c:d]
         if tag=='equal':

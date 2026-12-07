@@ -42,6 +42,7 @@ def manuscript_docx(db, identifier, snapshot):
     data, warnings = export_docx.build(
         snapshot.content or '', unit['title'], project['name'] if project else '',
         status=snapshot.status, include_unresolved_list=True,
+        formats=[item.model_dump() for item in snapshot.formats],
     )
     return {
         'filename': export_docx.filename_for(project['name'] if project else '', unit['title'], snapshot.content or ''),
@@ -57,7 +58,7 @@ def manuscripts_docx(db, identifiers):
     from backend.services import export_docx
 
     archive = io.BytesIO()
-    warnings = {'pua': 0, 'replacement': 0, 'mapped': 0}
+    warnings = {'pua': 0, 'replacement': 0, 'mapped': 0, 'preserved': 0}
     unresolved_files = []
     used = set()
     project_name = ''
@@ -69,10 +70,12 @@ def manuscripts_docx(db, identifiers):
             project = db.execute('SELECT name FROM projects WHERE id=?', (unit['project_id'],)).fetchone()
             name = project['name'] if project else ''
             project_name = project_name or name
-            data, item_warnings = export_docx.build(unit['content'] or '', unit['title'], name)
+            data, item_warnings = export_docx.build(unit['content'] or '', unit['title'], name,
+                                                   formats=json.loads(unit['formats_json'] or '[]'))
             warnings['pua'] += item_warnings['pua']
             warnings['replacement'] += item_warnings['replacement']
             warnings['mapped'] += item_warnings.get('mapped', 0)
+            warnings['preserved'] += item_warnings.get('preserved', 0)
             if item_warnings.get('unresolved'):
                 unresolved_files.append((unit['title'], item_warnings['unresolved']))
             filename = export_docx.filename_for(name, unit['title'], unit['content'] or '')

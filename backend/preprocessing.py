@@ -485,9 +485,9 @@ def register(app, connection, now, generate, settings, service):
                 provenance = {'run_id': run_id, 'node_id': node['id'], 'source_start': start, 'source_end': end, 'text_id': node['id'] if payload.text_ids else '',
                               'source_hash': source_hash, 'output_hash': row['output_hash'], 'recipe_name': recipe.name, 'engine_version': result.get('engine_version', '1.0')}
                 timestamp, notes_json = now(), json.dumps(notes, ensure_ascii=False)
-                db.execute('''INSERT INTO research_units(id,project_id,kind,title,volume,category,material_id,page_from,page_to,location_label,original_text,content,notes_json,status,revision,created_at,updated_at,preprocess_json)
-                  VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''', (unit_id, row['project_id'], 'collation', title, '', category, row['material_id'], min(relevant), max(relevant), f'预处理原文字符 {start}–{end}', original, content, notes_json, 'working', 1, timestamp, timestamp, json.dumps(provenance, ensure_ascii=False)))
-                db.execute('INSERT INTO unit_versions(id,unit_id,revision,content,notes_json,status,created_at) VALUES(?,?,?,?,?,?,?)', (secrets.token_hex(12), unit_id, 1, content, notes_json, 'working', timestamp))
+                db.execute('''INSERT INTO research_units(id,project_id,kind,title,volume,category,material_id,page_from,page_to,location_label,original_text,content,notes_json,formats_json,status,revision,created_at,updated_at,preprocess_json)
+                  VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''', (unit_id, row['project_id'], 'collation', title, '', category, row['material_id'], min(relevant), max(relevant), f'预处理原文字符 {start}–{end}', original, content, notes_json, '[]', 'working', 1, timestamp, timestamp, json.dumps(provenance, ensure_ascii=False)))
+                db.execute('INSERT INTO unit_versions(id,unit_id,revision,content,notes_json,formats_json,status,created_at) VALUES(?,?,?,?,?,?,?,?)', (secrets.token_hex(12), unit_id, 1, content, notes_json, '[]', 'working', timestamp))
                 db.execute('UPDATE research_units SET baseline_text=? WHERE id=?', (content, unit_id))
                 units.append(research.unit_info(db.execute('SELECT * FROM research_units WHERE id=?', (unit_id,)).fetchone(), True))
             return units

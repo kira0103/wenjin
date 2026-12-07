@@ -2,7 +2,7 @@ import PageHeading from './PageHeading';
 import { workspaceStorage as localStorage } from './storage';
 import { platform } from './platform';
 import { ProjectDeleteConfirmation, type DeletePreview } from './DeleteDialogs';
-import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, ChevronRight, FileDown, FileText, History, LoaderCircle, Maximize2, Minimize2, Plus, Save, Settings2 } from 'lucide-react';
 import { api, taskNames, type Material, type MaterialDetail, type ModelPool, type Project, type ResearchUnit, type SikuMatch, type SikuVolume, type UnitNote, type WorkTask, type TaskKind } from './api';
 import { Empty, Modal } from './Pages';
@@ -14,6 +14,7 @@ import { VolumePreparation } from './PreprocessViews';
 import { BatchPage } from './BatchViews';
 import { batchApi, type Baseline } from './batchApi';
 import { VolumeBaseline, PunctuationComparison, insertedPunctuation } from './VolumeCompare';
+import { FORMAT_STYLES, adjustFormatsForEdit, adjustPuaMarksForEdit, applyFormat, countPua, formatSegmentsWithPua, isCjkCode, normalizePuaMarks, puaDeletionPositions, splitPuaSegments, utf16ToCodePoint, type FormatStyleId } from './unitFormats';
 
 const PdfReader = lazy(() => import('./PdfReader'));
 
@@ -100,9 +101,10 @@ export function ResearchList({ project, units, materials, onSelect, onCreated, o
       const file = await api.exportUnitsDocx(selected);
       await platform.saveFile({ filename: file.filename, data: file.data });
       const restored = file.mapped > 0 ? `已自动还原 ${file.mapped} 处私用区字；` : '';
+      const preserved = file.preserved > 0 ? `保留 ${file.preserved} 处 PUA 原字，未自动转换；` : '';
       setBatchNotice(file.warnings > 0
         ? `已导出 ${selected.length} 卷（ZIP）；${restored}另有 ${file.warnings} 处无法自动映射，Word 中以 □ 显示，清单见 ZIP 内《_私用区待人工处理清单.txt》，请对照善本处理。`
-        : `已导出 ${selected.length} 卷 Word（ZIP，每卷一个文件，仅正文）${restored ? `；${restored}` : ''}。`);
+        : `已导出 ${selected.length} 卷 Word（ZIP，每卷一个文件，仅正文）${preserved ? `；${preserved}` : ''}${restored ? `；${restored}` : ''}。`);
       setSelected([]);
     } catch (e) { setBatchError((e as Error).message); }
     finally { setExportingBatch(false); }
@@ -121,7 +123,7 @@ export function ResearchList({ project, units, materials, onSelect, onCreated, o
     {batchNotice && <p className="scope-note" role="status">{batchNotice}</p>}
     <div className="unit-list">{visible.map(u => <div className="unit-row-line" key={u.id}>
       <input type="checkbox" className="unit-select" aria-label={`选择 ${u.title}`} checked={selected.includes(u.id)} onChange={() => toggle(u.id)} />
-      <button className="unit-row" onClick={() => onSelect(u.id)}><FileText size={18} /><div><strong>{[u.volume, u.category, u.title].filter(Boolean).join(' / ')}</strong><small>{unitKind[u.kind]} · {materials.find(m => m.id === u.material_id)?.title || '历史来源材料'} · {u.location_label || `范围 ${u.page_from}–${u.page_to}`} · 稿件版本 {u.revision}</small></div><span className={`unit-status status-${u.status}`}>{unitStatus[u.status]}</span><ArrowRight size={16} /></button>
+      <button className="unit-row" onClick={() => onSelect(u.id)}><FileText size={18} /><div><strong>{[u.volume, u.category, u.title].filter(Boolean).join(' / ')}</strong><small>{unitKind[u.kind]} · {materials.find(m => m.id === u.material_id)?.title || '历史来源材料'} · {u.location_label || `范围 ${u.page_from}–${u.page_to}`} · 稿件版本 {u.revision} · PUA 高亮（{u.pua_count ?? 0}）</small></div><span className={`unit-status status-${u.status}`}>{unitStatus[u.status]}</span><ArrowRight size={16} /></button>
     </div>)}</div>
     {!visible.length && <Empty title={units.length ? '没有符合条件的工作单元' : embedded ? '还没有点校稿' : '还没有建立工作单元'} icon={FileText}><span>{units.length ? '调整筛选条件查看全部工作单元' : embedded ? '先准备卷文本，或手动建立点校稿；AI 任务不会自动把工作标为完成' : '从一段实际文本建立工作单元，AI 执行结束后仍需人工审定'}</span><div className="action-row">{units.length ? null : materials.length ? <button className="button-secondary" onClick={embedded ? onPreprocess : startCreate}>{embedded ? '准备卷文本' : '建立第一个工作单元'}</button> : <button className="button-secondary" onClick={onMaterials}>添加原文 / 底本</button>}</div></Empty>}
     {creating && <UnitCreateDialog project={project} materials={materials} onClose={() => setCreating(false)} onCreated={async unit => { await onCreated(unit); setCreating(false); }} />}
@@ -144,6 +146,108 @@ function UnitCreateDialog({ project, materials, onClose, onCreated }: { project:
   ]} />;
 }
 
+const EDITOR_FONTS = [
+  { id: 'default', label: '默认（阅读字体）', value: '' },
+  { id: 'song', label: '宋体', value: '"宋体", SimSun, serif' },
+  { id: 'kai', label: '楷体', value: '"楷体", KaiTi, STKaiti, "Kaiti SC", serif' },
+  { id: 'fangsong', label: '仿宋', value: '"仿宋", FangSong, STFangsong, serif' },
+  { id: 'hei', label: '黑体', value: '"黑体", SimHei, "Microsoft YaHei", sans-serif' },
+  { id: 'yahei', label: '微软雅黑', value: '"Microsoft YaHei", "微软雅黑", sans-serif' },
+  { id: 'mono', label: '等宽', value: 'Consolas, "Courier New", monospace' },
+];
+const EDITOR_SIZES = [14, 16, 18, 20, 22, 24, 28];
+const EDITOR_LINE_HEIGHTS = [1.5, 1.8, 2.1, 2.4];
+const DEFAULT_EDITOR_PREFS = { font: '', size: 16, lineHeight: 1.8 };
+const EDITOR_PREFS_KEY = 'shixue-editor-prefs';
+const PUA_HIGHLIGHT_KEY = 'shixue-pua-highlight';
+// 必须与 shell.css 的 --font-reading 完全一致；高亮层和编辑框字体不一致会导致换行位置不同、标记错位。
+const READING_FONT_STACK = "'Source Han Serif SC','Noto Serif SC','Songti SC',serif";
+
+function readPuaHighlight() {
+  try { return localStorage.getItem(PUA_HIGHLIGHT_KEY) !== '0'; } catch { return true; }
+}
+
+function readEditorPrefs() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(EDITOR_PREFS_KEY) || 'null');
+    if (!stored || typeof stored !== 'object') return { ...DEFAULT_EDITOR_PREFS };
+    return {
+      font: typeof stored.font === 'string' ? stored.font : DEFAULT_EDITOR_PREFS.font,
+      size: EDITOR_SIZES.includes(Number(stored.size)) ? Number(stored.size) : DEFAULT_EDITOR_PREFS.size,
+      lineHeight: EDITOR_LINE_HEIGHTS.includes(Number(stored.lineHeight)) ? Number(stored.lineHeight) : DEFAULT_EDITOR_PREFS.lineHeight,
+    };
+  } catch {
+    return { ...DEFAULT_EDITOR_PREFS };
+  }
+}
+
+// 点校工作稿使用 contentEditable：PUA 高亮和正文在同一层渲染，避免叠层错位。
+// 这些函数把 DOM 序列化回纯文本，选区偏移保持为 JS UTF-16 下标（与 AI 选中文字 slicing 一致）。
+function serializeEditable(root: Node): string {
+  let text = '';
+  const walk = (node: Node) => {
+    if (node.nodeType === Node.TEXT_NODE) { text += node.nodeValue || ''; return; }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    const element = node as Element;
+    if (element.tagName === 'BR') { text += '\n'; return; }
+    if (element.tagName === 'DIV' || element.tagName === 'P' || element.tagName === 'LI') {
+      if (text && !text.endsWith('\n')) text += '\n';
+    }
+    element.childNodes.forEach(walk);
+  };
+  root.childNodes.forEach(walk);
+  if (text === '\n' && root.childNodes.length <= 1) return '';
+  return text;
+}
+
+function editableOffsetOf(root: HTMLElement, container: Node, offset: number): number {
+  try {
+    const range = document.createRange();
+    range.selectNodeContents(root);
+    range.setEnd(container, offset);
+    const wrapper = document.createElement('div');
+    wrapper.appendChild(range.cloneContents());
+    return serializeEditable(wrapper).length;
+  } catch {
+    return 0;
+  }
+}
+
+function insertEditableText(value: string): boolean {
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount) return false;
+  const range = selection.getRangeAt(0);
+  range.deleteContents();
+  const node = document.createTextNode(value);
+  range.insertNode(node);
+  range.setStartAfter(node);
+  range.collapse(true);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  return true;
+}
+
+function selectEditableRange(root: HTMLElement, start: number, end: number) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let position = 0, startNode: Node | null = null, endNode: Node | null = null, startOffset = 0, endOffset = 0;
+  let node = walker.nextNode();
+  while (node) {
+    const length = (node.nodeValue || '').length;
+    if (!startNode && start <= position + length) { startNode = node; startOffset = Math.max(0, start - position); }
+    if (!endNode && end <= position + length) { endNode = node; endOffset = Math.max(0, end - position); break; }
+    position += length;
+    node = walker.nextNode();
+  }
+  if (!startNode || !endNode) return;
+  const range = document.createRange();
+  range.setStart(startNode, Math.min(startOffset, startNode.nodeValue?.length || 0));
+  range.setEnd(endNode, Math.min(endOffset, endNode.nodeValue?.length || 0));
+  const selection = window.getSelection();
+  if (!selection) return;
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
 export function ResearchEditor({ id, project, materials, tasks, onBack, onChanged, registerLeave, onTask, onDebug }: { onDebug(): void; id: string; project: Project; materials: Material[]; tasks: WorkTask[]; onBack(): void; onChanged(): Promise<void>; registerLeave(callback: (() => Promise<boolean>) | null): void; onTask(id: string): void }) {
   const [draft, setDraft] = useState<ResearchUnit | null>(null), [detail, setDetail] = useState<MaterialDetail | null>(null), [error, setError] = useState('');
   const [baseline, setBaseline] = useState<Baseline | null>(null), [leftMode, setLeftMode] = useState<'siku' | 'baseline' | 'original' | 'source'>('baseline'), [showDiff, setShowDiff] = useState(false), [sourceIssues, setSourceIssues] = useState<{ total: number; items: { start: number; original: string; replacement: string; reason: string; context: string }[] } | null>(null), [issueOffset, setIssueOffset] = useState(0);
@@ -157,6 +261,24 @@ export function ResearchEditor({ id, project, materials, tasks, onBack, onChange
   const [siku, setSiku] = useState<SikuMatch | null>(null), [sikuVolumes, setSikuVolumes] = useState<SikuVolume[]>([]), [sikuSeq, setSikuSeq] = useState<number | null>(null), [pdfPage, setPdfPage] = useState(1), [pdfZoom, setPdfZoom] = useState<ReaderZoom>('fit');
   const sikuDefaulted = useRef(false);
   const [immersive, setImmersive] = useState(false);
+  const [editorPrefs, setEditorPrefs] = useState(readEditorPrefs);
+  const [showPuaHighlight, setShowPuaHighlight] = useState(readPuaHighlight);
+  const [formatEpoch, setFormatEpoch] = useState(0);
+  const [puaEpoch, setPuaEpoch] = useState(0);
+  const pendingPuaDeletions = useRef<{ position: number; at: number }[]>([]);
+  const editableRef = useRef<HTMLDivElement>(null);
+  const gutterInnerRef = useRef<HTMLDivElement>(null);
+  const lineMeasureFrame = useRef<number | null>(null);
+  const editableSelection = useRef<{ start: number; end: number } | null>(null);
+  const composingRef = useRef(false);
+  const restoreSelectionRef = useRef(false);
+  const [lineLabels, setLineLabels] = useState<{ line: number; top: number }[]>([]);
+  useEffect(() => {
+    try { localStorage.setItem(EDITOR_PREFS_KEY, JSON.stringify(editorPrefs)); } catch { /* 仅当前页面生效 */ }
+  }, [editorPrefs]);
+  useEffect(() => {
+    try { localStorage.setItem(PUA_HIGHLIGHT_KEY, showPuaHighlight ? '1' : '0'); } catch { /* 仅当前页面生效 */ }
+  }, [showPuaHighlight]);
   const current = useRef<ResearchUnit | null>(null), epoch = useRef(0), acknowledged = useRef(0), inflight = useRef<Promise<boolean> | null>(null);
   const persistRef = useRef<(status?: ResearchUnit['status'], confirm?: boolean) => Promise<boolean>>(async () => true);
   const sourceMaterial = materials.find(m => m.id === sourceId) || (detail?.id === sourceId ? detail : undefined);
@@ -180,6 +302,7 @@ export function ResearchEditor({ id, project, materials, tasks, onBack, onChange
     })();
     return () => { cancelled = true; };
   }, [id, draft?.kind]);
+  useEffect(() => { setSelection(null); }, [id]);
   useEffect(() => {
     if (!immersive) return;
     document.body.classList.add('research-immersive-lock');
@@ -198,6 +321,232 @@ export function ResearchEditor({ id, project, materials, tasks, onBack, onChange
   useEffect(() => { if (!sourceId) return; let cancelled = false; setDetail(null); void api.material(sourceId).then(d => { if (!cancelled) setDetail(d); }).catch(e => { if (!cancelled) setError(e.message); }); return () => { cancelled = true; }; }, [sourceId]);
   useEffect(() => { if (sourceId) { try { localStorage.setItem(`shixue-unit-reader-${project.id}-${id}`, JSON.stringify({ materialId: sourceId, page: sourcePage })); } catch { /* Reading state remains available in memory. */ } } }, [sourceId, sourcePage, project.id, id]);
   const update = (change: Partial<ResearchUnit>) => { const value = current.current; if (!value) return; const next = { ...value, ...change, status: value.status === 'approved' ? 'review' as const : change.status || value.status }; ++epoch.current; current.current = next; setDraft(next); setDirty(true); setError(''); };
+  const updateContent = (nextContent: string) => {
+    const unit = current.current;
+    if (!unit) return;
+    const oldContent = unit.content || '';
+    const formats = adjustFormatsForEdit(unit.formats || [], oldContent, nextContent);
+    let pua_marks = adjustPuaMarksForEdit(unit.pua_marks || [], oldContent, nextContent);
+    // 手动先删掉 PUA、再输入普通字时，跨两次输入事件保留一次“待补绿”位置。
+    const now = Date.now();
+    const pending = pendingPuaDeletions.current.filter((item) => now - item.at < 10000);
+    for (const position of puaDeletionPositions(oldContent, nextContent)) {
+      pending.push({ position, at: now });
+    }
+    const oldChars = Array.from(oldContent);
+    const newChars = Array.from(nextContent);
+    const remaining: { position: number; at: number }[] = [];
+    for (const item of pending) {
+      const code = (newChars[item.position] || '').codePointAt(0) || 0;
+      const changed = oldChars[item.position] !== newChars[item.position];
+      // 只有“在待补位置新插入字符”才算替换；若只是改了同位置原有的普通字，不能误标绿。
+      if (newChars.length > oldChars.length && changed && newChars[item.position] && isCjkCode(code)) {
+        pua_marks.push({ start: item.position, end: item.position + 1 });
+      } else {
+        remaining.push(item);
+      }
+    }
+    pendingPuaDeletions.current = remaining;
+    pua_marks = normalizePuaMarks(pua_marks, newChars.length);
+    if (JSON.stringify(pua_marks) !== JSON.stringify(unit.pua_marks || [])) setPuaEpoch(value => value + 1);
+    update({ content: nextContent, formats, pua_marks });
+  };
+  const rememberEditableSelection = () => {
+    const element = editableRef.current;
+    const selected = window.getSelection();
+    if (!element || !selected || !selected.rangeCount) return;
+    const range = selected.getRangeAt(0);
+    if (!element.contains(range.startContainer) || !element.contains(range.endContainer)) return;
+    const start = editableOffsetOf(element, range.startContainer, range.startOffset);
+    const end = editableOffsetOf(element, range.endContainer, range.endOffset);
+    editableSelection.current = { start, end };
+    if (end > start) setSelection({ start, end });
+  };
+  const syncEditable = () => {
+    const element = editableRef.current;
+    if (!element) return;
+    updateContent(serializeEditable(element));
+    rememberEditableSelection();
+  };
+  const syncGutterScroll = useCallback(() => {
+    const element = editableRef.current, inner = gutterInnerRef.current;
+    if (element && inner) inner.style.transform = `translateY(${-element.scrollTop}px)`;
+  }, []);
+  const measureLineNumbers = useCallback(() => {
+    const element = editableRef.current;
+    if (!element) { setLineLabels([]); return; }
+    const lines = serializeEditable(element).split('\n');
+    const nodes: { node: Text; start: number; end: number }[] = [];
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode(), offset = 0;
+    while (node) {
+      const value = node.nodeValue || '';
+      if (value) {
+        nodes.push({ node: node as Text, start: offset, end: offset + value.length });
+        offset += value.length;
+      }
+      node = walker.nextNode();
+    }
+    const locate = (value: number, bias: 'start' | 'end') => {
+      if (!nodes.length) return null;
+      if (value >= nodes[nodes.length - 1].end) {
+        const last = nodes[nodes.length - 1];
+        return { node: last.node, offset: last.end - last.start };
+      }
+      let low = 0, high = nodes.length - 1;
+      while (low < high) {
+        const middle = (low + high) >> 1;
+        if (nodes[middle].end < value) low = middle + 1; else high = middle;
+      }
+      if (bias === 'start' && nodes[low].end === value && low + 1 < nodes.length && nodes[low + 1].start === value) low += 1;
+      const item = nodes[low];
+      if (value < item.start) return null;
+      return { node: item.node, offset: Math.min(item.end, value) - item.start };
+    };
+    const editorRect = element.getBoundingClientRect();
+    const computed = getComputedStyle(element);
+    const lineHeight = parseFloat(computed.lineHeight) || 28;
+    const paddingTop = parseFloat(computed.paddingTop) || 0;
+    const measured: ({ top: number; bottom: number } | null)[] = [];
+    let cursor = 0;
+    for (const line of lines) {
+      const start = cursor, end = cursor + line.length;
+      let rects: DOMRect[] = [];
+      if (end > start) {
+        const first = locate(start, 'start'), last = locate(end, 'end');
+        if (first && last) {
+          try {
+            const range = document.createRange();
+            range.setStart(first.node, first.offset);
+            range.setEnd(last.node, last.offset);
+            rects = Array.from(range.getClientRects()).filter(rect => rect.height > 0);
+          } catch {
+            rects = [];
+          }
+        }
+      }
+      measured.push(rects.length ? { top: rects[0].top, bottom: rects[rects.length - 1].bottom } : null);
+      cursor = end + 1;
+    }
+    const positions: number[] = [];
+    let lastBottom: number | null = null;
+    for (let index = 0; index < lines.length;) {
+      const item = measured[index];
+      if (item) {
+        positions[index] = Math.max(0, item.top - editorRect.top + element.scrollTop);
+        lastBottom = item.bottom;
+        index += 1;
+        continue;
+      }
+      let next = index;
+      while (next < lines.length && !measured[next]) next += 1;
+      const nextTop = next < lines.length && measured[next] ? measured[next]!.top : null;
+      for (let blank = index; blank < next; blank += 1) {
+        let top: number;
+        if (lastBottom !== null) {
+          top = lastBottom - editorRect.top + element.scrollTop;
+          lastBottom += lineHeight;
+        } else if (nextTop !== null) {
+          top = nextTop - editorRect.top + element.scrollTop - (next - blank) * lineHeight;
+        } else {
+          top = paddingTop + blank * lineHeight;
+        }
+        positions[blank] = Math.max(0, top);
+      }
+      index = next;
+    }
+    setLineLabels(lines.map((_, index) => ({ line: index + 1, top: positions[index] ?? 0 })));
+    syncGutterScroll();
+  }, [syncGutterScroll]);
+  const scheduleMeasure = useCallback(() => {
+    if (lineMeasureFrame.current !== null) cancelAnimationFrame(lineMeasureFrame.current);
+    lineMeasureFrame.current = requestAnimationFrame(() => {
+      lineMeasureFrame.current = null;
+      measureLineNumbers();
+    });
+  }, [measureLineNumbers]);
+  useEffect(() => {
+    scheduleMeasure();
+  }, [draft?.id, draft?.content, draft?.formats, draft?.pua_marks, formatEpoch, showPuaHighlight, editorPrefs.font, editorPrefs.size, editorPrefs.lineHeight, scheduleMeasure]);
+  useEffect(() => {
+    const onResize = () => scheduleMeasure();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [scheduleMeasure]);
+  useEffect(() => {
+    const element = editableRef.current;
+    if (!element || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => scheduleMeasure());
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [draft?.kind, scheduleMeasure]);
+  useEffect(() => () => {
+    if (lineMeasureFrame.current !== null) cancelAnimationFrame(lineMeasureFrame.current);
+  }, []);
+  const renderEditable = (content: string, formats: ResearchUnit['formats'], puaMarks: ResearchUnit['pua_marks']) => {
+    const element = editableRef.current;
+    if (!element) return;
+    element.replaceChildren();
+    const appendText = (target: Node, text: string) => {
+      for (const segment of splitPuaSegments(text)) {
+        if (segment.pua && showPuaHighlight) {
+          const mark = document.createElement('mark');
+          mark.className = 'unit-pua-mark';
+          mark.textContent = segment.text;
+          target.appendChild(mark);
+        } else {
+          target.appendChild(document.createTextNode(segment.text));
+        }
+      }
+    };
+    for (const segment of formatSegmentsWithPua(content, formats, puaMarks)) {
+      if (!segment.style && !segment.puaReplaced) { appendText(element, segment.text); continue; }
+      const span = document.createElement('span');
+      span.className = [segment.style ? `unit-fmt-${segment.style}` : '', segment.puaReplaced ? 'unit-pua-replaced' : ''].filter(Boolean).join(' ');
+      if (segment.puaReplaced) span.title = '原 PUA 字符，已替换为通用字';
+      appendText(span, segment.text);
+      element.appendChild(span);
+    }
+  };
+  const applyEditorFormat = (style: FormatStyleId | '') => {
+    const unit = current.current;
+    if (!unit) return;
+    const selected = editableSelection.current;
+    if (!selected || selected.end <= selected.start) { setError('请先在正文中选中要设置格式的文字'); return; }
+    const content = unit.content || '';
+    const from = utf16ToCodePoint(content, selected.start), to = utf16ToCodePoint(content, selected.end);
+    if (to <= from) return;
+    const formats = applyFormat(unit.formats || [], Array.from(content).length, from, to, style || null);
+    restoreSelectionRef.current = true;
+    update({ formats });
+    setFormatEpoch(value => value + 1);
+    setError('');
+    editableRef.current?.focus();
+  };
+  useEffect(() => {
+    if (draft?.kind !== 'collation') return;
+    const element = editableRef.current;
+    if (!element || composingRef.current) return;
+    if (serializeEditable(element) !== (draft.content || '')) renderEditable(draft.content || '', draft.formats, draft.pua_marks);
+  }, [draft?.id, draft?.content, draft?.pua_marks]);
+  useEffect(() => {
+    if (draft?.kind !== 'collation' || !formatEpoch) return;
+    renderEditable(draft.content || '', draft.formats, draft.pua_marks);
+    if (restoreSelectionRef.current && editableSelection.current && editableRef.current) {
+      selectEditableRange(editableRef.current, editableSelection.current.start, editableSelection.current.end);
+      restoreSelectionRef.current = false;
+    }
+  }, [formatEpoch]);
+  useEffect(() => {
+    if (draft?.kind !== 'collation' || !puaEpoch || composingRef.current) return;
+    renderEditable(draft.content || '', draft.formats, draft.pua_marks);
+    if (editableSelection.current && editableRef.current) {
+      selectEditableRange(editableRef.current, editableSelection.current.start, editableSelection.current.end);
+    }
+  }, [puaEpoch]);
+  useEffect(() => {
+    if (draft?.kind === 'collation') renderEditable(draft.content || '', draft.formats, draft.pua_marks);
+  }, [showPuaHighlight]);
   const persist = async (status?: ResearchUnit['status'], confirm = false): Promise<boolean> => {
     if (inflight.current) { const ok = await inflight.current; if (!ok) return false; if (epoch.current === acknowledged.current && !status) return true; return persistRef.current(status, confirm); }
     const snapshot = current.current;
@@ -210,7 +559,7 @@ export function ResearchEditor({ id, project, materials, tasks, onBack, onChange
   };
   persistRef.current = persist;
   useEffect(() => { registerLeave(() => persistRef.current()); return () => registerLeave(null); }, [registerLeave]);
-  useEffect(() => { if (!dirty || saving || error) return; const timer = window.setTimeout(() => { void persistRef.current(); }, 1200); return () => window.clearTimeout(timer); }, [dirty, saving, error, draft?.content, draft?.notes]);
+  useEffect(() => { if (!dirty || saving || error) return; const timer = window.setTimeout(() => { void persistRef.current(); }, 1200); return () => window.clearTimeout(timer); }, [dirty, saving, error, draft?.content, draft?.notes, draft?.formats, draft?.pua_marks]);
   useEffect(() => { const guard = (event: BeforeUnloadEvent) => { if (epoch.current !== acknowledged.current || inflight.current) { event.preventDefault(); event.returnValue = ''; } }; window.addEventListener('beforeunload', guard); return () => window.removeEventListener('beforeunload', guard); }, []);
   useEffect(() => {
     if (!draft?.tasks?.length) return;
@@ -256,7 +605,18 @@ export function ResearchEditor({ id, project, materials, tasks, onBack, onChange
       }
       content = characters.slice(0, range.start).join('') + artifact.content + characters.slice(range.end).join('');
     }
-    update({ content, status: 'review', notes: [...unit.notes, { id: crypto.randomUUID(), kind: 'ai',
+    let pua_marks = unit.pua_marks || [];
+    if (range) {
+      const removed = range.end - range.start;
+      const inserted = Array.from(artifact.content).length;
+      const delta = inserted - removed;
+      pua_marks = pua_marks
+        .filter(mark => mark.end <= range.start || mark.start >= range.end)
+        .map(mark => mark.start >= range.end ? { start: mark.start + delta, end: mark.end + delta } : mark);
+    } else {
+      pua_marks = [];
+    }
+    update({ content, formats: [], pua_marks, status: 'review', notes: [...unit.notes, { id: crypto.randomUUID(), kind: 'ai',
       location: range ? `本卷工作稿字符 ${range.start}–${range.end}` : unit.location_label, base_reading: '', witness_id: '', witness_reading: '',
       decision: `采用 ${taskNames[selectedTask.task_type]}${range ? ' 的卷内选区建议' : ' 为工作稿'}；任务 ${selectedTask.id}`, evidence: 'AI 输出尚需对照原文复核', status: 'pending' }] });
   };
@@ -268,13 +628,16 @@ export function ResearchEditor({ id, project, materials, tasks, onBack, onChange
     try {
       const file = await api.exportUnitDocx(unit);
       await platform.saveFile({ filename: file.filename, data: file.data });
+      const preserved = file.preserved > 0 ? `；保留 ${file.preserved} 处 PUA 原字，未自动转换` : '';
       setExportNotice(file.warnings > 0
         ? `Word 已导出；已自动还原 ${file.mapped} 处私用区字；另有 ${file.warnings} 处无法自动映射，以 □ 显示并附在文末清单，请对照善本处理。`
-        : `Word 已导出（仅正文，未包含待核记录）${file.mapped > 0 ? `；已自动还原 ${file.mapped} 处私用区字` : ''}。`);
+        : `Word 已导出（仅正文，未包含待核记录）${file.mapped > 0 ? `；已自动还原 ${file.mapped} 处私用区字` : ''}${preserved}。`);
     } catch (e) { setError((e as Error).message); }
     finally { setExportingWord(false); }
   };
   if (!draft) return <div className="page-loading">{error || '正在读取工作稿…'}</div>;
+  const puaCount = countPua(draft.content || '');
+  const displayStyle = draft.kind === 'collation' ? { fontFamily: editorPrefs.font || READING_FONT_STACK, fontSize: `${editorPrefs.size}px`, lineHeight: editorPrefs.lineHeight } : undefined;
   const material = materials.find(m => m.id === draft.material_id);
   let inputLength = 0; try { inputLength = Array.from(selectedInput(draft).text).length; } catch { /* Select text before requesting a partial suggestion. */ }
   const sikuEffective = sikuSeq !== null
@@ -295,9 +658,10 @@ export function ResearchEditor({ id, project, materials, tasks, onBack, onChange
   };
   return <div ref={immersiveShell} className={`research-editor${immersive ? ' is-immersive' : ''}`}>{immersive && <div className="research-immersive-bar"><strong>{[draft.volume, draft.category, draft.title].filter(Boolean).join(' / ')}</strong><span className="research-immersive-hint">善本影印对照 · 按 Esc 退出</span><span className="actionbar-spacer" /><span className="draft-save-state" role="status">{saving ? '保存中…' : dirty ? '有未保存修改' : `已保存 · 版本 ${draft.revision}`}</span><button className="button-secondary" onClick={() => setImmersive(false)}><Minimize2 size={16} />退出全屏（Esc）</button></div>}{draft.preprocess?.run_id && <div className="prep-provenance">来源：{draft.preprocess.recipe_name} · 处理版本 {draft.preprocess.run_id.slice(0, 8)} · 原文字符 {draft.preprocess.source_start}–{draft.preprocess.source_end}；待核项已带入复核记录。</div>}<div className="research-editor-header"><button className="button-quiet" onClick={onBack}><ArrowLeft size={16} />{project.project_type === 'collation' ? '点校稿' : '研究工作'}</button><div><h1>{[draft.volume, draft.category, draft.title].filter(Boolean).join(' / ')}</h1><small>{unitKind[draft.kind]} · {draft.location_label || `第 ${draft.page_from}–${draft.page_to} ${positionName(material)}`} · <span className={`unit-status status-${draft.status}`}>{unitStatus[draft.status]}</span></small></div><span className="draft-save-state" role="status">{saving ? '保存中…' : dirty ? '有未保存修改' : `已保存 · 版本 ${draft.revision}`}</span><button className="button-secondary" disabled={saving} onClick={() => void persist()} title="自动保存已开启；需要立即保存当前修改时使用"><Save size={16} />另存版本</button><button className="button-secondary" onClick={() => void exportDraft()}>导出稿件</button><button className="button-secondary" disabled={exportingWord} onClick={() => void exportWord()}><FileDown size={16} />{exportingWord ? '导出中…' : '导出 Word'}</button><button className="button-primary" disabled={saving || draft.status === 'approved'} onClick={() => void persist('approved', true)}><Check size={16} />人工审定</button></div>{error && <div className="persistent-error" role="alert">{error}<button className="button-secondary" onClick={() => void persist()}>重试保存</button></div>}{exportNotice && <p className="scope-note" role="status">{exportNotice}</p>}
     <div className="research-actionbar">{draft.kind === 'collation' && <div className="research-mode-tabs" role="tablist" aria-label="原文视图">{[['siku', '善本影印'], ['baseline', '本卷清洗底文'], ['original', '本卷原始录文'], ['source', '查看来源附件']].map(([id, label], index) => <button key={id} type="button" role="tab" id={`research-mode-${id}`} aria-selected={leftMode === id} aria-controls="research-source-panel" tabIndex={leftMode === id ? 0 : -1} className={`research-mode-tab ${leftMode === id ? 'is-active' : ''}`} onClick={() => setLeftMode(id as 'siku' | 'baseline' | 'original' | 'source')} onKeyDown={event => { if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return; event.preventDefault(); const order = ['siku', 'baseline', 'original', 'source'] as const; const next = order[(index + (event.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length]; setLeftMode(next); document.getElementById(`research-mode-${next}`)?.focus(); }}>{label}</button>)}</div>}{draft.kind === 'collation' && <><button className="button-secondary" disabled={!baseline} onClick={() => setShowDiff(true)}>{baseline && insertedPunctuation(baseline.baseline, draft.content || '') === null ? '文字差异（待复核）' : '标点与文字差异'}</button><button className="button-secondary" onClick={() => setImmersive(true)} title="善本影印与工作稿铺满屏幕，按 Esc 退出"><Maximize2 size={16} />全屏对照</button><button className="button-secondary" onClick={onDebug}>点校调试</button></>}{(draft.kind !== 'collation' || leftMode === 'source') && <><label>对照材料<select aria-label="对照材料" value={sourceId} onChange={e => { setSourceId(e.target.value); setSourcePage(1); }}>{!materials.some(m => m.id === draft.material_id) && <option value={draft.material_id}>固定工作输入</option>}{materials.map(m => <option key={m.id} value={m.id}>{m.witness_label ? `${m.witness_label} · ` : ''}{m.filename}</option>)}</select></label><button className="button-quiet" onClick={() => { setSourceId(draft.material_id); setSourcePage(draft.page_from); }}>回到底本出处</button></>}<span className="actionbar-spacer" /><button className="button-secondary" aria-pressed={panel === 'notes'} onClick={() => setPanel(panel === 'notes' ? null : 'notes')}>校记与待核 {draft.notes.filter(n => n.status === 'pending').length}</button><button className="button-secondary" aria-pressed={panel === 'ai'} onClick={() => setPanel(panel === 'ai' ? null : 'ai')}>AI 建议</button><button className="button-secondary" aria-pressed={panel === 'versions'} onClick={async () => { try { if (!(await persist())) return; const fresh = await api.unit(id); const next = { ...current.current!, versions: fresh.versions }; current.current = next; setDraft(next); setPanel(panel === 'versions' ? null : 'versions'); } catch (e) { setError((e as Error).message); } }}><History size={16} />版本</button></div>
-    <div className={`research-body ${panel ? 'research-with-panel' : ''} ${draft.kind === 'collation' ? 'research-collation' : ''}`}><section className="research-source" id="research-source-panel" role={draft.kind === 'collation' ? 'tabpanel' : undefined} aria-labelledby={draft.kind === 'collation' ? `research-mode-${leftMode}` : undefined}>{draft.kind === 'collation' && leftMode === 'siku' ? <SikuPanel match={siku} volumes={sikuVolumes} selected={sikuSeq} effective={sikuEffective} filePath={sikuFilePath} page={pdfPage} onPage={setPdfPage} zoom={pdfZoom} onZoom={setPdfZoom} onSelect={chooseSiku} /> : draft.kind === 'collation' && leftMode !== 'source' ? <VolumeBaseline baseline={baseline} content={draft.content || ''} mode={leftMode as 'baseline' | 'original'} editorRef={editorRef} /> : sourceMaterial ? <DocumentReader key={sourceId} material={sourceMaterial} detail={detail} page={sourcePage} onPage={setSourcePage} /> : <div className="empty-block">材料已移出项目，工作稿和来源快照仍保留；请从文献库重新关联原件</div>}</section><section className="research-draft"><div className="draft-heading"><strong>{draft.kind === 'translation' ? '译文工作稿' : draft.kind === 'reading' ? '阅读卡片与研究笔记' : '点校工作稿'}</strong><button className="button-quiet" onClick={() => setVersion({ ...draft, content: draft.original_text, notes: [], revision: 0 })}>查看原始录文</button></div><textarea ref={editorRef} className="unit-content-editor" aria-label="工作稿正文" spellCheck={false} value={draft.content || ''} maxLength={10000000} onSelect={e => { const editor = e.currentTarget; if (editor.selectionEnd > editor.selectionStart) setSelection({ start: editor.selectionStart, end: editor.selectionEnd }); }} onChange={e => update({ content: e.target.value })} placeholder="在这里编辑工作稿。输入后自动保存；待核问题处理完毕后再人工审定。" /><p className="draft-footer">原始文件与录文快照保持不变；修改已审定稿会重新进入待复核状态</p></section></div>
+    <div className={`research-body ${panel ? 'research-with-panel' : ''} ${draft.kind === 'collation' ? 'research-collation' : ''}`}><section className="research-source" id="research-source-panel" role={draft.kind === 'collation' ? 'tabpanel' : undefined} aria-labelledby={draft.kind === 'collation' ? `research-mode-${leftMode}` : undefined}>{draft.kind === 'collation' && leftMode === 'siku' ? <SikuPanel match={siku} volumes={sikuVolumes} selected={sikuSeq} effective={sikuEffective} filePath={sikuFilePath} page={pdfPage} onPage={setPdfPage} zoom={pdfZoom} onZoom={setPdfZoom} onSelect={chooseSiku} /> : draft.kind === 'collation' && leftMode !== 'source' ? <VolumeBaseline baseline={baseline} content={draft.content || ''} mode={leftMode as 'baseline' | 'original'} editorRef={editorRef} /> : sourceMaterial ? <DocumentReader key={sourceId} material={sourceMaterial} detail={detail} page={sourcePage} onPage={setSourcePage} /> : <div className="empty-block">材料已移出项目，工作稿和来源快照仍保留；请从文献库重新关联原件</div>}</section><section className="research-draft"><div className="draft-heading"><strong>{draft.kind === 'translation' ? '译文工作稿' : draft.kind === 'reading' ? '阅读卡片与研究笔记' : '点校工作稿'}</strong><button className="button-quiet" onClick={() => setVersion({ ...draft, content: draft.original_text, notes: [], formats: [], pua_marks: [], revision: 0 })}>查看原始录文</button></div>{draft.kind === 'collation' && <div className="editor-toolbar" role="toolbar" aria-label="点校工作稿显示与格式设置"><label>显示字体<select aria-label="正文字体" value={editorPrefs.font} onChange={e => setEditorPrefs({ ...editorPrefs, font: e.target.value })}>{EDITOR_FONTS.map(option => <option key={option.id} value={option.value}>{option.label}</option>)}</select></label><label>字号<select aria-label="正文字号" value={editorPrefs.size} onChange={e => setEditorPrefs({ ...editorPrefs, size: Number(e.target.value) })}>{EDITOR_SIZES.map(size => <option key={size} value={size}>{size} 像素</option>)}</select></label><label>行距<select aria-label="正文行距" value={editorPrefs.lineHeight} onChange={e => setEditorPrefs({ ...editorPrefs, lineHeight: Number(e.target.value) })}>{EDITOR_LINE_HEIGHTS.map(value => <option key={value} value={value}>{value.toFixed(1)} 倍</option>)}</select></label><button type="button" className="button-quiet" title="只重置本页显示设置" onClick={() => setEditorPrefs({ ...DEFAULT_EDITOR_PREFS })}>显示默认</button><span className="editor-toolbar-divider" aria-hidden="true" /><label className="editor-format-picker">格式<select aria-label="给选中文字设置格式" defaultValue="" onChange={e => { const value = e.target.value as FormatStyleId | ''; if (value) applyEditorFormat(value); e.currentTarget.value = ''; }}><option value="">设置选中文字格式…</option>{FORMAT_STYLES.map(style => <option key={style.id} value={style.id}>{style.label}</option>)}</select></label><button type="button" className="button-quiet" onClick={() => applyEditorFormat('')}>清除格式</button><button type="button" className="button-quiet" aria-pressed={showPuaHighlight} onClick={() => setShowPuaHighlight(value => !value)}>PUA 高亮（{puaCount}）</button><span className="editor-toolbar-note">格式直接显示在编辑区，并随稿保存、用于 Word 导出；字体/字号/行距只影响本页显示；绿色底纹表示原 PUA 已替换为通用字</span>
+</div>}{draft.kind === 'collation' ? <div className="unit-editor-shell"><div className="unit-editor-gutter" aria-hidden="true"><div className="unit-editor-gutter-inner" ref={gutterInnerRef}>{lineLabels.map(item => <span key={item.line} className="unit-editor-line-number" style={{ top: `${item.top}px` }}>{item.line}</span>)}</div></div><div ref={editableRef} className="unit-content-editable" contentEditable suppressContentEditableWarning spellCheck={false} role="textbox" aria-multiline="true" aria-label="工作稿正文" style={displayStyle} data-placeholder="在这里编辑工作稿。输入后自动保存；待核问题处理完毕后再人工审定。" onScroll={syncGutterScroll} onInput={() => { if (!composingRef.current) syncEditable(); }} onBeforeInput={event => { const native = event.nativeEvent as InputEvent; if (native.isComposing) return; if (native.inputType === 'insertParagraph' || native.inputType === 'insertLineBreak') { event.preventDefault(); if (insertEditableText('\n')) syncEditable(); } }} onPaste={event => { event.preventDefault(); const text = event.clipboardData.getData('text/plain'); if (insertEditableText(text)) syncEditable(); }} onCompositionStart={() => { composingRef.current = true; }} onCompositionEnd={() => { composingRef.current = false; syncEditable(); }} onMouseUp={rememberEditableSelection} onKeyUp={rememberEditableSelection} /></div> : <textarea ref={editorRef} className="unit-content-editor" aria-label="工作稿正文" spellCheck={false} value={draft.content || ''} maxLength={10000000} onSelect={e => { const editor = e.currentTarget; if (editor.selectionEnd > editor.selectionStart) setSelection({ start: editor.selectionStart, end: editor.selectionEnd }); }} onChange={e => updateContent(e.target.value)} placeholder="在这里编辑工作稿。输入后自动保存；待核问题处理完毕后再人工审定。" />}</section></div>
     {panel && <section className="research-panel"><div className="panel-heading"><h2>{panel === 'notes' ? '校勘记录、引文溯源与待核问题' : panel === 'ai' ? 'AI 辅助执行与人工采用' : '工作稿历史版本'}</h2><button className="button-quiet" onClick={() => setPanel(null)}>收起</button></div>{panel === 'notes' && <>{draft.preprocess?.run_id && <button className="button-quiet" onClick={() => { setIssueOffset(0); setSourceIssues({ total: 0, items: [] }); }}>查看本卷全部来源待核记录</button>}<button className="button-secondary" onClick={() => setNote({ id: crypto.randomUUID(), kind: 'variant', location: draft.location_label, base_reading: '', witness_id: '', witness_reading: '', decision: '', evidence: '', status: 'pending' })}><Plus size={16} />新增校记 / 引文 / 疑问</button><div className="editor-note-list">{draft.notes.map(n => <article key={n.id}><button className="editor-note-open" onClick={() => setNote({ ...n })}><strong>{noteNames[n.kind]} · {n.location || '位置待补'}</strong><p>{n.base_reading || n.decision || '待补充记录'}</p><small>{n.status === 'pending' ? '待核' : n.status === 'accepted' ? '已确认 / 采用' : '已否决'} · {materials.find(m => m.id === n.witness_id)?.filename || '未指定参校材料'}</small></button></article>)}{!draft.notes.length && <p className="scope-note">记录底本读法、参校异文、处理意见和依据；引文溯源由人工关联出处与卷页</p>}</div></>}{panel === 'ai' && <><div className="action-row">{draft.kind === 'collation' && <select aria-label="本次 AI 处理范围" value={inputScope} onChange={e => setInputScope(e.target.value as 'whole' | 'selection')}><option value="whole">本卷全文</option><option value="selection">本卷选中文字</option></select>}<select aria-label="AI 建议类型" value={taskKind} onChange={e => setTaskKind(e.target.value as TaskKind)}>{Object.entries(taskNames).map(([kind, name]) => <option key={kind} value={kind}>{name}</option>)}</select><button className="button-primary" disabled={running || saving || !inputLength || inputLength > 30000 || !material || !((draft.kind === 'translation' ? draft.original_text : draft.content || draft.original_text)?.trim())} onClick={() => void run()}>{running ? <LoaderCircle className="spin" size={16} /> : null}运行建议</button><span className="scope-note">本次输入 {inputLength.toLocaleString()} / 30,000 字；按项目规则执行，返回结果仍需人工复核。长卷请在工作稿中选中文字，再选择“本卷选中文字”；结果只合并回所选位置，卷文本保持完整。</span></div>{selectedTask && <><p>{taskNames[selectedTask.task_type]} · {selectedTask.status === 'completed' ? '执行完成，待人工复核' : selectedTask.status}</p>{selectedTask.error && <p className="persistent-error">{selectedTask.error}</p>}{selectedTask.artifact && <>{selectedTask.task_type === 'punctuate' && selectedTask.artifact.source_excerpt && !selectedTask.artifact.source_excerpt_truncated ? <PunctuationComparison baseline={selectedTask.artifact.source_excerpt} content={selectedTask.artifact.content} /> : <pre className="ai-result-text">{selectedTask.artifact.content}</pre>}<button className="button-secondary" onClick={adopt}>{selectedTask.artifact.source_context?.unit_selection ? '采用选区建议并合并回本卷' : '采用为工作稿并进入待复核'}</button></>}<button className="button-quiet" onClick={() => onTask(selectedTask.id)}>完整执行记录</button></>}</>}{panel === 'versions' && <div className="version-list">{draft.versions?.map(v => <button className="button-secondary" key={v.revision} onClick={async () => { try { setVersion(await api.unitVersion(id, v.revision)); } catch (e) { setError((e as Error).message); } }}>版本 {v.revision} · {unitStatus[v.status as ResearchUnit['status']]} · <time dateTime={v.created_at}>{timeLabel(v.created_at)}</time></button>)}</div>}</section>}
-    {showDiff && baseline && <Modal title={draft.title + ' · 标点与正文对照'} onClose={() => setShowDiff(false)}><PunctuationComparison baseline={baseline.baseline} content={draft.content || ''} /></Modal>}
+    {showDiff && baseline && <Modal title={draft.title + ' · 标点与正文对照'} onClose={() => setShowDiff(false)} fullscreen><PunctuationComparison baseline={baseline.baseline} content={draft.content || ''} fullscreen /></Modal>}
     {sourceIssues && <Modal title="本卷全部来源待核记录" onClose={() => setSourceIssues(null)}><p className="scope-note">原始录文字符位置，仅包含本卷范围；请核对后在校记中登记处理意见</p>{sourceIssues.items.map((item, i) => <article className="batch-attempt" key={i}><strong>字符 {item.start} · 原字「{item.original}」改为「{item.replacement}」</strong><p>{item.reason}</p><pre>{item.context}</pre></article>)}<div className="prep-pagination"><button disabled={!issueOffset} onClick={() => setIssueOffset(Math.max(0, issueOffset - 80))}>上一页</button><span>{issueOffset + 1} / {sourceIssues.total}</span><button disabled={issueOffset + 80 >= sourceIssues.total} onClick={() => setIssueOffset(issueOffset + 80)}>下一页</button></div></Modal>}
     {note && <Modal title="校记与复核记录" onClose={() => setNote(null)}><form onSubmit={e => { e.preventDefault(); const u = current.current!; update({ notes: [...u.notes.filter(n => n.id !== note.id), note] }); setNote(null); }}><div className="form-grid"><label className="form-label">记录类型<select value={note.kind} onChange={e => setNote({ ...note, kind: e.target.value as UnitNote['kind'] })}>{Object.entries(noteNames).map(([kind, name]) => <option key={kind} value={kind}>{name}</option>)}</select></label><label className="form-label">原文位置<input value={note.location} maxLength={300} onChange={e => setNote({ ...note, location: e.target.value })} /></label></div><label className="form-label">底本读法 / 引文<textarea value={note.base_reading} maxLength={3000} rows={2} onChange={e => setNote({ ...note, base_reading: e.target.value })} /></label><label className="form-label">参校本 / 出处<select value={note.witness_id} onChange={e => setNote({ ...note, witness_id: e.target.value })}><option value="">未指定</option>{materials.map(m => <option key={m.id} value={m.id}>{m.filename}</option>)}</select></label><label className="form-label">参校读法 / 出处文段<textarea value={note.witness_reading} maxLength={3000} rows={2} onChange={e => setNote({ ...note, witness_reading: e.target.value })} /></label><label className="form-label">处理意见<textarea value={note.decision} maxLength={3000} rows={2} onChange={e => setNote({ ...note, decision: e.target.value })} /></label><label className="form-label">依据与出处卷页<textarea value={note.evidence} maxLength={3000} rows={2} onChange={e => setNote({ ...note, evidence: e.target.value })} /></label><label className="form-label">复核状态<select value={note.status} onChange={e => setNote({ ...note, status: e.target.value as UnitNote['status'] })}><option value="pending">待核</option><option value="accepted">已确认 / 采用</option><option value="rejected">已否决</option></select></label><div className="modal-actions"><button className="button-primary">保存记录</button></div></form></Modal>}
     {version && <Modal title={version.revision ? `工作稿历史版本 ${version.revision}` : '不可变的原始录文快照'} onClose={() => setVersion(null)}><pre className="full-result">{version.content || '此版本正文为空'}</pre>{version.notes.map(n => <p key={n.id}>{noteNames[n.kind]} · {n.decision} · {n.status}</p>)}{version.revision > 0 && <div className="modal-actions"><button className="button-secondary" onClick={() => { update({ content: version.content, notes: version.notes, status: 'review' }); setVersion(null); }}>以此版本恢复工作稿（另存新版本）</button></div>}</Modal>}

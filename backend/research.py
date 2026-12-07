@@ -9,9 +9,11 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 ROLES = {'base', 'witness', 'citation', 'reference', 'auxiliary'}
+# 点校稿允许的语义格式：只保存样式名，Word 导出时映射为固定字体/字号。
+FORMAT_STYLES = {'small', 'xsmall', 'kai', 'fangsong', 'hei'}
 
 
 def migrate(db, root: Path, now):
@@ -50,18 +52,29 @@ def migrate(db, root: Path, now):
         volume TEXT NOT NULL DEFAULT '', category TEXT NOT NULL DEFAULT '', material_id TEXT NOT NULL,
         page_from INTEGER NOT NULL, page_to INTEGER NOT NULL, location_label TEXT NOT NULL DEFAULT '',
         original_text TEXT NOT NULL, content TEXT NOT NULL, notes_json TEXT NOT NULL DEFAULT '[]',
+        formats_json TEXT NOT NULL DEFAULT '[]',
+        pua_marks_json TEXT NOT NULL DEFAULT '[]',
         status TEXT NOT NULL DEFAULT 'working', revision INTEGER NOT NULL DEFAULT 1,
         created_at TEXT NOT NULL, updated_at TEXT NOT NULL
       );
       CREATE TABLE IF NOT EXISTS unit_versions (
         id TEXT PRIMARY KEY, unit_id TEXT NOT NULL, revision INTEGER NOT NULL, content TEXT NOT NULL,
-        notes_json TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL,
+        notes_json TEXT NOT NULL, formats_json TEXT NOT NULL DEFAULT '[]',
+        pua_marks_json TEXT NOT NULL DEFAULT '[]',
+        status TEXT NOT NULL, created_at TEXT NOT NULL,
         UNIQUE(unit_id,revision)
       );
       CREATE INDEX IF NOT EXISTS idx_project_link ON project_materials(project_id);
       CREATE INDEX IF NOT EXISTS idx_library_entry ON library_materials(entry_id);
       CREATE INDEX IF NOT EXISTS idx_units_project ON research_units(project_id,updated_at);
     ''')
+    # 语义格式随稿件保存；旧库补列，新库在第 48/56 行建表时已包含。
+    for table in ('research_units', 'unit_versions'):
+        known = {row['name'] for row in db.execute(f'PRAGMA table_info({table})')}
+        if 'formats_json' not in known:
+            db.execute(f"ALTER TABLE {table} ADD COLUMN formats_json TEXT NOT NULL DEFAULT '[]'")
+        if 'pua_marks_json' not in known:
+            db.execute(f"ALTER TABLE {table} ADD COLUMN pua_marks_json TEXT NOT NULL DEFAULT '[]'")
     if not db.execute("SELECT 1 FROM app_settings WHERE setting_key='schema-0.2.0'").fetchone():
         # Stable material IDs preserve historical tasks, reference occurrences,
         # reading state and provenance. Never merge editions merely by title.
@@ -187,10 +200,67 @@ class EditorialNote(BaseModel):
     status: Literal['pending', 'accepted', 'rejected'] = 'pending'
 
 
+class FormatSpan(BaseModel):
+    """正文内的语义格式区间，start/end 是 Python 字符（码点）偏移。"""
+    model_config = ConfigDict(extra='forbid')
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    style: Literal['small', 'xsmall', 'kai', 'fangsong', 'hei']
+
+
+class PuaMark(BaseModel):
+    """原 PUA 字符被替换后的绿色溯源区间，start/end 是码点偏移。"""
+    model_config = ConfigDict(extra='forbid')
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+
+
+def normalize_pua_marks(content: str, spans) -> str:
+    """校验 PUA 溯源区间：裁到正文范围、合并相邻/重叠区间。"""
+    length = len(content)
+    items = []
+    for span in spans:
+        start = max(0, min(int(span.start), length))
+        end = max(0, min(int(span.end), length))
+        if start < end:
+            items.append([start, end])
+    items.sort()
+    merged = []
+    for start, end in items:
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return json.dumps([{'start': start, 'end': end} for start, end in merged], ensure_ascii=False)
+
+
+def normalize_formats(content: str, spans) -> str:
+    """校验并规范化格式区间：裁到正文范围、按起点排序、相同样式相邻合并。"""
+    length = len(content)
+    items = []
+    for span in spans:
+        start, end = max(0, min(int(span.start), length)), max(0, min(int(span.end), length))
+        if start >= end or span.style not in FORMAT_STYLES:
+            continue
+        items.append([start, end, span.style])
+    items.sort(key=lambda item: (item[0], item[1]))
+    merged = []
+    for start, end, style in items:
+        if merged and style == merged[-1][2] and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        elif merged and start < merged[-1][1]:
+            raise HTTPException(400, '文字格式区间不能重叠，请重新选择后再设置')
+        else:
+            merged.append([start, end, style])
+    return json.dumps([{'start': start, 'end': end, 'style': style} for start, end, style in merged], ensure_ascii=False)
+
+
 class UnitSave(BaseModel):
     expected_revision: int = Field(ge=1)
     content: str = Field(max_length=10000000)
     notes: list[EditorialNote] = Field(default=[], max_length=20000)
+    formats: list[FormatSpan] = Field(default=[], max_length=5000)
+    pua_marks: list[PuaMark] = Field(default=[], max_length=20000)
     status: Literal['working', 'review', 'approved'] = 'working'
     confirm_review: bool = False
 
@@ -211,10 +281,21 @@ def baseline_for(db, row):
     return row['original_text']
 
 
+def pua_count(content):
+    """当前正文中仍未替换的私用区字符数。"""
+    return sum(1 for char in (content or '') if 0xE000 <= ord(char) <= 0xF8FF)
+
+
 def unit_info(row, detail=False):
     value = dict(row)
     if 'notes_json' in value:
         value['notes'] = json.loads(value.pop('notes_json'))
+    if 'formats_json' in value:
+        value['formats'] = json.loads(value.pop('formats_json') or '[]')
+    if 'pua_marks_json' in value:
+        value['pua_marks'] = json.loads(value.pop('pua_marks_json') or '[]')
+    if 'content' in value:
+        value['pua_count'] = pua_count(value['content'])
     if 'preprocess_json' in value:
         value['preprocess'] = json.loads(value.pop('preprocess_json'))
     if not detail:
@@ -446,9 +527,9 @@ def register(app, connection, now):
                 raise HTTPException(400, '工作单元原文超过 100,000 字，请缩小范围')
             unit_id, timestamp = secrets.token_hex(12), now()
             content = original if payload.kind == 'collation' else ''
-            db.execute('INSERT INTO research_units(id,project_id,kind,title,volume,category,material_id,page_from,page_to,location_label,original_text,content,notes_json,status,revision,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (unit_id, project_id, payload.kind, payload.title.strip(), payload.volume, payload.category, payload.material_id, payload.page_from, payload.page_to, payload.location_label, original, content, '[]', 'working', 1, timestamp, timestamp))
+            db.execute('INSERT INTO research_units(id,project_id,kind,title,volume,category,material_id,page_from,page_to,location_label,original_text,content,notes_json,formats_json,status,revision,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (unit_id, project_id, payload.kind, payload.title.strip(), payload.volume, payload.category, payload.material_id, payload.page_from, payload.page_to, payload.location_label, original, content, '[]', '[]', 'working', 1, timestamp, timestamp))
             # Snapshot includes draft and decisions; original_text stays immutable.
-            db.execute('INSERT INTO unit_versions(id,unit_id,revision,content,notes_json,status,created_at) VALUES(?,?,?,?,?,?,?)', (secrets.token_hex(12), unit_id, 1, content, '[]', 'working', timestamp))
+            db.execute('INSERT INTO unit_versions(id,unit_id,revision,content,notes_json,formats_json,status,created_at) VALUES(?,?,?,?,?,?,?,?)', (secrets.token_hex(12), unit_id, 1, content, '[]', '[]', 'working', timestamp))
             db.execute('UPDATE research_units SET baseline_text=original_text WHERE id=? AND baseline_text IS NULL', (unit_id,))
             return unit_info(db.execute('SELECT * FROM research_units WHERE id=?', (unit_id,)).fetchone(), True)
 
@@ -477,7 +558,12 @@ def register(app, connection, now):
             for note in payload.notes:
                 if note.witness_id and note.witness_id not in historical_witnesses and not attached(db, row['project_id'], note.witness_id):
                     raise HTTPException(400, '校记使用的参校材料未加入当前项目')
-            changed = row['content'] != payload.content or json.loads(row['notes_json']) != [n.model_dump() for n in payload.notes]
+            formats_json = normalize_formats(payload.content, payload.formats)
+            pua_marks_json = normalize_pua_marks(payload.content, payload.pua_marks)
+            changed = (row['content'] != payload.content
+                       or json.loads(row['notes_json']) != [n.model_dump() for n in payload.notes]
+                       or (row['formats_json'] or '[]') != formats_json
+                       or (row['pua_marks_json'] or '[]') != pua_marks_json)
             status = payload.status
             if status == 'approved':
                 if not payload.confirm_review:
@@ -486,10 +572,10 @@ def register(app, connection, now):
                     raise HTTPException(400, '请先完成工作稿并处理所有待核记录，再审定')
             notes = json.dumps([n.model_dump() for n in payload.notes], ensure_ascii=False)
             revision, timestamp = row['revision'] + 1, now()
-            cursor = db.execute('UPDATE research_units SET content=?,notes_json=?,status=?,revision=?,updated_at=? WHERE id=? AND revision=?', (payload.content, notes, status, revision, timestamp, unit_id, payload.expected_revision))
+            cursor = db.execute('UPDATE research_units SET content=?,notes_json=?,formats_json=?,pua_marks_json=?,status=?,revision=?,updated_at=? WHERE id=? AND revision=?', (payload.content, notes, formats_json, pua_marks_json, status, revision, timestamp, unit_id, payload.expected_revision))
             if not cursor.rowcount:
                 raise HTTPException(409, '工作稿已更新，请重新打开')
-            db.execute('INSERT INTO unit_versions(id,unit_id,revision,content,notes_json,status,created_at) VALUES(?,?,?,?,?,?,?)', (secrets.token_hex(12), unit_id, revision, payload.content, notes, status, timestamp))
+            db.execute('INSERT INTO unit_versions(id,unit_id,revision,content,notes_json,formats_json,pua_marks_json,status,created_at) VALUES(?,?,?,?,?,?,?,?,?)', (secrets.token_hex(12), unit_id, revision, payload.content, notes, formats_json, pua_marks_json, status, timestamp))
             return unit_info(db.execute('SELECT * FROM research_units WHERE id=?', (unit_id,)).fetchone(), True)
 
     @app.get('/api/units/{unit_id}/versions/{revision}')
