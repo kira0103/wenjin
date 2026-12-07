@@ -94,3 +94,9 @@ Desktop.ini
 # 本地临时交互产物（截图/调试脚本/随手文件），不进 git
 /_tmp_img/
 /a.txt
+
+# 本地 OCR / 标点实验数据（体积大，数据不进 git；如需版本化请只挑脚本单独提交）
+/古籍OCR实验/
+/_work_小字/
+/_tmp_titlecheck/
+/*.zip
