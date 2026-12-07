@@ -7,11 +7,9 @@ includes pending notes; those stay in the web workspace.
 from __future__ import annotations
 
 import io
-import json
 import re
 from datetime import datetime
 from itertools import groupby
-from pathlib import Path
 
 from docx import Document
 from docx.enum.section import WD_ORIENT
@@ -34,60 +32,9 @@ FORMAT_EXPORT = {
     'hei': {'font': FONT_HEI, 'pt': 12},
 }
 LABELS = {'事类', '诗集', '詩集'}
-PUA_RE = re.compile('[\ue000-\uf8ff]')
-REPLACEMENT_RE = re.compile('[\ufffd□]')
 ENTRY_RE = re.compile(r'^([^\s\u3000]{1,12})[ \u3000]+(.+)$')
 PUNCTUATION_RE = re.compile(r'[，。；：？！、“”‘’《》]')
 BOOK_TITLE_RE = re.compile(r'《([^》]{1,40})》')
-UNRESOLVED_MARK = '□'
-PUA_DATA = Path(__file__).resolve().parents[1] / 'data' / 'siku_pua.json'
-_PUA_ENTRIES = None
-
-
-def pua_entries() -> dict:
-    """四库全书私用区码位映射（Wikisource Module:SKchar，CC BY-SA 4.0）。"""
-    global _PUA_ENTRIES
-    if _PUA_ENTRIES is None:
-        try:
-            with PUA_DATA.open(encoding='utf-8') as handle:
-                _PUA_ENTRIES = json.load(handle).get('entries') or {}
-        except (OSError, ValueError):
-            _PUA_ENTRIES = {}
-    return _PUA_ENTRIES
-
-
-def resolve_pua(content: str) -> tuple[str, int, list]:
-    """把可还原的私用区字替换成标准 Unicode 字；无法还原的统一显示为 □。
-
-    返回 (替换后的正文, 已还原数量, 未还原项列表)。未还原项包含原码位、SK 编号、
-    描述和上下文，供导出文档末尾/ZIP 清单让人工逐条处理。
-    """
-    entries = pua_entries()
-    parts, last, mapped, unresolved = [], 0, 0, []
-    for match in re.finditer('[\ue000-\uf8ff\ufffd]', content):
-        char, start = match.group(), match.start()
-        parts.append(content[last:start])
-        if char == '\ufffd':
-            entry = None
-        else:
-            entry = entries.get('%04X' % ord(char))
-        if entry and entry.get('char'):
-            parts.append(entry['char'])
-            mapped += 1
-        else:
-            parts.append(UNRESOLVED_MARK)
-            context = re.sub('[\ue000-\uf8ff\ufffd]', UNRESOLVED_MARK,
-                             content[max(0, start - 14):start + 15]).replace('\r', ' ').replace('\n', ' ')
-            unresolved.append({
-                'offset': start,
-                'codepoint': 'U+%04X' % ord(char),
-                'sk': (entry or {}).get('sk'),
-                'description': (entry or {}).get('description') or ('替换字符（缺字）' if char == '\ufffd' else '需要人工核对'),
-                'context': context,
-            })
-        last = match.end()
-    parts.append(content[last:])
-    return ''.join(parts), mapped, unresolved
 
 
 def _add_mixed_runs(paragraph, text, size, *, font=FONT_SONG, bold=False, color=None):
@@ -221,12 +168,6 @@ def _lines(content: str):
             yield line
 
 
-def detect_warnings(content: str) -> dict:
-    _, mapped, unresolved = resolve_pua(content)
-    pua = sum(1 for item in unresolved if item['codepoint'] != 'U+FFFD')
-    return {'pua': pua, 'replacement': len(unresolved) - pua, 'mapped': mapped}
-
-
 def _project_book_title(project_name: str) -> str:
     """项目名去掉“点校”后缀就是这部书的书名（批量导出必须一致）。"""
     return re.sub(r'[\s_-]?(?:点校|點校)$', '', _clean(project_name)).strip()
@@ -268,25 +209,9 @@ def _is_author(line: str) -> bool:
     return '撰' in line and len(line.strip()) <= 40
 
 
-def build(content: str, unit_title: str, project_name: str, *, status: str = '',
-          include_unresolved_list: bool = False, formats=None,
-          preserve_pua: bool = True) -> tuple[bytes, dict]:
-    """Return (docx bytes, warnings). The caller owns the response metadata.
-
-    默认保留正文中的 PUA 原字，不自动映射、不替换为「□」。只有显式传入
-    preserve_pua=False 时才使用旧的四库僻字表还原流程。
-    """
-    if preserve_pua:
-        resolved = _clean(content)
-        preserved = sum(1 for char in resolved if 0xe000 <= ord(char) <= 0xf8ff)
-        mapped, unresolved = 0, []
-        warnings = {'pua': 0, 'replacement': 0, 'mapped': 0,
-                    'preserved': preserved, 'unresolved': unresolved}
-    else:
-        resolved, mapped, unresolved = resolve_pua(content)
-        pua_unresolved = sum(1 for item in unresolved if item['codepoint'] != 'U+FFFD')
-        warnings = {'pua': pua_unresolved, 'replacement': len(unresolved) - pua_unresolved,
-                    'mapped': mapped, 'preserved': 0, 'unresolved': unresolved}
+def build(content: str, unit_title: str, project_name: str, *, formats=None) -> bytes:
+    """Return docx bytes. 正文按原稿输出，不做私用区字转换。"""
+    resolved = _clean(content)
     book = _book_title(resolved, project_name, unit_title)
     document = Document()
 
@@ -405,22 +330,8 @@ def build(content: str, unit_title: str, project_name: str, *, status: str = '',
         else:
             _add_formatted_runs(p, text, text_offset, formats, size=12)
 
-    if include_unresolved_list and unresolved:
-        document.add_page_break()
-        document.add_heading('附：未能自动还原的私用区字符', level=2)
-        hint = document.add_paragraph()
-        _add_mixed_runs(hint, f'共 {len(unresolved)} 处，导出的 Word 中以 □ 显示；请对照善本影印或原字表逐条补正。', 10,
-                        color=RGBColor(0x66, 0x66, 0x66))
-        for number, item in enumerate(unresolved, 1):
-            detail = document.add_paragraph()
-            line = f'{number}. {item["codepoint"]}'
-            if item.get('sk'):
-                line += f'（SK {item["sk"]}）'
-            line += f' {item["description"]}｜上下文：{item["context"]}'
-            _add_mixed_runs(detail, line, 9)
-
     buffer = io.BytesIO()
     document.core_properties.title = f'{book} {unit_title} 點校稿'
     document.core_properties.author = '問津'
     document.save(buffer)
-    return buffer.getvalue(), warnings
+    return buffer.getvalue()

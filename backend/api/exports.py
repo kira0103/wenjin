@@ -34,18 +34,8 @@ def register(app, state, connection):
                 value = exports.manuscripts_docx(db, payload.unit_ids)
         except LookupError:
             raise HTTPException(404, '找不到工作稿') from None
-        warnings = value.get('warnings') or {}
-        pua = int(warnings.get('pua') or 0)
-        replacement = int(warnings.get('replacement') or 0)
-        mapped = int(warnings.get('mapped') or 0)
-        preserved = int(warnings.get('preserved') or 0)
         headers = {
             'Content-Disposition': "attachment; filename=\"manuscripts.zip\"; filename*=UTF-8''" + quote(value['filename']),
-            'X-Wenjin-Export-Pua': str(pua),
-            'X-Wenjin-Export-Replacement': str(replacement),
-            'X-Wenjin-Export-Warnings': str(pua + replacement),
-            'X-Wenjin-Export-Mapped': str(mapped),
-            'X-Wenjin-Export-Preserved': str(preserved),
             'Cache-Control': 'no-store',
         }
         return Response(content=value['data'], media_type='application/zip', headers=headers)
@@ -77,18 +67,8 @@ def register(app, state, connection):
             raise HTTPException(409, str(error)) from None
         except LookupError:
             raise HTTPException(404, '找不到工作稿') from None
-        warnings = value.get('warnings') or {}
-        pua = int(warnings.get('pua') or 0)
-        replacement = int(warnings.get('replacement') or 0)
-        mapped = int(warnings.get('mapped') or 0)
-        preserved = int(warnings.get('preserved') or 0)
         headers = {
             'Content-Disposition': "attachment; filename=\"manuscript.docx\"; filename*=UTF-8''" + quote(value['filename']),
-            'X-Wenjin-Export-Pua': str(pua),
-            'X-Wenjin-Export-Replacement': str(replacement),
-            'X-Wenjin-Export-Warnings': str(pua + replacement),
-            'X-Wenjin-Export-Mapped': str(mapped),
-            'X-Wenjin-Export-Preserved': str(preserved),
             'Cache-Control': 'no-store',
         }
         return Response(content=value['data'],

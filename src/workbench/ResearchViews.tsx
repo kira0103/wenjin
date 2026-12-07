@@ -100,11 +100,7 @@ export function ResearchList({ project, units, materials, onSelect, onCreated, o
     try {
       const file = await api.exportUnitsDocx(selected);
       await platform.saveFile({ filename: file.filename, data: file.data });
-      const restored = file.mapped > 0 ? `已自动还原 ${file.mapped} 处私用区字；` : '';
-      const preserved = file.preserved > 0 ? `保留 ${file.preserved} 处 PUA 原字，未自动转换；` : '';
-      setBatchNotice(file.warnings > 0
-        ? `已导出 ${selected.length} 卷（ZIP）；${restored}另有 ${file.warnings} 处无法自动映射，Word 中以 □ 显示，清单见 ZIP 内《_私用区待人工处理清单.txt》，请对照善本处理。`
-        : `已导出 ${selected.length} 卷 Word（ZIP，每卷一个文件，仅正文）${preserved ? `；${preserved}` : ''}${restored ? `；${restored}` : ''}。`);
+      setBatchNotice(`已导出 ${selected.length} 卷 Word（ZIP，每卷一个文件，仅正文）。`);
       setSelected([]);
     } catch (e) { setBatchError((e as Error).message); }
     finally { setExportingBatch(false); }
@@ -628,10 +624,7 @@ export function ResearchEditor({ id, project, materials, tasks, onBack, onChange
     try {
       const file = await api.exportUnitDocx(unit);
       await platform.saveFile({ filename: file.filename, data: file.data });
-      const preserved = file.preserved > 0 ? `；保留 ${file.preserved} 处 PUA 原字，未自动转换` : '';
-      setExportNotice(file.warnings > 0
-        ? `Word 已导出；已自动还原 ${file.mapped} 处私用区字；另有 ${file.warnings} 处无法自动映射，以 □ 显示并附在文末清单，请对照善本处理。`
-        : `Word 已导出（仅正文，未包含待核记录）${file.mapped > 0 ? `；已自动还原 ${file.mapped} 处私用区字` : ''}${preserved}。`);
+      setExportNotice('Word 已导出（仅正文，未包含待核记录）。');
     } catch (e) { setError((e as Error).message); }
     finally { setExportingWord(false); }
   };
