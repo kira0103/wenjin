@@ -1,0 +1,46 @@
+{
+  "pack": "2fb8d929344baa1fa06545ce9388a3397846ec3fe4ad5f9fca23b36997276bb6",
+  "revision": 15,
+  "unit": "4b850137c0efe2e844d244f2",
+  "decisions": {
+    "D003": {
+      "mode": "auto"
+    },
+    "D004": {
+      "mode": "keep"
+    },
+    "D005": {
+      "mode": "auto"
+    },
+    "D008": {
+      "mode": "keep"
+    },
+    "D009": {
+      "mode": "keep"
+    },
+    "D010": {
+      "mode": "keep"
+    },
+    "D012": {
+      "mode": "keep"
+    },
+    "D013": {
+      "mode": "keep"
+    },
+    "D021": {
+      "mode": "auto"
+    },
+    "D023": {
+      "mode": "auto"
+    },
+    "D043": {
+      "mode": "keep"
+    },
+    "D044": {
+      "mode": "keep"
+    },
+    "D129": {
+      "mode": "auto"
+    }
+  }
+}
