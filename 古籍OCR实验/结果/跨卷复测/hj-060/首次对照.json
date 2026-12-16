@@ -1,0 +1,30 @@
+{
+ "unit": "6de1e54eee0b39fef866d18f",
+ "title": "后集第六十卷",
+ "revision": 21,
+ "saved": "2026-12-12 23:57:31",
+ "raw_sha256": "26be7d6faddb7635cf8a814a183ccf543ce7a7ce159ce09de1b68d1aa4ade157",
+ "ocr_sha256": "5177e4a1854a710bf32816d6d3f2b25fc1305309862185285a1dc4381a61c2bb",
+ "score": {
+  "N": 13748,
+  "threshold": 137,
+  "placeholder_chars": 0,
+  "edits": 1397,
+  "types": 667,
+  "type_percent": 4.851614780331684,
+  "cer_percent": 10.16147803316846,
+  "operations": {
+   "I": 17,
+   "S": 1079,
+   "D": 301
+  },
+  "categories": {
+   "多字": 17,
+   "异读待核": 1046,
+   "漏字": 301,
+   "字形待核": 33
+  },
+  "exclusions": {}
+ },
+ "pack": "ed24987614d6525ccc59452831e193e69b9578cac270a3bef2756b0c37d3d911"
+}

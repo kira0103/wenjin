@@ -15,6 +15,9 @@ def reviewed(ref):
     audit=[]
     for p,c,left,old,right,new,label in CASES:
         phrase=left+old+right
+        if phrase not in ref:
+            # 工作台已采纳，或编辑改写了这一段，均按工作台现文保留。
+            continue
         assert ref.count(phrase)==1,(p,c,phrase)
         pos=ref.index(phrase)+len(left)
         result[pos]=new

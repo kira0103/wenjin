@@ -1,10 +1,9 @@
 """读取核验页导出的 JSON，生成独立评分基准及冻结 OCR 的前后对照。"""
 import argparse
-from hashlib import sha256
 import json
 from pathlib import Path
 from 差异核验 import DEST, NAMES, digest, write, witnesses
-from 占位符验收 import measure
+from 字位判定 import evaluate
 from 评测 import clean
 
 
@@ -67,13 +66,14 @@ def run(file,out=None):
     hyps=witnesses()
     assert [digest("".join(h)) for h in hyps]==meta["outputs"],"冻结稿已发生变化"
     for label,h in zip(NAMES,hyps):
-        score=measure(h,ref,mask)
+        score=evaluate(h,ref,mask)
         write(out/f"{label}_逐字差异.json",score)
-        summary.append((label,meta["scores"][label]["已勘误"],score))
+        before=evaluate(h,meta["reference"],set(meta["mask"]))
+        summary.append((label,before,score))
     decided=sum(x["mode"]!="defer" for x in d["decisions"].values())
     lines=["# 续集第三十三卷人工核验复评","",
            f"已判 {decided} / {len(meta['cases'])} 组，本次修改 {len(edits)} 组。冻结的 OCR 字串保持相同。",
-           "",f"计分基准 {len(ref)} 字，竖划对应 {len(mask)} 字免计。","",
+           "",f"计分基准 {len(ref)} 字，竖划对应 {len(mask)} 字免计。两列使用相同的重文号判定规则。","",
            "| 稿件 | 原去重错误率 | 现去重错误率 | 原逐字准确率 | 现逐字准确率 | 现错字种数 | 现差错字次 |",
            "|---|---:|---:|---:|---:|---:|---:|"]
     for name,b,a in summary:

@@ -1,0 +1,2884 @@
+{
+ "N": 2280,
+ "threshold": 22,
+ "placeholder_chars": 91,
+ "edits": 204,
+ "types": 115,
+ "type_percent": 5.043859649122807,
+ "cer_percent": 8.947368421052632,
+ "operations": {
+  "D": 53,
+  "I": 6,
+  "S": 145
+ },
+ "categories": {
+  "漏字": 53,
+  "多字": 6,
+  "异读待核": 113,
+  "字形待核": 32
+ },
+ "exclusions": {
+  "重文号等价": 2,
+  "竖划占位": 81,
+  "题头与竖划展开词重合": 4
+ },
+ "ignored": [
+  {
+   "op": "S",
+   "ref": "遲",
+   "out": "二",
+   "ref_pos": 79,
+   "out_pos": 78,
+   "context": "然孔子去魯曰遲【遲】吾行孟子去齊三",
+   "page": 1,
+   "column": 4,
+   "case": "D004",
+   "reason": "重文号等价"
+  },
+  {
+   "op": "D",
+   "ref": "有",
+   "out": "",
+   "ref_pos": 146,
+   "out_pos": 145,
+   "context": "悔六四盱豫悔遲【有】悔易豫不敏敢謝",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "悔",
+   "out": "",
+   "ref_pos": 147,
+   "out_pos": 145,
+   "context": "六四盱豫悔遲有【悔】易豫不敏敢謝不",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "不",
+   "out": "",
+   "ref_pos": 154,
+   "out_pos": 151,
+   "context": "悔易豫不敏敢謝【不】敏左趑趄其行趑",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "敏",
+   "out": "",
+   "ref_pos": 155,
+   "out_pos": 151,
+   "context": "易豫不敏敢謝不【敏】左趑趄其行趑趄",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "趑",
+   "out": "",
+   "ref_pos": 161,
+   "out_pos": 156,
+   "context": "不敏左趑趄其行【趑】趄易臯緩魯人之",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "趄",
+   "out": "",
+   "ref_pos": 162,
+   "out_pos": 156,
+   "context": "敏左趑趄其行趑【趄】易臯緩魯人之臯",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "臯",
+   "out": "",
+   "ref_pos": 171,
+   "out_pos": 164,
+   "context": "臯緩魯人之臯注【臯】緩也言魯人臯緩",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "緩",
+   "out": "",
+   "ref_pos": 172,
+   "out_pos": 164,
+   "context": "緩魯人之臯注臯【緩】也言魯人臯緩數",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "臯",
+   "out": "",
+   "ref_pos": 177,
+   "out_pos": 168,
+   "context": "注臯緩也言魯人【臯】緩數年不荅齊稽",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "緩",
+   "out": "",
+   "ref_pos": 178,
+   "out_pos": 168,
+   "context": "臯緩也言魯人臯【緩】數年不荅齊稽首",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "需",
+   "out": "",
+   "ref_pos": 200,
+   "out_pos": 180,
+   "context": "曰需事之賊也注【需】疑則害事佩弦董",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "疑",
+   "out": "",
+   "ref_pos": 201,
+   "out_pos": 180,
+   "context": "需事之賊也注需【疑】則害事佩弦董安",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "佩",
+   "out": "",
+   "ref_pos": 213,
+   "out_pos": 190,
+   "context": "弦董安于性寛緩【佩】弦以自警噬嚌若",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "弦",
+   "out": "",
+   "ref_pos": 214,
+   "out_pos": 190,
+   "context": "董安于性寛緩佩【弦】以自警噬嚌若不",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "噬",
+   "out": "",
+   "ref_pos": 226,
+   "out_pos": 201,
+   "context": "嚌若不早圖後將【噬】嚌左拾瀋無備而",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "嚌",
+   "out": "",
+   "ref_pos": 227,
+   "out_pos": 201,
+   "context": "若不早圖後將噬【嚌】左拾瀋無備而官",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "拾",
+   "out": "",
+   "ref_pos": 238,
+   "out_pos": 210,
+   "context": "無備而官辦者猶【拾】瀋也注瀋汁也言",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "瀋",
+   "out": "",
+   "ref_pos": 239,
+   "out_pos": 210,
+   "context": "備而官辦者猶拾【瀋】也注瀋汁也言不",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "晚",
+   "out": "",
+   "ref_pos": 261,
+   "out_pos": 231,
+   "context": "左哀三晚成大器【晚】成老後進後進於",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "成",
+   "out": "",
+   "ref_pos": 262,
+   "out_pos": 231,
+   "context": "哀三晚成大器晚【成】老後進後進於禮",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "後",
+   "out": "",
+   "ref_pos": 264,
+   "out_pos": 232,
+   "context": "晚成大器晚成老【後】進後進於禮樂語",
+   "reason": "题头与竖划展开词重合"
+  },
+  {
+   "op": "D",
+   "ref": "進",
+   "out": "",
+   "ref_pos": 265,
+   "out_pos": 232,
+   "context": "成大器晚成老後【進】後進於禮樂語宿",
+   "reason": "题头与竖划展开词重合"
+  },
+  {
+   "op": "D",
+   "ref": "宿",
+   "out": "",
+   "ref_pos": 277,
+   "out_pos": 242,
+   "context": "樂語宿諾子路無【宿】諾語後覺以先知",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "諾",
+   "out": "",
+   "ref_pos": 278,
+   "out_pos": 242,
+   "context": "語宿諾子路無宿【諾】語後覺以先知覺",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "覺",
+   "out": "一",
+   "ref_pos": 290,
+   "out_pos": 253,
+   "context": "先知覺後知以先【覺】覺後覺孟困知或",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "後",
+   "out": "一",
+   "ref_pos": 292,
+   "out_pos": 255,
+   "context": "覺後知以先覺覺【後】覺孟困知或困而",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "覺",
+   "out": "一",
+   "ref_pos": 293,
+   "out_pos": 256,
+   "context": "後知以先覺覺後【覺】孟困知或困而知",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "困",
+   "out": "一",
+   "ref_pos": 298,
+   "out_pos": 261,
+   "context": "覺後覺孟困知或【困】而知之記狷者狷",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "知",
+   "out": "一",
+   "ref_pos": 300,
+   "out_pos": 263,
+   "context": "覺孟困知或困而【知】之記狷者狷者有",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "見",
+   "out": "",
+   "ref_pos": 382,
+   "out_pos": 341,
+   "context": "睢曰穰侯智士而【見】事遲嚮疑車中有",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "事",
+   "out": "",
+   "ref_pos": 383,
+   "out_pos": 341,
+   "context": "曰穰侯智士而見【事】遲嚮疑車中有人",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "遲",
+   "out": "",
+   "ref_pos": 384,
+   "out_pos": 341,
+   "context": "穰侯智士而見事【遲】嚮疑車中有人忘",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "不",
+   "out": "",
+   "ref_pos": 429,
+   "out_pos": 383,
+   "context": "事翟方進號遲頓【不】及事本傳焦頭爛",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "及",
+   "out": "",
+   "ref_pos": 430,
+   "out_pos": 383,
+   "context": "翟方進號遲頓不【及】事本傳焦頭爛額",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "事",
+   "out": "",
+   "ref_pos": 431,
+   "out_pos": 383,
+   "context": "方進號遲頓不及【事】本傳焦頭爛額初",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "焦",
+   "out": "",
+   "ref_pos": 582,
+   "out_pos": 527,
+   "context": "曲突徙薪無恩澤【焦】頭爛額為上客邪",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "頭",
+   "out": "",
+   "ref_pos": 583,
+   "out_pos": 527,
+   "context": "突徙薪無恩澤焦【頭】爛額為上客邪主",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "爛",
+   "out": "後",
+   "ref_pos": 584,
+   "out_pos": 527,
+   "context": "徙薪無恩澤焦頭【爛】額為上客邪主人",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "額",
+   "out": "漢",
+   "ref_pos": 585,
+   "out_pos": 528,
+   "context": "薪無恩澤焦頭爛【額】為上客邪主人乃",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "黄",
+   "out": "",
+   "ref_pos": 624,
+   "out_pos": 564,
+   "context": "碑背上有八字曰【黄】絹幼婦外孫韲臼",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "絹",
+   "out": "",
+   "ref_pos": 625,
+   "out_pos": 564,
+   "context": "背上有八字曰黄【絹】幼婦外孫韲臼操",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "幼",
+   "out": "",
+   "ref_pos": 626,
+   "out_pos": 564,
+   "context": "上有八字曰黄絹【幼】婦外孫韲臼操不",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "婦",
+   "out": "",
+   "ref_pos": 627,
+   "out_pos": 564,
+   "context": "有八字曰黄絹幼【婦】外孫韲臼操不解",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "迃",
+   "out": "",
+   "ref_pos": 856,
+   "out_pos": 790,
+   "context": "集詩集迃回臨事【迃】回種種遲后山疑",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "回",
+   "out": "",
+   "ref_pos": 857,
+   "out_pos": 790,
+   "context": "詩集迃回臨事迃【回】種種遲后山疑惑",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "害",
+   "out": "",
+   "ref_pos": 1018,
+   "out_pos": 945,
+   "context": "之賊也注需疑則【害】事左筮從汝則有",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "事",
+   "out": "",
+   "ref_pos": 1019,
+   "out_pos": 945,
+   "context": "賊也注需疑則害【事】左筮從汝則有大",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "筮",
+   "out": "",
+   "ref_pos": 1049,
+   "out_pos": 973,
+   "context": "卜筮汝則從龜從【筮】從卿士從庶民從",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "卜",
+   "out": "",
+   "ref_pos": 1065,
+   "out_pos": 988,
+   "context": "之謂大同書卜決【卜】以決疑不疑何卜",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "決",
+   "out": "",
+   "ref_pos": 1067,
+   "out_pos": 989,
+   "context": "大同書卜決卜以【決】疑不疑何卜左龍",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "龍",
+   "out": "一",
+   "ref_pos": 1077,
+   "out_pos": 998,
+   "context": "疑何卜左龍戰野【龍】戰于野其血玄黄",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "戰",
+   "out": "一",
+   "ref_pos": 1078,
+   "out_pos": 999,
+   "context": "何卜左龍戰野龍【戰】于野其血玄黄文",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "野",
+   "out": "丨",
+   "ref_pos": 1080,
+   "out_pos": 1001,
+   "context": "左龍戰野龍戰于【野】其血玄黄文言曰",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "豕",
+   "out": "丨",
+   "ref_pos": 1099,
+   "out_pos": 1020,
+   "context": "必戰易豕負塗見【豕】負塗載鬼一車先",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "負",
+   "out": "丨",
+   "ref_pos": 1100,
+   "out_pos": 1021,
+   "context": "戰易豕負塗見豕【負】塗載鬼一車先張",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "塗",
+   "out": "丨",
+   "ref_pos": 1101,
+   "out_pos": 1022,
+   "context": "易豕負塗見豕負【塗】載鬼一車先張之",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "意",
+   "out": "",
+   "ref_pos": 1141,
+   "out_pos": 1062,
+   "context": "意竊鈇人有亡鈇【意】其鄰之子視其行",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "竊",
+   "out": "一",
+   "ref_pos": 1149,
+   "out_pos": 1069,
+   "context": "其鄰之子視其行【竊】鈇也言語竊鈇也",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "鈇",
+   "out": "一",
+   "ref_pos": 1150,
+   "out_pos": 1070,
+   "context": "鄰之子視其行竊【鈇】也言語竊鈇也動",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "三",
+   "out": "一",
+   "ref_pos": 1425,
+   "out_pos": 1344,
+   "context": "其母織自若也及【三】人告之其母投杼",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "告",
+   "out": "一",
+   "ref_pos": 1427,
+   "out_pos": 1346,
+   "context": "織自若也及三人【告】之其母投杼下機",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "投",
+   "out": "一",
+   "ref_pos": 1431,
+   "out_pos": 1350,
+   "context": "及三人告之其母【投】杼下機踰牆而走",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "杼",
+   "out": "一",
+   "ref_pos": 1432,
+   "out_pos": 1351,
+   "context": "三人告之其母投【杼】下機踰牆而走臣",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "毛",
+   "out": "",
+   "ref_pos": 1501,
+   "out_pos": 1419,
+   "context": "出而言日中不決【毛】遂按劒歴階而上",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "遂",
+   "out": "",
+   "ref_pos": 1502,
+   "out_pos": 1419,
+   "context": "而言日中不決毛【遂】按劒歴階而上謂",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "按",
+   "out": "",
+   "ref_pos": 1503,
+   "out_pos": 1419,
+   "context": "言日中不決毛遂【按】劒歴階而上謂平",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "劒",
+   "out": "决",
+   "ref_pos": 1504,
+   "out_pos": 1419,
+   "context": "日中不決毛遂按【劒】歴階而上謂平原",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "孟",
+   "out": "",
+   "ref_pos": 1612,
+   "out_pos": 1524,
+   "context": "不如駑馬之安步【孟】賁之狐疑不如庸",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "賁",
+   "out": "",
+   "ref_pos": 1613,
+   "out_pos": 1524,
+   "context": "如駑馬之安步孟【賁】之狐疑不如庸夫",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "狐",
+   "out": "",
+   "ref_pos": 1615,
+   "out_pos": 1525,
+   "context": "馬之安步孟賁之【狐】疑不如庸夫之必",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "疑",
+   "out": "",
+   "ref_pos": 1616,
+   "out_pos": 1525,
+   "context": "之安步孟賁之狐【疑】不如庸夫之必至",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "敞",
+   "out": "二",
+   "ref_pos": 1683,
+   "out_pos": 1591,
+   "context": "農田延年報楊敞【敞】驚懼不知所言汗",
+   "page": 4,
+   "column": 3,
+   "case": "D095",
+   "reason": "重文号等价"
+  },
+  {
+   "op": "D",
+   "ref": "代",
+   "out": "",
+   "ref_pos": 1748,
+   "out_pos": 1654,
+   "context": "豫大臣使人迎立【代】王張武等議皆曰",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "王",
+   "out": "",
+   "ref_pos": 1749,
+   "out_pos": 1654,
+   "context": "大臣使人迎立代【王】張武等議皆曰漢",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "猶",
+   "out": "",
+   "ref_pos": 1846,
+   "out_pos": 1751,
+   "context": "也代王報太后計【猶】豫未定卜之兆得",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "豫",
+   "out": "",
+   "ref_pos": 1847,
+   "out_pos": 1751,
+   "context": "代王報太后計猶【豫】未定卜之兆得大",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "腰",
+   "out": "",
+   "ref_pos": 1919,
+   "out_pos": 1822,
+   "context": "夫獨行疑其亡將【腰】下當有寶器金玉",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "有",
+   "out": "",
+   "ref_pos": 1922,
+   "out_pos": 1824,
+   "context": "疑其亡將腰下當【有】寶器金玉目之欲",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "寶",
+   "out": "",
+   "ref_pos": 1923,
+   "out_pos": 1824,
+   "context": "其亡將腰下當有【寶】器金玉目之欲殺",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "意",
+   "out": "一",
+   "ref_pos": 1976,
+   "out_pos": 1875,
+   "context": "已而同舍郎覺亡【意】不疑不疑謝有之",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "S",
+   "ref": "疑",
+   "out": "不",
+   "ref_pos": 1978,
+   "out_pos": 1877,
+   "context": "同舍郎覺亡意不【疑】不疑謝有之買金",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "明",
+   "out": "",
+   "ref_pos": 2012,
+   "out_pos": 1909,
+   "context": "投鄒陽曰明月之【明】夜光之璧以珠暗",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "珠",
+   "out": "",
+   "ref_pos": 2018,
+   "out_pos": 1914,
+   "context": "之明夜光之璧以【珠】暗人於道衆莫不",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "暗",
+   "out": "",
+   "ref_pos": 2019,
+   "out_pos": 1914,
+   "context": "明夜光之璧以珠【暗】人於道衆莫不按",
+   "reason": "竖划占位"
+  },
+  {
+   "op": "D",
+   "ref": "掇",
+   "out": "",
+   "ref_pos": 2344,
+   "out_pos": 2235,
+   "context": "千里公明篇詩集【掇】蜂掇蜂滅天性拾",
+   "reason": "题头与竖划展开词重合"
+  },
+  {
+   "op": "D",
+   "ref": "蜂",
+   "out": "",
+   "ref_pos": 2345,
+   "out_pos": 2235,
+   "context": "里公明篇詩集掇【蜂】掇蜂滅天性拾塵",
+   "reason": "题头与竖划展开词重合"
+  }
+ ],
+ "groups": {
+  "無": [
+   {
+    "op": "D",
+    "ref": "無",
+    "out": "",
+    "ref_pos": 276,
+    "out_pos": 242,
+    "context": "禮樂語宿諾子路【無】宿諾語後覺以先",
+    "category": "漏字"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 360,
+    "out_pos": 320,
+    "context": "勞稽因曰謁君得【無】與諸侯客俱來乎",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 414,
+    "out_pos": 370,
+    "context": "果使騎還索車中【無】客乃已史記不及",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "死",
+    "ref_pos": 461,
+    "out_pos": 412,
+    "context": "陛下宜以時抑制【無】使至亡其後霍氏",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 579,
+    "out_pos": 524,
+    "context": "而請賔曲突徙薪【無】恩澤焦頭爛額為",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 700,
+    "out_pos": 634,
+    "context": "如吾意俗云有智【無】智校三十里語林",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 727,
+    "out_pos": 661,
+    "context": "其駸駸載驟日進【無】疆也夫人之為善",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 905,
+    "out_pos": 837,
+    "context": "也故胷中洞然了【無】可疑之事自世道",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 1161,
+    "out_pos": 1081,
+    "context": "竊鈇也動作態度【無】為而不竊鈇也俄",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 1185,
+    "out_pos": 1105,
+    "context": "鄰之子動作態度【無】似竊鈇者列子意",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 1347,
+    "out_pos": 1267,
+    "context": "信之龐共曰夫市【無】虎明矣而三人言",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 1720,
+    "out_pos": 1628,
+    "context": "君侯不疾應猶與【無】決先事誅矣楊敞",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 1808,
+    "out_pos": 1713,
+    "context": "實不可信願稱疾【無】往宋昌進曰羣臣",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 2081,
+    "out_pos": 1973,
+    "context": "生而知之者孰能【無】惑惑而不從師其",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 2146,
+    "out_pos": 2038,
+    "context": "後生於吾乎是故【無】貴無賤無長無幼",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 2148,
+    "out_pos": 2040,
+    "context": "於吾乎是故無貴【無】賤無長無幼道之",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 2150,
+    "out_pos": 2042,
+    "context": "乎是故無貴無賤【無】長無幼道之所存",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 2152,
+    "out_pos": 2044,
+    "context": "故無貴無賤無長【無】幼道之所存師之",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "無",
+    "out": "无",
+    "ref_pos": 2176,
+    "out_pos": 2068,
+    "context": "傳也久矣欲人之【無】惑也難矣古之聖",
+    "category": "异读待核"
+   }
+  ],
+  "為": [
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 69,
+    "out_pos": 68,
+    "context": "而曰母動遲鈍者【為】之乎然孔子去魯",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 100,
+    "out_pos": 99,
+    "context": "亦曰於予心猶以【為】速亦揆諸理焉而",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 477,
+    "out_pos": 428,
+    "context": "滅而告者皆封人【為】徐生上書曰客有",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 503,
+    "out_pos": 452,
+    "context": "積薪客謂主人更【為】曲突逺徙其薪不",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 733,
+    "out_pos": 667,
+    "context": "進無疆也夫人之【為】善儻亦如是騰驤",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 790,
+    "out_pos": 724,
+    "context": "自勵也求易之余【為】名之驤而字曰進",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 992,
+    "out_pos": 924,
+    "context": "悔吝生焉謂能疑【為】明何啻千里事類",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 1162,
+    "out_pos": 1082,
+    "context": "鈇也動作態度無【為】而不竊鈇也俄而",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 1799,
+    "out_pos": 1704,
+    "context": "血京師以迎大王【為】名實不可信願稱",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 1863,
+    "out_pos": 1766,
+    "context": "占曰大横庚庚余【為】天王夏啟以光注",
+    "category": "字形待核"
+   },
+   {
+    "op": "D",
+    "ref": "為",
+    "out": "",
+    "ref_pos": 2042,
+    "out_pos": 1935,
+    "context": "鑠臣身逺與寡莫【為】之先衆口鑠金韓",
+    "category": "漏字"
+   },
+   {
+    "op": "S",
+    "ref": "為",
+    "out": "爲",
+    "ref_pos": 2333,
+    "out_pos": 2224,
+    "context": "至則疑生謂能疑【為】明何啻千里公明",
+    "category": "字形待核"
+   }
+  ],
+  "已": [
+   {
+    "op": "S",
+    "ref": "已",
+    "out": "巳",
+    "ref_pos": 108,
+    "out_pos": 107,
+    "context": "速亦揆諸理焉而【已】若是者又何遲鈍",
+    "category": "异读待核"
+   },
+   {
+    "op": "D",
+    "ref": "已",
+    "out": "",
+    "ref_pos": 417,
+    "out_pos": 373,
+    "context": "還索車中無客乃【已】史記不及事翟方",
+    "category": "漏字"
+   },
+   {
+    "op": "S",
+    "ref": "已",
+    "out": "巳",
+    "ref_pos": 1698,
+    "out_pos": 1606,
+    "context": "出浹背徒唯唯而【已】敞夫人謂敞曰此",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "已",
+    "out": "之",
+    "ref_pos": 1711,
+    "out_pos": 1619,
+    "context": "曰此國大事今議【已】定君侯不疾應猶",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "已",
+    "out": "巳",
+    "ref_pos": 1787,
+    "out_pos": 1691,
+    "context": "髙帝太后威耳今【已】誅諸吕喋血京師",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "已",
+    "out": "巳",
+    "ref_pos": 1969,
+    "out_pos": 1868,
+    "context": "誤持其同舍郎金【已】而同舍郎覺亡意",
+    "category": "异读待核"
+   },
+   {
+    "op": "D",
+    "ref": "已",
+    "out": "",
+    "ref_pos": 2307,
+    "out_pos": 2199,
+    "context": "周茂叔通書公於【已】者公於人未有不",
+    "category": "漏字"
+   },
+   {
+    "op": "S",
+    "ref": "已",
+    "out": "己",
+    "ref_pos": 2317,
+    "out_pos": 2208,
+    "context": "於人未有不公於【已】而能公於人者明",
+    "category": "异读待核"
+   }
+  ],
+  "決": [
+   {
+    "op": "S",
+    "ref": "決",
+    "out": "决",
+    "ref_pos": 968,
+    "out_pos": 900,
+    "context": "一舍而莫知所當【決】利與害相持正與",
+    "category": "字形待核"
+   },
+   {
+    "op": "D",
+    "ref": "決",
+    "out": "",
+    "ref_pos": 1500,
+    "out_pos": 1419,
+    "context": "日出而言日中不【決】毛遂按劒歴階而",
+    "category": "漏字"
+   },
+   {
+    "op": "S",
+    "ref": "決",
+    "out": "决",
+    "ref_pos": 1521,
+    "out_pos": 1436,
+    "context": "從之利害兩言而【決】耳今日中不決何",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "決",
+    "out": "决",
+    "ref_pos": 1527,
+    "out_pos": 1442,
+    "context": "而決耳今日中不【決】何也云云楚王曰",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "決",
+    "out": "决",
+    "ref_pos": 1577,
+    "out_pos": 1489,
+    "context": "之位計成知之而【決】不敢行者百事之",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "決",
+    "out": "决",
+    "ref_pos": 1721,
+    "out_pos": 1629,
+    "context": "侯不疾應猶與無【決】先事誅矣楊敞傳",
+    "category": "字形待核"
+   }
+  ],
+  "于": [
+   {
+    "op": "S",
+    "ref": "于",
+    "out": "於",
+    "ref_pos": 871,
+    "out_pos": 803,
+    "context": "惑性理發揮疑生【于】不明古之君子事",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "于",
+    "out": "於",
+    "ref_pos": 885,
+    "out_pos": 817,
+    "context": "事事取決於理當【于】理者行之不合于",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "于",
+    "out": "於",
+    "ref_pos": 892,
+    "out_pos": 824,
+    "context": "于理者行之不合【于】理者不之行也故",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "于",
+    "out": "於",
+    "ref_pos": 929,
+    "out_pos": 861,
+    "context": "有處非其據顛倒【于】醉來夢往之鄉迷",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "于",
+    "out": "於",
+    "ref_pos": 1257,
+    "out_pos": 1177,
+    "context": "即角影也復置酒【于】前處謂曰酒中復",
+    "category": "异读待核"
+   }
+  ],
+  "續": [
+   {
+    "op": "D",
+    "ref": "續",
+    "out": "",
+    "ref_pos": 14,
+    "out_pos": 14,
+    "context": "備要卷之三十三【續】集性行門遲鈍性",
+    "category": "漏字"
+   },
+   {
+    "op": "I",
+    "ref": "",
+    "out": "續",
+    "ref_pos": 19,
+    "out_pos": 17,
+    "context": "十三續集性行門【】遲鈍性理發揮遲",
+    "category": "多字"
+   },
+   {
+    "op": "D",
+    "ref": "續",
+    "out": "",
+    "ref_pos": 2366,
+    "out_pos": 2255,
+    "context": "今合璧事類備要【續】集卷三十三",
+    "category": "漏字"
+   },
+   {
+    "op": "I",
+    "ref": "",
+    "out": "續",
+    "ref_pos": 2372,
+    "out_pos": 2260,
+    "context": "要續集卷三十三【】",
+    "category": "多字"
+   }
+  ],
+  "舍": [
+   {
+    "op": "S",
+    "ref": "舍",
+    "out": "舎",
+    "ref_pos": 962,
+    "out_pos": 894,
+    "context": "知所適從一取一【舍】而莫知所當決利",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "舍",
+    "out": "舎",
+    "ref_pos": 1958,
+    "out_pos": 1857,
+    "context": "不疑文帝時其同【舍】有告歸誤持其同",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "舍",
+    "out": "舎",
+    "ref_pos": 1966,
+    "out_pos": 1865,
+    "context": "有告歸誤持其同【舍】郎金已而同舍郎",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "舍",
+    "out": "舎",
+    "ref_pos": 1972,
+    "out_pos": 1871,
+    "context": "同舍郎金已而同【舍】郎覺亡意不疑不",
+    "category": "异读待核"
+   }
+  ],
+  "集": [
+   {
+    "op": "D",
+    "ref": "集",
+    "out": "",
+    "ref_pos": 15,
+    "out_pos": 14,
+    "context": "要卷之三十三續【集】性行門遲鈍性理",
+    "category": "漏字"
+   },
+   {
+    "op": "I",
+    "ref": "",
+    "out": "集",
+    "ref_pos": 19,
+    "out_pos": 18,
+    "context": "十三續集性行門【】遲鈍性理發揮遲",
+    "category": "多字"
+   },
+   {
+    "op": "S",
+    "ref": "集",
+    "out": "卷",
+    "ref_pos": 2367,
+    "out_pos": 2255,
+    "context": "合璧事類備要續【集】卷三十三",
+    "category": "异读待核"
+   },
+   {
+    "op": "I",
+    "ref": "",
+    "out": "集",
+    "ref_pos": 2372,
+    "out_pos": 2261,
+    "context": "要續集卷三十三【】",
+    "category": "多字"
+   }
+  ],
+  "黄": [
+   {
+    "op": "S",
+    "ref": "黄",
+    "out": "黃",
+    "ref_pos": 602,
+    "out_pos": 545,
+    "context": "請之云云宣帝紀【黄】絹幼婦後漢楊修",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "黄",
+    "out": "黃",
+    "ref_pos": 666,
+    "out_pos": 600,
+    "context": "得之令脩解脩曰【黄】絹色絲絶字幼婦",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "黄",
+    "out": "黃",
+    "ref_pos": 1084,
+    "out_pos": 1005,
+    "context": "龍戰于野其血玄【黄】文言曰隂疑於陽",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "黄",
+    "out": "黃",
+    "ref_pos": 2032,
+    "out_pos": 1926,
+    "context": "不按劒相眄本傳【黄】金衆鑠臣身逺與",
+    "category": "异读待核"
+   }
+  ],
+  "不": [
+   {
+    "op": "D",
+    "ref": "不",
+    "out": "",
+    "ref_pos": 181,
+    "out_pos": 168,
+    "context": "言魯人臯緩數年【不】荅齊稽首左需疑",
+    "category": "漏字"
+   },
+   {
+    "op": "D",
+    "ref": "不",
+    "out": "",
+    "ref_pos": 520,
+    "out_pos": 469,
+    "context": "有火患主人嘿然【不】應俄而失火鄰里",
+    "category": "漏字"
+   },
+   {
+    "op": "D",
+    "ref": "不",
+    "out": "",
+    "ref_pos": 545,
+    "out_pos": 491,
+    "context": "爛者在於上行而【不】錄言曲突者人謂",
+    "category": "漏字"
+   }
+  ],
+  "學": [
+   {
+    "op": "S",
+    "ref": "學",
+    "out": "斈",
+    "ref_pos": 2056,
+    "out_pos": 1948,
+    "context": "韓退之師説古之【學】者必有師師者所",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "學",
+    "out": "斈",
+    "ref_pos": 2212,
+    "out_pos": 2104,
+    "context": "人也亦逺矣而耻【學】於師是故聖益聖",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "學",
+    "out": "吝",
+    "ref_pos": 2290,
+    "out_pos": 2182,
+    "context": "或師焉或不焉小【學】而大遺吾未見其",
+    "category": "异读待核"
+   }
+  ],
+  "横": [
+   {
+    "op": "S",
+    "ref": "横",
+    "out": "橫",
+    "ref_pos": 917,
+    "out_pos": 849,
+    "context": "自世道浸微人欲【横】流取非其有處非",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "横",
+    "out": "橫",
+    "ref_pos": 1855,
+    "out_pos": 1758,
+    "context": "未定卜之兆得大【横】占曰大横庚庚余",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "横",
+    "out": "橫",
+    "ref_pos": 1859,
+    "out_pos": 1762,
+    "context": "兆得大横占曰大【横】庚庚余為天王夏",
+    "category": "异读待核"
+   }
+  ],
+  "穰": [
+   {
+    "op": "S",
+    "ref": "穰",
+    "out": "稷",
+    "ref_pos": 329,
+    "out_pos": 289,
+    "context": "王稽入秦逢丞相【穰】侯行縣睢曰穰侯",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "穰",
+    "out": "稼",
+    "ref_pos": 350,
+    "out_pos": 310,
+    "context": "侯客我且匿車中【穰】侯至勞稽因曰謁",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "穰",
+    "out": "稼",
+    "ref_pos": 377,
+    "out_pos": 336,
+    "context": "不敢即別去睢曰【穰】侯智士而見事遲",
+    "category": "异读待核"
+   }
+  ],
+  "覺": [
+   {
+    "op": "S",
+    "ref": "覺",
+    "out": "竟",
+    "ref_pos": 285,
+    "out_pos": 248,
+    "context": "諾語後覺以先知【覺】後知以先覺覺後",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "覺",
+    "out": "竟",
+    "ref_pos": 291,
+    "out_pos": 254,
+    "context": "知覺後知以先覺【覺】後覺孟困知或困",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "覺",
+    "out": "覓",
+    "ref_pos": 1974,
+    "out_pos": 1873,
+    "context": "郎金已而同舍郎【覺】亡意不疑不疑謝",
+    "category": "异读待核"
+   }
+  ],
+  "郎": [
+   {
+    "op": "S",
+    "ref": "郎",
+    "out": "即",
+    "ref_pos": 1967,
+    "out_pos": 1866,
+    "context": "告歸誤持其同舍【郎】金已而同舍郎覺",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "郎",
+    "out": "即",
+    "ref_pos": 1973,
+    "out_pos": 1872,
+    "context": "舍郎金已而同舍【郎】覺亡意不疑不疑",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "郎",
+    "out": "即",
+    "ref_pos": 1997,
+    "out_pos": 1896,
+    "context": "者至而歸金亡金【郎】大慙本傳明珠暗",
+    "category": "异读待核"
+   }
+  ],
+  "上": [
+   {
+    "op": "S",
+    "ref": "上",
+    "out": "止",
+    "ref_pos": 542,
+    "out_pos": 489,
+    "context": "鄰人灼爛者在於【上】行而不錄言曲突",
+    "category": "异读待核"
+   },
+   {
+    "op": "D",
+    "ref": "上",
+    "out": "",
+    "ref_pos": 1538,
+    "out_pos": 1451,
+    "context": "云楚王曰唯唯同【上】孟賁狐疑漢蒯通",
+    "category": "漏字"
+   }
+  ],
+  "久": [
+   {
+    "op": "S",
+    "ref": "久",
+    "out": "乆",
+    "ref_pos": 1199,
+    "out_pos": 1119,
+    "context": "意盃蛇嘗有親客【久】闊不復來廣問其",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "久",
+    "out": "乆",
+    "ref_pos": 2171,
+    "out_pos": 2063,
+    "context": "乎師道之不傳也【久】矣欲人之無惑也",
+    "category": "字形待核"
+   }
+  ],
+  "云": [
+   {
+    "op": "D",
+    "ref": "云",
+    "out": "",
+    "ref_pos": 1530,
+    "out_pos": 1445,
+    "context": "今日中不決何也【云】云楚王曰唯唯同",
+    "category": "漏字"
+   },
+   {
+    "op": "D",
+    "ref": "云",
+    "out": "",
+    "ref_pos": 1531,
+    "out_pos": 1445,
+    "context": "日中不決何也云【云】楚王曰唯唯同上",
+    "category": "漏字"
+   }
+  ],
+  "傳": [
+   {
+    "op": "D",
+    "ref": "傳",
+    "out": "",
+    "ref_pos": 1945,
+    "out_pos": 1845,
+    "context": "羸而佐刺船陳平【傳】意疑竊金直不疑",
+    "category": "漏字"
+   },
+   {
+    "op": "D",
+    "ref": "傳",
+    "out": "",
+    "ref_pos": 2001,
+    "out_pos": 1899,
+    "context": "金亡金郎大慙本【傳】明珠暗投鄒陽曰",
+    "category": "漏字"
+   }
+  ],
+  "吾": [
+   {
+    "op": "S",
+    "ref": "吾",
+    "out": "朕",
+    "ref_pos": 651,
+    "out_pos": 586,
+    "context": "之操曰且勿言待【吾】思之行三十里乃",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "吾",
+    "out": "朕",
+    "ref_pos": 694,
+    "out_pos": 628,
+    "context": "辛辭字操曰一如【吾】意俗云有智無智",
+    "category": "异读待核"
+   }
+  ],
+  "嘗": [
+   {
+    "op": "S",
+    "ref": "嘗",
+    "out": "甞",
+    "ref_pos": 800,
+    "out_pos": 734,
+    "context": "驤而字曰進夫葢【嘗】觀之視鞭影而奔",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "嘗",
+    "out": "甞",
+    "ref_pos": 1195,
+    "out_pos": 1115,
+    "context": "鈇者列子意盃蛇【嘗】有親客久闊不復",
+    "category": "异读待核"
+   }
+  ],
+  "左": [
+   {
+    "op": "D",
+    "ref": "左",
+    "out": "",
+    "ref_pos": 186,
+    "out_pos": 168,
+    "context": "數年不荅齊稽首【左】需疑子行抽劒曰",
+    "category": "漏字"
+   },
+   {
+    "op": "D",
+    "ref": "左",
+    "out": "",
+    "ref_pos": 228,
+    "out_pos": 201,
+    "context": "不早圖後將噬嚌【左】拾瀋無備而官辦",
+    "category": "漏字"
+   }
+  ],
+  "幼": [
+   {
+    "op": "D",
+    "ref": "幼",
+    "out": "",
+    "ref_pos": 604,
+    "out_pos": 547,
+    "context": "云云宣帝紀黄絹【幼】婦後漢楊修至江",
+    "category": "漏字"
+   },
+   {
+    "op": "S",
+    "ref": "幼",
+    "out": "㓜",
+    "ref_pos": 672,
+    "out_pos": 606,
+    "context": "曰黄絹色絲絶字【幼】婦少女妙字外孫",
+    "category": "异读待核"
+   }
+  ],
+  "於": [
+   {
+    "op": "D",
+    "ref": "於",
+    "out": "",
+    "ref_pos": 268,
+    "out_pos": 234,
+    "context": "晚成老後進後進【於】禮樂語宿諾子路",
+    "category": "漏字"
+   },
+   {
+    "op": "I",
+    "ref": "",
+    "out": "於",
+    "ref_pos": 272,
+    "out_pos": 237,
+    "context": "進後進於禮樂語【】宿諾子路無宿諾",
+    "category": "多字"
+   }
+  ],
+  "疑": [
+   {
+    "op": "S",
+    "ref": "疑",
+    "out": "靈",
+    "ref_pos": 188,
+    "out_pos": 168,
+    "context": "不荅齊稽首左需【疑】子行抽劒曰需事",
+    "category": "异读待核"
+   },
+   {
+    "op": "D",
+    "ref": "疑",
+    "out": "",
+    "ref_pos": 1003,
+    "out_pos": 932,
+    "context": "千里事類敗謀蓄【疑】敗謀書害事需事",
+    "category": "漏字"
+   }
+  ],
+  "者": [
+   {
+    "op": "S",
+    "ref": "者",
+    "out": "謂",
+    "ref_pos": 304,
+    "out_pos": 265,
+    "context": "或困而知之記狷【者】狷者有所不為也",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "者",
+    "out": "己",
+    "ref_pos": 2308,
+    "out_pos": 2199,
+    "context": "茂叔通書公於已【者】公於人未有不公",
+    "category": "异读待核"
+   }
+  ],
+  "臼": [
+   {
+    "op": "S",
+    "ref": "臼",
+    "out": "曰",
+    "ref_pos": 631,
+    "out_pos": 566,
+    "context": "黄絹幼婦外孫韲【臼】操不解問脩曰卿",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "臼",
+    "out": "曰",
+    "ref_pos": 685,
+    "out_pos": 619,
+    "context": "外孫女子好字韲【臼】受辛辭字操曰一",
+    "category": "异读待核"
+   }
+  ],
+  "船": [
+   {
+    "op": "S",
+    "ref": "船",
+    "out": "舡",
+    "ref_pos": 1906,
+    "out_pos": 1809,
+    "context": "而平杖劒亡度河【船】人見其美丈夫獨",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "船",
+    "out": "舡",
+    "ref_pos": 1942,
+    "out_pos": 1842,
+    "context": "乃解衣羸而佐刺【船】陳平傳意疑竊金",
+    "category": "异读待核"
+   }
+  ],
+  "荅": [
+   {
+    "op": "D",
+    "ref": "荅",
+    "out": "",
+    "ref_pos": 182,
+    "out_pos": 168,
+    "context": "魯人臯緩數年不【荅】齊稽首左需疑子",
+    "category": "漏字"
+   },
+   {
+    "op": "S",
+    "ref": "荅",
+    "out": "答",
+    "ref_pos": 1269,
+    "out_pos": 1189,
+    "context": "酒中復有所見否【荅】曰所見如初廣乃",
+    "category": "字形待核"
+   }
+  ],
+  "薪": [
+   {
+    "op": "S",
+    "ref": "薪",
+    "out": "佇",
+    "ref_pos": 497,
+    "out_pos": 446,
+    "context": "其竈直突傍有積【薪】客謂主人更為曲",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "薪",
+    "out": "新",
+    "ref_pos": 509,
+    "out_pos": 458,
+    "context": "更為曲突逺徙其【薪】不聽且有火患主",
+    "category": "异读待核"
+   }
+  ],
+  "記": [
+   {
+    "op": "D",
+    "ref": "記",
+    "out": "",
+    "ref_pos": 302,
+    "out_pos": 265,
+    "context": "困知或困而知之【記】狷者狷者有所不",
+    "category": "漏字"
+   },
+   {
+    "op": "S",
+    "ref": "記",
+    "out": "巳",
+    "ref_pos": 419,
+    "out_pos": 373,
+    "context": "車中無客乃已史【記】不及事翟方進號",
+    "category": "异读待核"
+   }
+  ],
+  "語": [
+   {
+    "op": "S",
+    "ref": "語",
+    "out": "无",
+    "ref_pos": 279,
+    "out_pos": 242,
+    "context": "宿諾子路無宿諾【語】後覺以先知覺後",
+    "category": "异读待核"
+   },
+   {
+    "op": "D",
+    "ref": "語",
+    "out": "",
+    "ref_pos": 312,
+    "out_pos": 273,
+    "context": "狷者有所不為也【語】見事遲范睢與秦",
+    "category": "漏字"
+   }
+  ],
+  "説": [
+   {
+    "op": "S",
+    "ref": "説",
+    "out": "說",
+    "ref_pos": 1546,
+    "out_pos": 1458,
+    "context": "孟賁狐疑漢蒯通【説】韓信曰隨厮養之",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "説",
+    "out": "說",
+    "ref_pos": 2053,
+    "out_pos": 1945,
+    "context": "口鑠金韓退之師【説】古之學者必有師",
+    "category": "字形待核"
+   }
+  ],
+  "逺": [
+   {
+    "op": "S",
+    "ref": "逺",
+    "out": "遠",
+    "ref_pos": 2038,
+    "out_pos": 1932,
+    "context": "傳黄金衆鑠臣身【逺】與寡莫為之先衆",
+    "category": "字形待核"
+   },
+   {
+    "op": "S",
+    "ref": "逺",
+    "out": "遠",
+    "ref_pos": 2208,
+    "out_pos": 2100,
+    "context": "人其去聖人也亦【逺】矣而耻學於師是",
+    "category": "字形待核"
+   }
+  ],
+  "韲": [
+   {
+    "op": "S",
+    "ref": "韲",
+    "out": "墾",
+    "ref_pos": 630,
+    "out_pos": 565,
+    "context": "曰黄絹幼婦外孫【韲】臼操不解問脩曰",
+    "category": "异读待核"
+   },
+   {
+    "op": "S",
+    "ref": "韲",
+    "out": "蠻",
+    "ref_pos": 684,
+    "out_pos": 618,
+    "context": "字外孫女子好字【韲】臼受辛辭字操曰",
+    "category": "异读待核"
+   }
+  ],
+  "三": [
+   {
+    "op": "D",
+    "ref": "三",
+    "out": "",
+    "ref_pos": 1364,
+    "out_pos": 1284,
+    "context": "虎願王察之韓子【三】告投杼秦王使甘",
+    "category": "漏字"
+   }
+  ],
+  "世": [
+   {
+    "op": "S",
+    "ref": "世",
+    "out": "丗",
+    "ref_pos": 911,
+    "out_pos": 843,
+    "context": "了無可疑之事自【世】道浸微人欲横流",
+    "category": "异读待核"
+   }
+  ],
+  "之": [
+   {
+    "op": "D",
+    "ref": "之",
+    "out": "",
+    "ref_pos": 653,
+    "out_pos": 588,
+    "context": "曰且勿言待吾思【之】行三十里乃得之",
+    "category": "漏字"
+   }
+  ],
+  "乗": [
+   {
+    "op": "S",
+    "ref": "乗",
+    "out": "衆",
+    "ref_pos": 1558,
+    "out_pos": 1470,
+    "context": "厮養之役者失萬【乗】之權守儋石之祿",
+    "category": "异读待核"
+   }
+  ],
+  "事": [
+   {
+    "op": "D",
+    "ref": "事",
+    "out": "",
+    "ref_pos": 204,
+    "out_pos": 182,
+    "context": "賊也注需疑則害【事】佩弦董安于性寛",
+    "category": "漏字"
+   }
+  ],
+  "令": [
+   {
+    "op": "S",
+    "ref": "令",
+    "out": "今",
+    "ref_pos": 661,
+    "out_pos": 595,
+    "context": "行三十里乃得之【令】脩解脩曰黄絹色",
+    "category": "异读待核"
+   }
+  ],
+  "俄": [
+   {
+    "op": "S",
+    "ref": "俄",
+    "out": "伐",
+    "ref_pos": 1168,
+    "out_pos": 1088,
+    "context": "無為而不竊鈇也【俄】而得其鈇他日復",
+    "category": "异读待核"
+   }
+  ],
+  "修": [
+   {
+    "op": "S",
+    "ref": "修",
+    "out": "脩",
+    "ref_pos": 609,
+    "out_pos": 549,
+    "context": "黄絹幼婦後漢楊【修】至江南讀曹娥碑",
+    "category": "异读待核"
+   }
+  ],
+  "備": [
+   {
+    "op": "S",
+    "ref": "備",
+    "out": "脩",
+    "ref_pos": 247,
+    "out_pos": 217,
+    "context": "也注瀋汁也言不【備】而責辦不可得左",
+    "category": "异读待核"
+   }
+  ],
+  "償": [
+   {
+    "op": "S",
+    "ref": "償",
+    "out": "價",
+    "ref_pos": 1986,
+    "out_pos": 1885,
+    "context": "不疑謝有之買金【償】後告歸者至而歸",
+    "category": "异读待核"
+   }
+  ],
+  "内": [
+   {
+    "op": "S",
+    "ref": "内",
+    "out": "內",
+    "ref_pos": 341,
+    "out_pos": 301,
+    "context": "曰穰侯專秦權惡【内】諸侯客我且匿車",
+    "category": "字形待核"
+   }
+  ],
+  "卷": [
+   {
+    "op": "S",
+    "ref": "卷",
+    "out": "之",
+    "ref_pos": 2368,
+    "out_pos": 2256,
+    "context": "璧事類備要續集【卷】三十三",
+    "category": "异读待核"
+   }
+  ],
+  "厮": [
+   {
+    "op": "S",
+    "ref": "厮",
+    "out": "廝",
+    "ref_pos": 1551,
+    "out_pos": 1463,
+    "context": "蒯通説韓信曰隨【厮】養之役者失萬乗",
+    "category": "字形待核"
+   }
+  ],
+  "史": [
+   {
+    "op": "D",
+    "ref": "史",
+    "out": "",
+    "ref_pos": 418,
+    "out_pos": 373,
+    "context": "索車中無客乃已【史】記不及事翟方進",
+    "category": "漏字"
+   }
+  ],
+  "啟": [
+   {
+    "op": "S",
+    "ref": "啟",
+    "out": "啓",
+    "ref_pos": 1867,
+    "out_pos": 1770,
+    "context": "庚庚余為天王夏【啟】以光注猶獸名漢",
+    "category": "异读待核"
+   }
+  ],
+  "喋": [
+   {
+    "op": "S",
+    "ref": "喋",
+    "out": "蹀",
+    "ref_pos": 1791,
+    "out_pos": 1696,
+    "context": "威耳今已誅諸吕【喋】血京師以迎大王",
+    "category": "异读待核"
+   }
+  ],
+  "嚌": [
+   {
+    "op": "S",
+    "ref": "嚌",
+    "out": "嗏",
+    "ref_pos": 219,
+    "out_pos": 194,
+    "context": "緩佩弦以自警噬【嚌】若不早圖後將噬",
+    "category": "异读待核"
+   }
+  ],
+  "嚮": [
+   {
+    "op": "S",
+    "ref": "嚮",
+    "out": "鄉",
+    "ref_pos": 556,
+    "out_pos": 501,
+    "context": "突者人謂主人曰【嚮】使聽客言不費牛",
+    "category": "异读待核"
+   }
+  ],
+  "國": [
+   {
+    "op": "S",
+    "ref": "國",
+    "out": "国",
+    "ref_pos": 1706,
+    "out_pos": 1614,
+    "context": "敞夫人謂敞曰此【國】大事今議已定君",
+    "category": "异读待核"
+   }
+  ],
+  "圖": [
+   {
+    "op": "S",
+    "ref": "圖",
+    "out": "圗",
+    "ref_pos": 223,
+    "out_pos": 198,
+    "context": "自警噬嚌若不早【圖】後將噬嚌左拾瀋",
+    "category": "异读待核"
+   }
+  ],
+  "太": [
+   {
+    "op": "S",
+    "ref": "太",
+    "out": "大",
+    "ref_pos": 1782,
+    "out_pos": 1686,
+    "context": "止此也特畏髙帝【太】后威耳今已誅諸",
+    "category": "异读待核"
+   }
+  ],
+  "婦": [
+   {
+    "op": "D",
+    "ref": "婦",
+    "out": "",
+    "ref_pos": 605,
+    "out_pos": 547,
+    "context": "云宣帝紀黄絹幼【婦】後漢楊修至江南",
+    "category": "漏字"
+   }
+  ],
+  "孫": [
+   {
+    "op": "D",
+    "ref": "孫",
+    "out": "",
+    "ref_pos": 629,
+    "out_pos": 565,
+    "context": "字曰黄絹幼婦外【孫】韲臼操不解問脩",
+    "category": "漏字"
+   }
+  ],
+  "客": [
+   {
+    "op": "D",
+    "ref": "客",
+    "out": "",
+    "ref_pos": 364,
+    "out_pos": 324,
+    "context": "謁君得無與諸侯【客】俱來乎稽曰不敢",
+    "category": "漏字"
+   }
+  ],
+  "寇": [
+   {
+    "op": "S",
+    "ref": "寇",
+    "out": "冦",
+    "ref_pos": 1115,
+    "out_pos": 1036,
+    "context": "之弧後脱之弧匪【寇】婚媾往遇雨則吉",
+    "category": "异读待核"
+   }
+  ],
+  "寛": [
+   {
+    "op": "S",
+    "ref": "寛",
+    "out": "寬",
+    "ref_pos": 211,
+    "out_pos": 188,
+    "context": "事佩弦董安于性【寛】緩佩弦以自警噬",
+    "category": "字形待核"
+   }
+  ],
+  "局": [
+   {
+    "op": "S",
+    "ref": "局",
+    "out": "跼",
+    "ref_pos": 1603,
+    "out_pos": 1515,
+    "context": "蠆之致螫騏驥之【局】躅不如駑馬之安",
+    "category": "异读待核"
+   }
+  ],
+  "年": [
+   {
+    "op": "D",
+    "ref": "年",
+    "out": "",
+    "ref_pos": 180,
+    "out_pos": 168,
+    "context": "也言魯人臯緩數【年】不荅齊稽首左需",
+    "category": "漏字"
+   }
+  ],
+  "幾": [
+   {
+    "op": "S",
+    "ref": "幾",
+    "out": "我",
+    "ref_pos": 41,
+    "out_pos": 40,
+    "context": "反性稟之偏也見【幾】而不作撫機而不",
+    "category": "异读待核"
+   }
+  ],
+  "廰": [
+   {
+    "op": "S",
+    "ref": "廰",
+    "out": "廳",
+    "ref_pos": 1236,
+    "out_pos": 1156,
+    "context": "飲而疾于時河南【廰】事壁上有角弓畫",
+    "category": "异读待核"
+   }
+  ],
+  "後": [
+   {
+    "op": "D",
+    "ref": "後",
+    "out": "",
+    "ref_pos": 606,
+    "out_pos": 547,
+    "context": "宣帝紀黄絹幼婦【後】漢楊修至江南讀",
+    "category": "漏字"
+   }
+  ],
+  "從": [
+   {
+    "op": "D",
+    "ref": "從",
+    "out": "",
+    "ref_pos": 1048,
+    "out_pos": 973,
+    "context": "及卜筮汝則從龜【從】筮從卿士從庶民",
+    "category": "漏字"
+   }
+  ],
+  "恥": [
+   {
+    "op": "S",
+    "ref": "恥",
+    "out": "耻",
+    "ref_pos": 2242,
+    "out_pos": 2134,
+    "context": "教之於其身也則【恥】師焉惑矣彼童子",
+    "category": "字形待核"
+   }
+  ],
+  "愛": [
+   {
+    "op": "S",
+    "ref": "愛",
+    "out": "爰",
+    "ref_pos": 2229,
+    "out_pos": 2121,
+    "context": "愚其皆出於此乎【愛】其子擇師而教之",
+    "category": "异读待核"
+   }
+  ],
+  "應": [
+   {
+    "op": "D",
+    "ref": "應",
+    "out": "",
+    "ref_pos": 521,
+    "out_pos": 469,
+    "context": "火患主人嘿然不【應】俄而失火鄰里共",
+    "category": "漏字"
+   }
+  ],
+  "成": [
+   {
+    "op": "S",
+    "ref": "成",
+    "out": "誠",
+    "ref_pos": 1573,
+    "out_pos": 1485,
+    "context": "者闕卿相之位計【成】知之而決不敢行",
+    "category": "异读待核"
+   }
+  ],
+  "揮": [
+   {
+    "op": "D",
+    "ref": "揮",
+    "out": "",
+    "ref_pos": 24,
+    "out_pos": 24,
+    "context": "行門遲鈍性理發【揮】遲者速之對鈍者",
+    "category": "漏字"
+   }
+  ],
+  "敗": [
+   {
+    "op": "D",
+    "ref": "敗",
+    "out": "",
+    "ref_pos": 1000,
+    "out_pos": 932,
+    "context": "明何啻千里事類【敗】謀蓄疑敗謀書害",
+    "category": "漏字"
+   }
+  ],
+  "敞": [
+   {
+    "op": "D",
+    "ref": "敞",
+    "out": "",
+    "ref_pos": 1727,
+    "out_pos": 1634,
+    "context": "無決先事誅矣楊【敞】傳猶獸名善疑與",
+    "category": "漏字"
+   }
+  ],
+  "數": [
+   {
+    "op": "D",
+    "ref": "數",
+    "out": "",
+    "ref_pos": 179,
+    "out_pos": 168,
+    "context": "緩也言魯人臯緩【數】年不荅齊稽首左",
+    "category": "漏字"
+   }
+  ],
+  "新": [
+   {
+    "op": "I",
+    "ref": "",
+    "out": "新",
+    "ref_pos": 1791,
+    "out_pos": 1695,
+    "context": "威耳今已誅諸吕【】喋血京師以迎大",
+    "category": "多字"
+   }
+  ],
+  "既": [
+   {
+    "op": "S",
+    "ref": "既",
+    "out": "旣",
+    "ref_pos": 1228,
+    "out_pos": 1148,
+    "context": "中有蛇意甚惡之【既】飲而疾于時河南",
+    "category": "字形待核"
+   }
+  ],
+  "晝": [
+   {
+    "op": "S",
+    "ref": "晝",
+    "out": "書",
+    "ref_pos": 91,
+    "out_pos": 90,
+    "context": "去齊三宿而後出【晝】則亦曰於予心猶",
+    "category": "异读待核"
+   }
+  ],
+  "有": [
+   {
+    "op": "D",
+    "ref": "有",
+    "out": "",
+    "ref_pos": 495,
+    "out_pos": 446,
+    "context": "者見其竈直突傍【有】積薪客謂主人更",
+    "category": "漏字"
+   }
+  ],
+  "本": [
+   {
+    "op": "D",
+    "ref": "本",
+    "out": "",
+    "ref_pos": 2000,
+    "out_pos": 1899,
+    "context": "歸金亡金郎大慙【本】傳明珠暗投鄒陽",
+    "category": "漏字"
+   }
+  ],
+  "楊": [
+   {
+    "op": "D",
+    "ref": "楊",
+    "out": "",
+    "ref_pos": 1726,
+    "out_pos": 1634,
+    "context": "與無決先事誅矣【楊】敞傳猶獸名善疑",
+    "category": "漏字"
+   }
+  ],
+  "機": [
+   {
+    "op": "S",
+    "ref": "機",
+    "out": "掇",
+    "ref_pos": 2357,
+    "out_pos": 2246,
+    "context": "性拾塵貳孔顔陸【機】古今合璧事類備",
+    "category": "异读待核"
+   }
+  ],
+  "正": [
+   {
+    "op": "S",
+    "ref": "正",
+    "out": "止",
+    "ref_pos": 566,
+    "out_pos": 511,
+    "context": "客言不費牛酒終【正】火患今論功而請",
+    "category": "异读待核"
+   }
+  ],
+  "歴": [
+   {
+    "op": "S",
+    "ref": "歴",
+    "out": "歷",
+    "ref_pos": 1505,
+    "out_pos": 1420,
+    "context": "中不決毛遂按劒【歴】階而上謂平原君",
+    "category": "字形待核"
+   }
+  ],
+  "沈": [
+   {
+    "op": "S",
+    "ref": "沈",
+    "out": "沉",
+    "ref_pos": 1287,
+    "out_pos": 1207,
+    "context": "所以客豁然意解【沈】疴頓愈晉樂廣傳",
+    "category": "异读待核"
+   }
+  ],
+  "注": [
+   {
+    "op": "D",
+    "ref": "注",
+    "out": "",
+    "ref_pos": 1014,
+    "out_pos": 942,
+    "context": "害事需事之賊也【注】需疑則害事左筮",
+    "category": "漏字"
+   }
+  ],
+  "游": [
+   {
+    "op": "S",
+    "ref": "游",
+    "out": "漪",
+    "ref_pos": 846,
+    "out_pos": 780,
+    "context": "其勉之黙齋文清【游】公文集詩集迃回",
+    "category": "异读待核"
+   }
+  ],
+  "漢": [
+   {
+    "op": "S",
+    "ref": "漢",
+    "out": "女",
+    "ref_pos": 607,
+    "out_pos": 547,
+    "context": "帝紀黄絹幼婦後【漢】楊修至江南讀曹",
+    "category": "异读待核"
+   }
+  ],
+  "瀋": [
+   {
+    "op": "S",
+    "ref": "瀋",
+    "out": "潘",
+    "ref_pos": 242,
+    "out_pos": 212,
+    "context": "辦者猶拾瀋也注【瀋】汁也言不備而責",
+    "category": "异读待核"
+   }
+  ],
+  "牆": [
+   {
+    "op": "S",
+    "ref": "牆",
+    "out": "釐",
+    "ref_pos": 1436,
+    "out_pos": 1355,
+    "context": "其母投杼下機踰【牆】而走臣之賢不若",
+    "category": "异读待核"
+   }
+  ],
+  "狷": [
+   {
+    "op": "D",
+    "ref": "狷",
+    "out": "",
+    "ref_pos": 303,
+    "out_pos": 265,
+    "context": "知或困而知之記【狷】者狷者有所不為",
+    "category": "漏字"
+   }
+  ],
+  "疴": [
+   {
+    "op": "S",
+    "ref": "疴",
+    "out": "痾",
+    "ref_pos": 1288,
+    "out_pos": 1208,
+    "context": "以客豁然意解沈【疴】頓愈晉樂廣傳三",
+    "category": "异读待核"
+   }
+  ],
+  "瘖": [
+   {
+    "op": "S",
+    "ref": "瘖",
+    "out": "瘠",
+    "ref_pos": 1636,
+    "out_pos": 1544,
+    "context": "智嘿而不言不如【瘖】子之指麾也此言",
+    "category": "异读待核"
+   }
+  ],
+  "禮": [
+   {
+    "op": "S",
+    "ref": "禮",
+    "out": "礼",
+    "ref_pos": 269,
+    "out_pos": 234,
+    "context": "成老後進後進於【禮】樂語宿諾子路無",
+    "category": "异读待核"
+   }
+  ],
+  "稽": [
+   {
+    "op": "D",
+    "ref": "稽",
+    "out": "",
+    "ref_pos": 184,
+    "out_pos": 168,
+    "context": "臯緩數年不荅齊【稽】首左需疑子行抽",
+    "category": "漏字"
+   }
+  ],
+  "積": [
+   {
+    "op": "D",
+    "ref": "積",
+    "out": "",
+    "ref_pos": 496,
+    "out_pos": 446,
+    "context": "見其竈直突傍有【積】薪客謂主人更為",
+    "category": "漏字"
+   }
+  ],
+  "絶": [
+   {
+    "op": "S",
+    "ref": "絶",
+    "out": "絕",
+    "ref_pos": 670,
+    "out_pos": 604,
+    "context": "解脩曰黄絹色絲【絶】字幼婦少女妙字",
+    "category": "异读待核"
+   }
+  ],
+  "羣": [
+   {
+    "op": "S",
+    "ref": "羣",
+    "out": "群",
+    "ref_pos": 1814,
+    "out_pos": 1719,
+    "context": "疾無往宋昌進曰【羣】臣之議皆非也云",
+    "category": "异读待核"
+   }
+  ],
+  "羸": [
+   {
+    "op": "S",
+    "ref": "羸",
+    "out": "贏",
+    "ref_pos": 1938,
+    "out_pos": 1838,
+    "context": "平平心恐乃解衣【羸】而佐刺船陳平傳",
+    "category": "异读待核"
+   }
+  ],
+  "而": [
+   {
+    "op": "D",
+    "ref": "而",
+    "out": "",
+    "ref_pos": 544,
+    "out_pos": 491,
+    "context": "灼爛者在於上行【而】不錄言曲突者人",
+    "category": "漏字"
+   }
+  ],
+  "脱": [
+   {
+    "op": "S",
+    "ref": "脱",
+    "out": "脫",
+    "ref_pos": 1111,
+    "out_pos": 1032,
+    "context": "一車先張之弧後【脱】之弧匪寇婚媾往",
+    "category": "字形待核"
+   }
+  ],
+  "與": [
+   {
+    "op": "S",
+    "ref": "與",
+    "out": "二",
+    "ref_pos": 1735,
+    "out_pos": 1641,
+    "context": "傳猶獸名善疑與【與】豫同代王猶豫大",
+    "category": "异读待核"
+   }
+  ],
+  "莫": [
+   {
+    "op": "D",
+    "ref": "莫",
+    "out": "",
+    "ref_pos": 2041,
+    "out_pos": 1935,
+    "context": "衆鑠臣身逺與寡【莫】為之先衆口鑠金",
+    "category": "漏字"
+   }
+  ],
+  "葢": [
+   {
+    "op": "S",
+    "ref": "葢",
+    "out": "蓋",
+    "ref_pos": 799,
+    "out_pos": 733,
+    "context": "之驤而字曰進夫【葢】嘗觀之視鞭影而",
+    "category": "字形待核"
+   }
+  ],
+  "蓄": [
+   {
+    "op": "D",
+    "ref": "蓄",
+    "out": "",
+    "ref_pos": 1002,
+    "out_pos": 932,
+    "context": "啻千里事類敗謀【蓄】疑敗謀書害事需",
+    "category": "漏字"
+   }
+  ],
+  "謀": [
+   {
+    "op": "D",
+    "ref": "謀",
+    "out": "",
+    "ref_pos": 1001,
+    "out_pos": 932,
+    "context": "何啻千里事類敗【謀】蓄疑敗謀書害事",
+    "category": "漏字"
+   }
+  ],
+  "錄": [
+   {
+    "op": "S",
+    "ref": "錄",
+    "out": "録",
+    "ref_pos": 546,
+    "out_pos": 491,
+    "context": "者在於上行而不【錄】言曲突者人謂主",
+    "category": "字形待核"
+   }
+  ],
+  "鑑": [
+   {
+    "op": "S",
+    "ref": "鑑",
+    "out": "監",
+    "ref_pos": 1471,
+    "out_pos": 1390,
+    "context": "大王之投杼也通【鑑】周赧王毛遂按劒",
+    "category": "异读待核"
+   }
+  ],
+  "需": [
+   {
+    "op": "D",
+    "ref": "需",
+    "out": "",
+    "ref_pos": 187,
+    "out_pos": 168,
+    "context": "年不荅齊稽首左【需】疑子行抽劒曰需",
+    "category": "漏字"
+   }
+  ],
+  "顔": [
+   {
+    "op": "S",
+    "ref": "顔",
+    "out": "頹",
+    "ref_pos": 2355,
+    "out_pos": 2244,
+    "context": "滅天性拾塵貳孔【顔】陸機古今合璧事",
+    "category": "异读待核"
+   }
+  ],
+  "首": [
+   {
+    "op": "D",
+    "ref": "首",
+    "out": "",
+    "ref_pos": 185,
+    "out_pos": 168,
+    "context": "緩數年不荅齊稽【首】左需疑子行抽劒",
+    "category": "漏字"
+   }
+  ],
+  "驟": [
+   {
+    "op": "S",
+    "ref": "驟",
+    "out": "驤",
+    "ref_pos": 724,
+    "out_pos": 658,
+    "context": "騰驤取其駸駸載【驟】日進無疆也夫人",
+    "category": "异读待核"
+   }
+  ],
+  "黙": [
+   {
+    "op": "S",
+    "ref": "黙",
+    "out": "異",
+    "ref_pos": 842,
+    "out_pos": 776,
+    "context": "之何矣驤其勉之【黙】齋文清游公文集",
+    "category": "异读待核"
+   }
+  ],
+  "齊": [
+   {
+    "op": "D",
+    "ref": "齊",
+    "out": "",
+    "ref_pos": 183,
+    "out_pos": 168,
+    "context": "人臯緩數年不荅【齊】稽首左需疑子行",
+    "category": "漏字"
+   }
+  ],
+  "𫎇": [
+   {
+    "op": "S",
+    "ref": "𫎇",
+    "out": "蒙",
+    "ref_pos": 1213,
+    "out_pos": 1133,
+    "context": "其故荅曰前在坐【𫎇】賜酒方欲飲見盃",
+    "category": "异读待核"
+   }
+  ]
+ }
+}

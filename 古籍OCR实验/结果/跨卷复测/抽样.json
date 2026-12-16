@@ -1,0 +1,27 @@
+{
+  "seed": 193072444295666,
+  "eligible": 365,
+  "volumes": [
+    {
+      "title": "别集第二十三卷",
+      "unit": "2e03866c560978322f5430b9",
+      "pdf": "bj-023.pdf",
+      "pages": 8,
+      "boundary": "ocr"
+    },
+    {
+      "title": "别集第六十八卷",
+      "unit": "024786533af22bdde24bed6f",
+      "pdf": "bj-068.pdf",
+      "pages": 7,
+      "boundary": "ocr"
+    },
+    {
+      "title": "后集第六十卷",
+      "unit": "6de1e54eee0b39fef866d18f",
+      "pdf": "hj-060.pdf",
+      "pages": 26,
+      "boundary": "ocr"
+    }
+  ]
+}

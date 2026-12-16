@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>续集第三十三卷 · GPT 直读复测</title>
+<style>
+body{background:#f6f5ef;color:#273331;margin:auto;padding:1.2rem;max-width:1440px;font:16px/1.55 system-ui}h1{font:700 29px serif;color:#183e37}a{color:#17645b}summary{cursor:pointer}table{border-collapse:collapse;background:white;width:100%}td,th{border-bottom:1px solid #ddd;text-align:left;padding:6px 12px}th{background:#214940;color:white}tr:nth-child(3){background:#e1efe7}main{display:grid;grid-template-columns:minmax(470px,46%) 1fr;gap:14px;margin-top:1em}aside{max-height:77vh;overflow:auto;background:white}nav{position:sticky;top:0;background:#e6eee9;padding:.6em;z-index:1}select,button{padding:6px;background:white;border:1px solid #cccfca;font:inherit;color:inherit;cursor:pointer}#list button{text-align:left;width:100%;border-width:0 0 1px;padding:9px 16px;font:18px/1.5 serif}small{font:14px system-ui;color:#456558}mark{background:#f4d1a9}#list .on{background:#e5f1ee;box-shadow:inset 4px 0 #286456}.pic{max-height:71vh;overflow:auto}img{display:block;width:100%}summary,p{margin:.5em 0}#meter{font-size:14px} @media(max-width:940px){main{display:block}aside{max-height:48vh}body{padding:.5em;font-size:14px}td,th{padding:4px}}
+</style>
+<h1>续集第三十三卷 · GPT 影印直读</h1>
+<p>工作台第 114 版　·　5 页　·　2,368 字　·　<a href="GPT影印直读.txt">影印直读稿</a>　<a href="GPT还原稿.txt">还原稿</a>　<a href="比对.json">完整差异</a>　<a href="用量.json">Token 明细</a></p>
+<table><thead><tr><th>同卷比较</th><th>GPT 差异</th><th>GPT 准确率</th><th>P0 差异</th><th>P0 准确率</th></tr></thead><tbody id="scores"></tbody></table>
+<p>按旧版人工核验口径，GPT 还原稿有 141 处替换、12 处漏字、4 处多字。按点校原字去重后共 97 类，多字按识别字归类。差异仍需据图辨别。</p>
+<details><summary>识别与计分方法</summary>
+<p>GPT 直接阅读原 PDF 五页，按右至左整栏录入，先保存直读与还原方案，再读取工作台正文和旧版人工记录。对话中已讨论过部分字例，且有上下文推补，不能视为完全盲测。P0 是该卷已有多模型及校正流程的结果。</p>
+<p>忽略空白和标点，准确率等于 1 减去编辑距离除以基准字数。原样含 87 个竖划，未还原直接比对有 233 处差异。主表按题头展开竖划，将「遲二」还原为「遲遲」，还原出错仍扣分。两组同时扣除旧人工标为存疑的 14 个基准字位时，分母为 2,354。异体归一使用项目原有的 25 组字形，如「決／决」「劒／劍」。字表未收的差异仍计入，包括「黃／黄」。</p>
+<p>下方按逐字版列出 160 处。点选可看关联书影，栏次为还原稿对应的右起栏号，漏字按相邻字定位。∅ 表示该侧缺字。此报告不改工作台及人工判读。</p></details>
+<p id="meter"></p>
+<main><aside><nav><select id="page"><option value="">全部页</option></select> <select id="which"><option value="">全部差异</option><option value="valid">排除存疑</option><option value="real">排除存疑及表内异体</option><option value="variant">表内异体</option><option value="defer">旧存疑</option><option value="D">漏字</option><option value="I">多字</option></select>　<span id="count"></span></nav><div id="list"></div></aside>
+<section><nav><b id="where"></b>　<button id="zoom">放大</button> <a id="link" target="_blank">单独打开书影</a></nav><div class="pic"><img id="img" alt="原卷书影"></div></section></main>
+<script>
+const data=DATA,usage=METER,$=id=>document.getElementById(id);
+for(let [name,key,scope] of [['全卷逐字','逐字','all'],['排除旧存疑','逐字','valid'],['排除旧存疑并归一异体','异体','valid'],['全卷归一异体','异体','all']]){
+ let a=data.results['GPT'+key][scope],b=data.results['P0'+key][scope];
+ $('scores').insertAdjacentHTML('beforeend','<tr><td>'+name+'</td>'+[a,b].map(v=>'<td>'+v.errors+' / '+v.n+'</td><td><b>'+(v.accuracy*100).toFixed(2)+'%</b></td>').join('')+'</tr>')
+}
+$('meter').textContent='五页识图和转录调用共用 '+usage.read.uncached+' 非缓存输入、'+usage.read.cached_input_tokens+' 缓存输入、'+usage.read.output_tokens+' 输出 token。周用量在本轮已记录的首尾均显示 '+usage.start+'%。';
+for(let i=1;i<=5;i++)$('page').add(new Option('第 '+i+' 页',i));
+let current;
+function load(r,b){
+ current=r; document.querySelector('.on')?.classList.remove('on');b.classList.add('on');
+ $('where').textContent='第 '+r.page+' 页 · 右起第 '+r.col+' 栏附近';
+ const url=data.images[r.page-1];$('img').src=url;$('link').href=url;
+ if($('img').complete)locate();
+}
+function locate(){let sc=$('img').parentNode;sc.scrollLeft=(1-(current.col-.5)/14)*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=0}
+$('img').onload=locate;
+$('img').onerror=()=>{
+ const url='preview-'+current.page+'.jpg';
+ if($('img').getAttribute('src')===url)return;
+ $('img').src=url;$('link').href=url;
+ $('where').textContent+=' · 预览';
+};
+$('zoom').onclick=()=>{let z=$('zoom').textContent==='放大';$('img').style.width=z?'210%':'100%';$('zoom').textContent=z?'整页':'放大';locate()};
+function render(){
+ let f=$('which').value,p=$('page').value;
+ let a=data.edits.filter(r=>(!p||p==r.page)&&(!f||r.op===f||f==='valid'&&!r.defer||f==='real'&&!r.defer&&!r.variant||r[f]===true));
+ $('count').textContent=a.length+' 处';$('list').replaceChildren();
+ for(const r of a){
+ let b=document.createElement('button');b.innerHTML='<small>字位 '+r.pos+' · 第 '+r.page+' 页 · '+({D:'漏字',I:'多字',S:'替换'})[r.op]+(r.defer?' · 旧存疑':'')+(r.variant?' · 表内异体':'')+'</small>';
+ for(const [k,v] of [['点校稿',r.refctx],['GPT　',r.gptctx]]){const line=document.createElement('div');line.textContent=k+'　'+v;line.innerHTML=line.innerHTML.replace('【','<mark>').replace('】','</mark>');b.append(line)}
+ b.onclick=()=>load(r,b);$('list').append(b)
+ }
+ $('list').firstChild?.click();$('where').closest('section').hidden=!a.length
+}
+$('which').onchange=$('page').onchange=render;render();
+</script></html>

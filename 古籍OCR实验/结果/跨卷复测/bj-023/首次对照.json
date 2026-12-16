@@ -1,0 +1,30 @@
+{
+ "unit": "2e03866c560978322f5430b9",
+ "title": "别集第二十三卷",
+ "revision": 15,
+ "saved": "2026-12-12 23:57:31",
+ "raw_sha256": "2e14b723b5ce89e194f87fe4ab904c26ab831c7e913b2df96526505b4079dd90",
+ "ocr_sha256": "c0438c86779000d58f50c1813fd95316df258f8446a0b656598c6da67275e1f7",
+ "score": {
+  "N": 4393,
+  "threshold": 43,
+  "placeholder_chars": 0,
+  "edits": 499,
+  "types": 314,
+  "type_percent": 7.147735033007057,
+  "cer_percent": 11.35898019576599,
+  "operations": {
+   "D": 81,
+   "I": 21,
+   "S": 397
+  },
+  "categories": {
+   "漏字": 81,
+   "多字": 21,
+   "异读待核": 381,
+   "字形待核": 16
+  },
+  "exclusions": {}
+ },
+ "pack": "e0f44c1f78bcd67b54da5db2985fed9210ac2669791c701a833de6f33c86c516"
+}

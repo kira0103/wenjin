@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全书「防」字影印核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#233e41;font:15px/1.6 'Microsoft YaHei',sans-serif}main{width:min(1180px,96%);margin:0 auto}header,nav,.pair,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin:15px 0}h1,h2,p{margin:0}h1{font:700 25px SimSun,serif}select,input,button{font:inherit;padding:6px 10px;border:1px solid #c6cfca;border-radius:4px;background:white;color:inherit}button,select{cursor:pointer}button:hover,.on{background:#dcebe8}nav{margin:14px 0}nav input{flex:1;min-width:140px}section{display:grid;grid-template-columns:260px 1fr 320px;gap:18px}aside,article,figure{margin:0;background:#fffefa;border:1px solid #deddd5;border-radius:6px;overflow:hidden}aside{height:calc(100vh - 152px);min-height:452px;overflow:auto}aside button{width:100%;border:none;border-radius:0;background:transparent;border-bottom:1px solid #e9e8e3;text-align:left;padding:10px 14px}aside small{float:right}aside b{font-size:18px}article{padding:22px}article h2{font-size:19px}small,label{color:#617578;font-size:14px}hr{border:0;border-top:1px solid #e4e5e0;margin:20px 0}.serif{font:23px/1.8 SimSun,'Noto Serif CJK TC',serif;overflow-wrap:anywhere}.pair{gap:18px}.pair strong{font:38px SimSun,serif}.row{justify-content:space-between}.tag,mark{background:#ffe6c6;color:#863914;padding:2px 6px}.tag[data-s="建议改"]{background:#dff1ec;color:#126157}.tag[data-s="保留"]{background:#e2edf6;color:#224c70}figure{text-align:center;background:#e8e5dc}figcaption{padding:10px 4px;background:#fffefa}#view{height:calc(100vh - 255px);min-height:355px;overflow:auto}#strip{position:relative;margin:auto;max-width:90%}img{display:block;width:100%}#spot{position:absolute;outline:2px solid #c5521c;outline-offset:3px;pointer-events:none}#note{margin-top:16px}#ctx{margin-top:8px}.minor{font-size:13px;color:#677979}footer{padding:6px 0}button:disabled{opacity:.42}#ref{margin:10px 0}a{color:#17635e} @media(max-width:970px){section{grid-template-columns:1fr 290px}aside{grid-column:1/3;height:110px;min-height:0}article{padding:14px}}@media(max-width:640px){section{display:flex;flex-direction:column}#view{height:480px}nav{gap:4px}header small{font-size:12px}hr{margin:12px 0}}
+
+#bar,.actions,.customRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#bar{padding:9px 12px;background:#e2ede8;border-radius:6px;font-size:14px}
+#saveState{margin-left:auto;font-size:13px}.warning,#feedback{color:#a34016}
+#export,button[aria-pressed=true]{background:#17665c;color:white;border-color:#17665c}
+#manual{margin:14px 0 9px;padding:12px;background:#edf2ee;border:1px solid #d5e1dc;border-radius:6px}
+#manual .row{margin-bottom:8px}#judgment{color:#146258}#undo{border:none;background:transparent;color:#496360;text-decoration:underline;padding:0}
+#other{width:108px}#memo{width:100%;margin-top:8px;font-size:14px}
+#feedback,#notice{font-size:13px}#notice:not(:empty){padding-top:5px}
+.customRow{margin-top:8px}#manual button{font-size:14px}
+aside button span{display:block;color:#11665c;font-size:13px}
+#info{padding:15px 18px}hr{margin:10px 0}#ctx,#word{font-size:21px;line-height:1.5}
+#note,#ref{margin:6px 0}nav,header{margin:9px 0}
+@media(min-width:971px){aside{height:calc(100vh - 188px)}#view{height:calc(100vh - 290px)}figure{position:sticky;top:6px;align-self:start}}
+@media(max-width:640px){section{display:grid;grid-template-columns:1fr}aside{grid-column:1}figure{grid-row:2}#view{height:265px;min-height:180px}}
+#strip{overflow:hidden;max-width:100%}#pic{position:absolute;max-width:none}#tools button{padding:4px 10px;margin-top:4px}#view{height:calc(100vh - 342px)}
+.blocks{position:sticky;top:0;background:#fffefa;border-bottom:1px solid #ddd;z-index:2}.blocks button{width:auto;font-size:13px;padding:6px 10px}
+.compare{font:17px/1.65 SimSun,serif;color:#355866}.compare p{margin:1px 0}.serif{overflow-wrap:anywhere}#quality,#char,#state{max-width:117px}
+nav{gap:6px;font-size:14px}nav select{padding:7px 5px}#human{width:125px}#vol{max-width:211px}
+#word{color:#17665c}#kind{font-size:14px}#bar{gap:7px}#title{font-size:18px}#noPic{padding:50px 5px}
+@media(max-width:970px){#view{height:450px}}@media(max-width:640px){#view{height:300px}}
+</style>
+<main><header><h1>全书「防」字影印核对</h1><small>《古今合璧事類備要》　·　五集 366 卷及卷首材料　·　PDF 整栏复读　·　自动建议需人工确认</small></header>
+<div id="bar"><button id="reviewOnly"></button><b id="progress"></b><span id="saveState" role="status"></span><button id="import">导入记录</button><input hidden id="file" type="file" accept=".json"><button id="export">导出全部记录</button></div><div id="notice" role="status"></div>
+<nav><select id="collection" aria-label="分集"><option value="">全书</option><option>前集</option><option>后集</option><option>续集</option><option>别集</option><option>外集</option><option>卷首</option></select><select id="human" aria-label="人工核验"><option value="">全部人工核验</option><option value="pending">未核验</option><option value="yes">同意修改（含指定）</option><option value="custom">指定改字</option><option value="keep">保留防</option><option value="unsure">暂存疑</option></select><select id="vol" aria-label="卷"><option value="">全部卷</option></select><select id="state" aria-label="初判"><option value="">全部初判</option><option>待核</option><option>保留</option><option>建议改</option></select><select id="char" aria-label="拟字"><option value="">全部拟字</option></select><select id="quality" aria-label="影印定位"><option value="">全部定位</option><option>字位较稳</option><option>约在此处</option><option>请核页栏</option><option>无对应卷页</option><option>外集同文</option><option>原三卷定位</option><option>序文定位</option></select><input id="q" placeholder="查编号、原文或卷名" aria-label="搜索"><button id="reset">重置</button><span id="count"></span></nav>
+<section><aside><div class="row blocks"><button id="blockBack">上组</button><small id="block"></small><button id="blockFwd">下组</button></div><div id="list"></div></aside><article id="info"><div class="row"><h2 id="title"></h2><span class="tag" id="tag"></span></div><p class="minor" id="pos"></p><hr><label>点校稿原文</label><div class="serif" id="ctx"></div><hr>
+<div class="pair"><label>拟字</label><strong id="candidate"></strong><small id="uni"></small><span id="ocr"></span></div>
+<p id="word" class="serif"></p><div class="compare"><p id="wy"></p><p id="vl"></p><p id="snippet"></p></div><div id="manual">
+<div class="row"><b>人工核验　<span id="judgment"></span></b><small id="volprogress"></small><button id="undo">撤销判读</button></div>
+<div class="actions"><button id="approve"></button><button id="keep">保留防</button><button id="unsure">暂存疑</button></div>
+<div class="customRow"><input id="other" maxlength="20" placeholder="另填一字" aria-label="指定改字"><button id="custom">确认改字</button><span id="feedback" role="status"></span></div>
+<input id="memo" aria-label="核验备注" maxlength="2000" placeholder="核验备注（选填，自动保存）">
+</div><label id="kind"></label><p id="why"></p><p id="ref"></p><p class="minor" id="note">橙框提示大致范围。仅「同意改为」和「确认改字」列入回写清单。此页不会直接改动点校稿。</p><hr><div class="row"><button id="prev">← 上一处</button><span id="serial"></span><button id="pending">下一处未核</button><button id="next">下一处 →</button></div></article>
+<figure id="fig"><figcaption><b id="pg"></b><div id="tools">
+<button id="prevpg">前页</button> <button id="rightcol">右栏</button> <button id="leftcol">左栏</button> <button id="nextpg">后页</button><br>
+<button id="minus">缩小</button> <button id="loc">归位</button> <button id="plus">放大</button> <a href="#" target="_blank" rel="noopener" id="full">整页 ↗</a></div></figcaption><p id="noPic">本条未找到对应的宋本书影。<br>请参看四库本文字。</p><div id="view"><div id="strip"><img id="pic" alt="本栏影印原图"><div id="spot"></div></div></div></figure></section>
+<footer class="minor">核验结束请导出 JSON。左右方向键可切换，页码为分卷 PDF 页序，栏从右起。请保留同目录的「影印」文件夹。卷首序文按第一册页码计。原三卷记录可从原页导出 JSON 后导入。</footer></main>
+<script>
+const {rows,src,frames,refs,batch,legacyBatch}=DATA;
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+let current,group=[],width=212;
+const totals=new Map();for(const x of rows)totals.set(x.c,(totals.get(x.c)||0)+1);
+for(const [c,n] of [...totals].sort((a,b)=>b[1]-a[1]))el('char').add(new Option((c||'无拟字')+' · '+n,c||'-'));
+const prefix=batch+':', records=new Map(), dirty=new Set(), broken=new Set();
+const empty=()=>({action:'pending',value:'',draft:'',note:'',time:''});
+const get=x=>records.get(x.key)||empty();
+const validChar=v=>typeof v==='string'&&/^\p{Unified_Ideograph}$/u.test(v)&&v!=='防';
+function valid(x,r){
+ if(!r||typeof r.note!=='string'||typeof r.draft!=='string'||typeof r.time!=='string'||r.note.length>2000||r.draft.length>20)return false;
+ if(!r.time&&(r.action!=='pending'||r.note||r.draft))return false;
+ if(r.action==='approve')return r.value===x.c&&validChar(x.c)&&!r.draft;
+ if(r.action==='custom')return validChar(r.value)&&r.value===r.draft;
+ if(r.action==='keep')return r.value==='防'&&!r.draft;
+ return ['pending','unsure'].includes(r.action)&&r.value==='';
+}
+function status(x){
+ const r=get(x);
+ return ({approve:'同意改为 '+r.value,custom:'指定改为 '+r.value,keep:'保留防',unsure:'暂存疑',pending:r.draft?'草稿未确认':'未核验'})[r.action];
+}
+function preserveApproval(x,r){
+ if(r&&'before' in x&&r.action==='approve'&&r.value===x.before&&r.value!==x.c&&!r.draft&&validChar(r.value)){
+  r.action='custom';r.draft=r.value;
+ }
+}
+function readLocal(x){
+ try{
+  const s=localStorage.getItem(prefix+x.key)||(x.legacy&&localStorage.getItem(legacyBatch+':'+x.key));
+  if(!s)return;
+  const r=JSON.parse(s);preserveApproval(x,r);
+  if(!valid(x,r))throw Error();
+  records.set(x.key,r);
+ }catch{broken.add(x.key)}
+}
+rows.forEach(readLocal);
+const doneByVolume=new Map();
+function summary(){
+ doneByVolume.clear();
+ for(const x of rows)if(get(x).action!=='pending')doneByVolume.set(x.tab,(doneByVolume.get(x.tab)||0)+1);
+ for(const opt of el('vol').options)if(opt.value)opt.textContent=volText(opt.value);
+ if(current)put('volprogress',volText(current.tab));
+ const count=a=>rows.filter(x=>get(x).action===a).length;
+ const changes=count('approve')+count('custom'),remaining=count('pending');
+ put('progress','人工已核 '+(rows.length-remaining)+' / '+rows.length+'　同意改 '+changes+'　保留 '+count('keep')+'　存疑 '+count('unsure')+'　人工未核 '+remaining);
+ const warn=dirty.size||broken.size;
+ el('saveState').classList.toggle('warning',!!warn);
+ put('saveState',warn?'有记录无法读取或保存，请立即导出备份':'本机自动保存 · 每次结束请导出');
+}
+function persist(x,r){
+ records.set(x.key,r);
+ try{
+  localStorage.setItem(prefix+x.key,JSON.stringify(r));
+  dirty.delete(x.key);broken.delete(x.key);
+ }catch{dirty.add(x.key)}
+}
+function reviewPanel(x,init){
+ const r=get(x);
+ if(init){el('memo').value=r.note;el('other').value=r.draft;put('feedback','')}
+ el('approve').hidden=!validChar(x.c);
+ put('approve','同意改为「'+x.c+'」');
+ for(const id of ['approve','keep','unsure','custom'])el(id).setAttribute('aria-pressed',r.action===id);
+ put('judgment',status(x));
+ el('undo').disabled=r.action==='pending'&&!r.draft;
+}
+function update(change,refresh=true){
+ const x=current, i=group.indexOf(x),r={...get(x),...change,time:new Date().toISOString()};
+ if(!valid(x,r))return;
+ persist(x,r);summary();
+ if(refresh){
+  filter(x.key,i);put('feedback',current!==x?x.key+' 已记录，已离开当前筛选范围':'');
+ }else{
+  reviewPanel(x,false);
+  const b=el('list').children[i-listStart];if(b)b.querySelector('span').textContent=status(x);
+ }
+}
+el('approve').onclick=()=>update({action:'approve',value:current.c,draft:''});
+el('keep').onclick=()=>update({action:'keep',value:'防',draft:''});
+el('unsure').onclick=()=>update({action:'unsure',value:''});
+el('undo').onclick=()=>update({action:'pending',value:'',draft:''});
+el('memo').oninput=e=>update({note:e.target.value},false);
+el('other').oninput=e=>{
+ const v=e.target.value.trim();
+ update({action:'pending',value:'',draft:v},false);
+ put('feedback',v?'尚未同意修改，请点击「确认改字」':'');
+};
+el('custom').onclick=()=>{
+ const v=el('other').value.trim();
+ if(!validChar(v)){put('feedback','请填一个汉字。原字不改请点「保留防」。');return}
+ update({action:'custom',value:v,draft:v});
+};
+function pack(){
+ return {schema:'fang-review/1',batch,exportedAt:new Date().toISOString(),src,
+ records:rows.map(x=>({key:x.key,tab:x.tab,line:x.line,pos:x.pos,original:'防',suggested:x.c,ctx:x.ctx,...get(x)}))};
+}
+el('export').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(pack(),null,2)],{type:'application/json;charset=utf-8'}));
+ a.download='全书防字人工核验_'+new Date().toISOString().replace(/[-:.]/g,'').slice(0,15)+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ put('notice','已请求下载全部核验记录。请保留 JSON 文件，核验结束后可据此回写。');
+};
+function restore(data){
+ const older=data.batch===legacyBatch, expected=older?rows.filter(x=>x.legacy):rows;
+ if(data.schema!=='fang-review/1'||(!older&&data.batch!==batch)||!Array.isArray(data.records)||data.records.length!==expected.length)throw Error('不是同一批核验记录。');
+ const map=new Map(data.records.map(r=>[r.key,r])),apply=[],conflicts=[];
+ for(const x of expected){
+  const r=map.get(x.key);
+  if(!r||![x.c,x.before??x.c].includes(r.suggested)||(r.action==='approve'&&r.value!==r.suggested))throw Error(x.key+' 拟字校验失败。');
+  preserveApproval(x,r);
+  if(!valid(x,r)||(!older&&r.tab!==x.tab)||r.line!==x.line||r.pos!==x.pos||r.original!=='防'||r.ctx!==x.ctx)throw Error(x.key+' 校验失败。');
+  const {action,value,draft,note,time}=r;
+  if(!time)continue;
+  const next={action,value,draft,note,time},old=get(x);
+  if(old.time&&['action','value','draft','note'].some(k=>old[k]!==r[k]))conflicts.push(x.key);
+  apply.push([x,next]);
+ }
+ if(conflicts.length&&!confirm('有 '+conflicts.length+' 处与本机不同（'+conflicts.slice(0,5).join('、')+'）。确定使用文件中的记录覆盖这些字位吗？取消将放弃本次导入。'))return '已取消导入。';
+ for(const [x,r] of apply)persist(x,r);
+ summary();filter(current?.key);return '已合并 '+apply.length+' 条记录，未操作的字位保留本机记录。';
+}
+el('import').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{put('notice',restore(JSON.parse(await f.text())))}
+ catch(err){put('notice','未导入。'+err.message)}
+ e.target.value='';
+};
+window.addEventListener('storage',e=>{
+ const x=rows.find(x=>e.key===prefix+x.key);
+ if(!x||dirty.has(x.key))return;
+ readLocal(x);summary();filter(current?.key);
+});
+window.addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue=''}});
+summary();
+let page=0,col=0,geometry=null,listStart=0;
+const filekey=x=>x.alternate||src[x.tab].file.slice(0,-4);
+function draw(){
+ const img=el('pic'),v=el('view'),strip=el('strip'),spot=el('spot');
+ if(!current||!page||!img.complete||!img.naturalWidth)return;
+ const [t,b,fr]=frames[filekey(current)][page-1],f=fr[col>7?1:0],j=(col-1)%7;
+ const [l,r]=[(f[0]+f[2])/2,(f[1]+f[3])/2];
+ const pitch=(r-l)/7, left=r-pitch*(j+1)-.125*pitch;
+ const scale=Math.min(width,v.clientWidth-12)/(pitch*1.25);
+ strip.style.width=(pitch*1.25*scale)+'px';strip.style.height=(b-t)*scale+'px';
+ Object.assign(img.style,{width:img.naturalWidth*scale+'px',left:-left*scale+'px',top:-t*scale+'px'});
+ const home=page===current.page&&col===current.col;
+ spot.hidden=!home;
+ Object.assign(spot.style,{width:current.side==='m'?'80%':'40%',left:current.side==='r'?'50%':'10%',height:current.h+'%',top:Math.max(0,Math.min(100-current.h,current.y-current.h/2))+'%'});
+ v.scrollTop=home?strip.clientHeight*current.y/100-v.clientHeight/2:0;
+}
+function goto(p,c){
+ const k=filekey(current),img=el('pic');
+ page=p;col=c;
+ const srcfile='影印/'+k+'/'+p+'.jpg';
+ el('view').hidden=!p;el('tools').hidden=!p;el('noPic').hidden=!!p;
+ if(!p){put('pg','卷首材料');return}
+ put('pg',(current.alternate?'外集卷二十五':k==='intro'?'第一册':'分卷影印')+' · 第 '+p+' 页 · 右起 '+c+' 栏');
+ el('full').href=srcfile;
+ const first=k==='intro'?3:1, last=frames[k].length;
+ el('leftcol').disabled=c===14&&p===last;el('rightcol').disabled=c===1&&p===first;
+ el('prevpg').disabled=p===first;el('nextpg').disabled=p===last;
+ if(img.getAttribute('src')!==srcfile){
+  img.onload=()=>{img.style.visibility='visible';draw()};
+  img.onerror=()=>{put('pg','未能载入影印，请检查影印文件夹');el('spot').hidden=true};
+  img.style.visibility='hidden';img.src=srcfile;
+ }else draw();
+}
+el('leftcol').onclick=()=>col===14?goto(page+1,1):goto(page,col+1);
+el('rightcol').onclick=()=>col===1?goto(page-1,14):goto(page,col-1);
+el('prevpg').onclick=()=>goto(page-1,col);
+el('nextpg').onclick=()=>goto(page+1,col);
+el('loc').onclick=()=>goto(current.page,current.col);
+el('plus').onclick=()=>{width=Math.min(324,width+35);draw()};
+el('minus').onclick=()=>{width=Math.max(110,width-35);draw()};
+window.addEventListener('resize',draw);
+function listPage(i){
+ listStart=Math.floor(i/60)*60;el('list').replaceChildren();
+ el('blockBack').disabled=listStart===0;el('blockFwd').disabled=listStart+60>=group.length;
+ put('block',group.length?(listStart+1)+' – '+Math.min(listStart+60,group.length):'0');
+ for(let x of group.slice(listStart,listStart+60)){
+  const b=document.createElement('button');b.dataset.key=x.key;
+  b.innerHTML='<small>'+x.state+'</small>'+x.key+'　<b>'+(x.c||'？')+'</b><br>'+x.word+'<span></span>';
+  b.querySelector('span').textContent=status(x);b.onclick=()=>show(x);el('list').append(b);
+ }
+}
+el('blockBack').onclick=()=>show(group[listStart-60]);
+el('blockFwd').onclick=()=>show(group[listStart+60]);
+function volText(k){return k+'　'+(doneByVolume.get(k)||0)+' / '+src[k].count}
+function initVolumes(){
+ const coll=el('collection').value;
+ el('vol').length=1;
+ for(const [k,v] of Object.entries(src)){
+  if(coll&&!k.startsWith(coll))continue;
+  const opt=new Option(volText(k),k);
+  opt.disabled=!v.count;el('vol').add(opt);
+ }
+}
+initVolumes();
+el('collection').oninput=()=>{initVolumes();filter()};
+function show(x){
+ current=x;el('info').hidden=el('fig').hidden=!x;if(!x)return;
+ reviewPanel(x,true);put('volprogress',volText(x.tab));
+ const i=group.indexOf(x);if(i<listStart||i>=listStart+60||!el('list').children.length)listPage(i);el('prev').disabled=i<=0;el('next').disabled=i>=group.length-1;
+ history.replaceState(null,'','#'+x.key);
+ for(const btn of el('list').children)btn.classList.toggle('on',btn.dataset.key===x.key);
+ let btn=el('list').children[i-listStart],aside=el('list').parentElement;
+ if(btn){const r=btn.getBoundingClientRect(),v=aside.getBoundingClientRect();if(r.top<v.top+37)aside.scrollTop+=r.top-v.top-37;else if(r.bottom>v.bottom)aside.scrollTop+=r.bottom-v.bottom}
+ try{localStorage.setItem(prefix+'resume',x.key)}catch{}
+ put('serial',(i+1)+' / '+group.length);put('title',x.key+'　'+src[x.tab].title);put('tag',x.state);el('tag').dataset.s=x.state;
+ put('pos','点校稿 v'+src[x.tab].rev+'　·　第 '+x.line+' 行，第 '+x.pos+' 字位　·　'+x.quality);
+ let [a,b]=x.ctx.split('【防】');let mark=document.createElement('mark');mark.textContent='防';el('ctx').replaceChildren(a,mark,b);
+ put('candidate',x.c||'待定');put('uni',x.code);put('word',x.word);put('ocr','VL 1.8　'+(x.vl||'—')+'　'+(x.legacy?'P1':'首轮')+'　'+(x.ocr||'—'));put('kind',(x.audit||x.quality)+'　/　上轮'+(x.first||x.state)+(x.before?'「'+x.before+'」':'')+'　/　'+x.quality);put('vl',x.vl_detail?'影印复读　'+x.vl_detail:'');put('wy','四库本　'+(x.ref?x.wy:'未可靠对齐'));put('snippet',x.snippet?'首轮识别　'+x.snippet:'');put('why',x.why);put('pg',src[x.tab].file+'　页 '+x.page+' · 右起第 '+x.col+' 栏');
+ el('ref').replaceChildren();let ref=refs.find(r=>r[0].startsWith(x.key)||r[0].endsWith('、'+x.key.slice(-2))&&r[0].startsWith(x.key.slice(0,4)));if(ref){let a=document.createElement('a');a.href=ref[3];a.target='_blank';a.rel='noopener';a.textContent='参校 '+ref[1]+' ↗';el('ref').append(a)}
+ goto(x.page,x.col);
+}
+function filter(id,index=0){
+ const human=el('human').value;
+ const matches=x=>!human||(human==='yes'?['approve','custom'].includes(get(x).action):get(x).action===human);
+ const query=el('q').value.trim().toLowerCase();
+ group=rows.filter(x=>matches(x)&&x.tab.startsWith(el('collection').value)&&['vol','char','state','quality'].every((k,i)=>!el(k).value||el(k).value===[x.tab,x.c||'-',x.state,x.quality][i])&&(!query||[x.tab,x.key,x.ctx,x.word,x.why,x.audit,x.code,get(x).note,get(x).value].join(' ').toLowerCase().includes(query)));
+ put('count',group.length+' 处');el('list').replaceChildren();
+ listPage(Math.max(0,group.findIndex(x=>x.key===id)));
+ if(!group.length)put('list','当前筛选已无字位。点上方「重置」查看全部，记录会保留。');
+ show(group.find(x=>x.key===id)||group[Math.min(index,group.length-1)]);
+}
+for(let k of ['vol','state','char','q','human','quality'])el(k).oninput=()=>filter();
+function reset(){el('collection').value='';initVolumes();for(let k of ['vol','state','char','q','human','quality'])el(k).value='';filter(location.hash.slice(1))}
+put('reviewOnly','只看自动待核 '+rows.filter(x=>x.state==='待核').length+' 处');
+el('reviewOnly').onclick=()=>{reset();el('state').value='待核';filter()};
+el('reset').onclick=reset;window.onhashchange=reset;
+el('pending').onclick=()=>{
+ const i=group.indexOf(current);
+ for(let n=1;n<group.length;n++){
+  const candidate=group[(i+n)%group.length];
+  if(get(candidate).action==='pending'){show(candidate);return}
+ }
+ put('feedback','当前筛选范围没有其他未核字位。')
+};
+el('prev').onclick=()=>show(group[group.indexOf(current)-1]);el('next').onclick=()=>show(group[group.indexOf(current)+1]);
+document.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName)||!current)return;if(e.key==='ArrowLeft')el('prev').click();if(e.key==='ArrowRight')el('next').click()};
+let resume;try{resume=localStorage.getItem(prefix+'resume')}catch{}
+filter(location.hash.slice(1)||resume||'QJ-001-001');
+</script></html>

@@ -47,9 +47,11 @@ def corpus():
     return files
 
 
-def language_counts():
-    files=corpus()
-    cache=ROOT/"运行缓存/外卷字频.pkl.gz"
+def language_counts(*,exclude=()):
+    files=[p for p in corpus() if p.name not in exclude]
+    if exclude and len(files)!=len(corpus())-len(set(exclude)):
+        raise ValueError("有待测卷未能从外卷语料剔除")
+    cache=ROOT/("运行缓存/跨卷/留出字频.pkl.gz" if exclude else "运行缓存/外卷字频.pkl.gz")
     stamp=[(f.name,f.stat().st_size,f.stat().st_mtime_ns) for f in files]
     if cache.exists():
         with gzip.open(cache,"rb") as f:

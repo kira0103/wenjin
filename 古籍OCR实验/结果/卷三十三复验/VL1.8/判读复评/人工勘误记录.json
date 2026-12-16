@@ -1,0 +1,89 @@
+{
+ "original_sha256": "c69ea50ed7781604614478c4af9bad0591894f3c1f140e2409dc71d20cd6acd1",
+ "pack": "f5791e218799495b4702ac69ccd32af32305c1b2093ed7263ff91dd9665bff29",
+ "previous": [],
+ "new": [
+  {
+   "id": "D003",
+   "start": 63,
+   "end": 64,
+   "old": "母",
+   "new": "毋",
+   "mode": "auto"
+  },
+  {
+   "id": "D005",
+   "start": 163,
+   "end": 164,
+   "old": "臯",
+   "new": "皐",
+   "mode": "auto"
+  },
+  {
+   "id": "D021",
+   "start": 363,
+   "end": 364,
+   "old": "客",
+   "new": "",
+   "mode": "auto"
+  },
+  {
+   "id": "D023",
+   "start": 416,
+   "end": 419,
+   "old": "已史記",
+   "new": "巳",
+   "mode": "auto"
+  },
+  {
+   "id": "D129",
+   "start": 2306,
+   "end": 2308,
+   "old": "已者",
+   "new": "已",
+   "mode": "auto"
+  }
+ ],
+ "decisions": {
+  "D003": {
+   "mode": "auto"
+  },
+  "D004": {
+   "mode": "keep"
+  },
+  "D005": {
+   "mode": "auto"
+  },
+  "D008": {
+   "mode": "keep"
+  },
+  "D009": {
+   "mode": "keep"
+  },
+  "D010": {
+   "mode": "keep"
+  },
+  "D012": {
+   "mode": "keep"
+  },
+  "D013": {
+   "mode": "keep"
+  },
+  "D021": {
+   "mode": "auto"
+  },
+  "D023": {
+   "mode": "auto"
+  },
+  "D043": {
+   "mode": "keep"
+  },
+  "D044": {
+   "mode": "keep"
+  },
+  "D129": {
+   "mode": "auto"
+  }
+ },
+ "reference_sha256": "287481942633127b3714fe228a0d9f6cf18815952f40ea17d84965bb2ea73984"
+}

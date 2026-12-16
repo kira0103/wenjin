@@ -1,0 +1,30 @@
+{
+ "unit": "024786533af22bdde24bed6f",
+ "title": "别集第六十八卷",
+ "revision": 7,
+ "saved": "2026-12-12 23:57:31",
+ "raw_sha256": "63bc7233d29aa256748f2a7e6d6f7f5e9f4236a4e83d1efbe7340385e19a363b",
+ "ocr_sha256": "b8ca5f94cdb673ccc5ec496646187ab7b18448d12e8d882a410792b8455018ea",
+ "score": {
+  "N": 3546,
+  "threshold": 35,
+  "placeholder_chars": 0,
+  "edits": 390,
+  "types": 230,
+  "type_percent": 6.486181613085166,
+  "cer_percent": 10.998307952622673,
+  "operations": {
+   "D": 70,
+   "S": 305,
+   "I": 15
+  },
+  "categories": {
+   "漏字": 70,
+   "异读待核": 299,
+   "多字": 15,
+   "字形待核": 6
+  },
+  "exclusions": {}
+ },
+ "pack": "4387ef5afc33eac403838fa32984958e5e33483360c982c6571325b499f0f75c"
+}

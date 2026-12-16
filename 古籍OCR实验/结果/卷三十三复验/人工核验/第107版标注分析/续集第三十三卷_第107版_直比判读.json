@@ -1,0 +1,1101 @@
+{
+  "kind": "direct-v1",
+  "pack": "d0384b5ada54ab2543688693fbaad952d88a4b2dcf6fe9cadf55805774cc0add",
+  "revision": 107,
+  "unit": "4b850137c0efe2e844d244f2",
+  "decisions": {
+    "A001": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A002": {
+      "mode": "keep",
+      "from": 20
+    },
+    "A003": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A004": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A005": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A006": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A007": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A008": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A009": {
+      "mode": "keep",
+      "from": 20
+    },
+    "A010": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A011": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A012": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A013": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A014": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A015": {
+      "mode": "defer"
+    },
+    "A016": {
+      "mode": "defer"
+    },
+    "A017": {
+      "mode": "defer"
+    },
+    "A018": {
+      "mode": "defer"
+    },
+    "A019": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A020": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A021": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A022": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A023": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A024": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A025": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A026": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A027": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A028": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A029": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A030": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A031": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A032": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A033": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A034": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A035": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A036": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A038": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A041": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A042": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A043": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A044": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A045": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A046": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A047": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A048": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A049": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A052": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A053": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A057": {
+      "mode": "defer",
+      "from": 81
+    },
+    "A058": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A059": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A060": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A061": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A062": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A063": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A064": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A065": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A066": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A067": {
+      "mode": "keep",
+      "from": 81
+    },
+    "A068": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A069": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A070": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A071": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A072": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A073": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A074": {
+      "mode": "keep",
+      "from": 36
+    },
+    "A037": {
+      "mode": "keep"
+    },
+    "A039": {
+      "mode": "keep"
+    },
+    "A040": {
+      "mode": "keep"
+    },
+    "A050": {
+      "mode": "keep"
+    },
+    "A051": {
+      "mode": "keep"
+    },
+    "A054": {
+      "mode": "keep"
+    },
+    "A055": {
+      "mode": "keep"
+    },
+    "A056": {
+      "mode": "defer"
+    }
+  },
+  "damage": {
+    "A006": "clear",
+    "A016": "suspect",
+    "A017": "suspect",
+    "A018": "suspect",
+    "A019": "suspect",
+    "A020": "suspect",
+    "A021": "suspect",
+    "A025": "suspect",
+    "A026": "suspect",
+    "A028": "suspect",
+    "A058": "suspect",
+    "A060": "suspect",
+    "A061": "suspect",
+    "A064": "suspect",
+    "A007": "clear",
+    "A008": "clear",
+    "A014": "clear",
+    "A015": "suspect",
+    "A023": "unreadable",
+    "A024": "unreadable",
+    "A027": "suspect",
+    "A056": "suspect",
+    "A057": "suspect"
+  },
+  "confirmedErrors": [
+    {
+      "id": "A001",
+      "entry": "性理發揮",
+      "page": 1,
+      "column": 4,
+      "ref": "晝",
+      "ocr": "書",
+      "out_pos": 91,
+      "left": "遲吾行孟子去齊三宿而後出",
+      "right": "則亦曰於予心猶以為速亦揆",
+      "full": "原图/p01-c04.png",
+      "from": 81
+    },
+    {
+      "id": "A002",
+      "entry": "皐緩",
+      "page": 1,
+      "column": 7,
+      "ref": "注",
+      "ocr": "緩",
+      "out_pos": 170,
+      "left": "皐緩魯人之皐",
+      "right": "皐緩也言魯人皐緩數年不知",
+      "full": "原图/p01-c07.png",
+      "from": 20
+    },
+    {
+      "id": "A003",
+      "entry": "皐緩",
+      "page": 1,
+      "column": 7,
+      "ref": "皐",
+      "ocr": "臯",
+      "out_pos": 171,
+      "left": "皐緩魯人之皐注",
+      "right": "緩也言魯人皐緩數年不知荅",
+      "full": "原图/p01-c07.png",
+      "from": 81
+    },
+    {
+      "id": "A004",
+      "entry": "皐緩",
+      "page": 1,
+      "column": 7,
+      "ref": "皐",
+      "ocr": "臯",
+      "out_pos": 177,
+      "left": "緩魯人之皐注皐緩也言魯人",
+      "right": "緩數年不知荅齊稽首左",
+      "full": "原图/p01-c07.png",
+      "from": 81
+    },
+    {
+      "id": "A005",
+      "entry": "皐緩",
+      "page": 1,
+      "column": 7,
+      "ref": "荅",
+      "ocr": "吞",
+      "out_pos": 183,
+      "left": "皐緩也言魯人皐緩數年不知",
+      "right": "齊稽首左",
+      "full": "原图/p01-c07.png",
+      "from": 81
+    },
+    {
+      "id": "A006",
+      "entry": "需疑",
+      "page": 1,
+      "column": 8,
+      "ref": "事",
+      "ocr": "",
+      "out_pos": 205,
+      "left": "劒曰需事之賊也注需疑則害",
+      "right": "",
+      "full": "原图/p01-c08.png",
+      "from": 36
+    },
+    {
+      "id": "A007",
+      "entry": "佩弦",
+      "page": 1,
+      "column": 8,
+      "ref": "弦",
+      "ocr": "絃",
+      "out_pos": 206,
+      "left": "佩",
+      "right": "董安于性寛緩佩弦以自警",
+      "full": "原图/p01-c08.png",
+      "from": 36
+    },
+    {
+      "id": "A008",
+      "entry": "拾瀋",
+      "page": 1,
+      "column": 9,
+      "ref": "注",
+      "ocr": "",
+      "out_pos": 241,
+      "left": "拾瀋無備而官辦者猶拾瀋也",
+      "right": "瀋汁也言不備而責辦不可得",
+      "full": "原图/p01-c09.png",
+      "from": 36
+    },
+    {
+      "id": "A009",
+      "entry": "拾瀋",
+      "page": 1,
+      "column": 9,
+      "ref": "瀋",
+      "ocr": "沈",
+      "out_pos": 241,
+      "left": "瀋無備而官辦者猶拾瀋也注",
+      "right": "汁也言不備而責辦不可得左",
+      "full": "原图/p01-c09.png",
+      "from": 20
+    },
+    {
+      "id": "A010",
+      "entry": "宿諾",
+      "page": 1,
+      "column": 10,
+      "ref": "",
+      "ocr": "子",
+      "out_pos": 272,
+      "left": "宿諾子路",
+      "right": "無宿諾",
+      "full": "原图/p01-c10.png",
+      "from": 36
+    },
+    {
+      "id": "A011",
+      "entry": "後覺",
+      "page": 1,
+      "column": 10,
+      "ref": "斍",
+      "ocr": "覺",
+      "out_pos": 279,
+      "left": "後覺以先知",
+      "right": "後知以先覺斍後覺孟",
+      "full": "原图/p01-c10.png",
+      "from": 81
+    },
+    {
+      "id": "A012",
+      "entry": "後覺",
+      "page": 1,
+      "column": 10,
+      "ref": "斍",
+      "ocr": "覺",
+      "out_pos": 285,
+      "left": "後覺以先知斍後知以先覺",
+      "right": "後覺孟",
+      "full": "原图/p01-c10.png",
+      "from": 81
+    },
+    {
+      "id": "A013",
+      "entry": "見事遲",
+      "page": 1,
+      "column": 13,
+      "ref": "已",
+      "ocr": "巳",
+      "out_pos": 407,
+      "left": "餘里果使騎還索車中無客乃",
+      "right": "",
+      "full": "原图/p01-c13.png",
+      "from": 81
+    },
+    {
+      "id": "A014",
+      "entry": "焦頭爛額",
+      "page": 1,
+      "column": 14,
+      "ref": "無",
+      "ocr": "死",
+      "out_pos": 448,
+      "left": "言霍氏泰盛陛下宜以時抑制",
+      "right": "使至亡其後霍氏誅滅而告者",
+      "full": "原图/p01-c14.png",
+      "from": 81
+    },
+    {
+      "id": "A021",
+      "entry": "黄絹幼婦",
+      "page": 2,
+      "column": 3,
+      "ref": "後",
+      "ocr": "",
+      "out_pos": 586,
+      "left": "黄絹幼婦",
+      "right": "漢楊脩至江南讀曹娥碑碑背",
+      "full": "原图/p02-c03.png",
+      "from": 81
+    },
+    {
+      "id": "A022",
+      "entry": "黄絹幼婦",
+      "page": 2,
+      "column": 3,
+      "ref": "漢",
+      "ocr": "文",
+      "out_pos": 586,
+      "left": "黄絹幼婦後",
+      "right": "楊脩至江南讀曹娥碑碑背上",
+      "full": "原图/p02-c03.png",
+      "from": 81
+    },
+    {
+      "id": "A029",
+      "entry": "黄絹幼婦",
+      "page": 2,
+      "column": 5,
+      "ref": "韲",
+      "ocr": "蠡",
+      "out_pos": 661,
+      "left": "幼婦少女妙字外孫女子好字",
+      "right": "臼受辛辭字操曰一如朕意俗",
+      "full": "原图/p02-c05.png",
+      "from": 81
+    },
+    {
+      "id": "A030",
+      "entry": "黄絹幼婦",
+      "page": 2,
+      "column": 5,
+      "ref": "臼",
+      "ocr": "曰",
+      "out_pos": 662,
+      "left": "婦少女妙字外孫女子好字韲",
+      "right": "受辛辭字操曰一如朕意俗云",
+      "full": "原图/p02-c05.png",
+      "from": 81
+    },
+    {
+      "id": "A031",
+      "entry": "李驤字說",
+      "page": 2,
+      "column": 7,
+      "ref": "毋",
+      "ocr": "母",
+      "out_pos": 745,
+      "left": "之進可達聖賢中道而止不如",
+      "right": "進李氏外兄之子曰楊孫謂其",
+      "full": "原图/p02-c07.png",
+      "from": 81
+    },
+    {
+      "id": "A032",
+      "entry": "李驤字說",
+      "page": 2,
+      "column": 8,
+      "ref": "山",
+      "ocr": "之",
+      "out_pos": 788,
+      "left": "蓋嘗觀之視鞭影而奔者驊騮",
+      "right": "子也策而進者次也儻戀豆遲",
+      "full": "原图/p02-c08.png",
+      "from": 81
+    },
+    {
+      "id": "A033",
+      "entry": "李驤字說",
+      "page": 2,
+      "column": 8,
+      "ref": "黙",
+      "ocr": "異",
+      "out_pos": 819,
+      "left": "有良樂末如之何矣驤其勉之",
+      "right": "齋文清游公文集",
+      "full": "原图/p02-c08.png",
+      "from": 81
+    },
+    {
+      "id": "A034",
+      "entry": "迃回",
+      "page": 2,
+      "column": 10,
+      "ref": "",
+      "ocr": "一",
+      "out_pos": 833,
+      "left": "迃回臨事",
+      "right": "迃回種種遲后山",
+      "full": "原图/p02-c10.png",
+      "from": 36
+    },
+    {
+      "id": "A035",
+      "entry": "迃回",
+      "page": 2,
+      "column": 10,
+      "ref": "",
+      "ocr": "卷",
+      "out_pos": 834,
+      "left": "迃回臨事",
+      "right": "迃回種種遲后山",
+      "full": "原图/p02-c10.png",
+      "from": 81
+    },
+    {
+      "id": "A036",
+      "entry": "迃回",
+      "page": 2,
+      "column": 10,
+      "ref": "",
+      "ocr": "十",
+      "out_pos": 835,
+      "left": "迃回臨事",
+      "right": "迃回種種遲后山",
+      "full": "原图/p02-c10.png",
+      "from": 81
+    },
+    {
+      "id": "A037",
+      "entry": "性理發揮",
+      "page": 2,
+      "column": 12,
+      "ref": "决",
+      "ocr": "決",
+      "out_pos": 861,
+      "left": "疑生於不明古之君子事事取",
+      "right": "於理當於理者行之不合於理",
+      "full": "原图/p02-c12.png",
+      "from": 107
+    },
+    {
+      "id": "A038",
+      "entry": "敗謀",
+      "page": 3,
+      "column": 1,
+      "ref": "蓄",
+      "ocr": "蓋",
+      "out_pos": 982,
+      "left": "敗謀",
+      "right": "疑敗謀書",
+      "full": "原图/p03-c01.png",
+      "from": 36
+    },
+    {
+      "id": "A039",
+      "entry": "卜决",
+      "page": 3,
+      "column": 2,
+      "ref": "决",
+      "ocr": "決",
+      "out_pos": 1045,
+      "left": "卜",
+      "right": "卜以决疑不疑何卜左",
+      "full": "原图/p03-c02.png",
+      "from": 107
+    },
+    {
+      "id": "A040",
+      "entry": "卜决",
+      "page": 3,
+      "column": 2,
+      "ref": "决",
+      "ocr": "決",
+      "out_pos": 1046,
+      "left": "卜决卜以",
+      "right": "疑不疑何卜左",
+      "full": "原图/p03-c02.png",
+      "from": 107
+    },
+    {
+      "id": "A041",
+      "entry": "豕負塗",
+      "page": 3,
+      "column": 4,
+      "ref": "脱",
+      "ocr": "脫",
+      "out_pos": 1088,
+      "left": "豕負塗載鬼一車先張之弧後",
+      "right": "之弧匪寇婚媾往遇雨則吉象",
+      "full": "原图/p03-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A042",
+      "entry": "意竊鈇",
+      "page": 3,
+      "column": 5,
+      "ref": "鈇",
+      "ocr": "缺",
+      "out_pos": 1143,
+      "left": "竊鈇也動作態度無為而不竊",
+      "right": "也伐而得其鈇他日復見其鄰",
+      "full": "原图/p03-c05.png",
+      "from": 81
+    },
+    {
+      "id": "A043",
+      "entry": "意盃蛇",
+      "page": 3,
+      "column": 6,
+      "ref": "久",
+      "ocr": "乆",
+      "out_pos": 1176,
+      "left": "意盃蛇嘗有親客",
+      "right": "闊不復來廣問其故荅曰前在",
+      "full": "原图/p03-c06.png",
+      "from": 81
+    },
+    {
+      "id": "A044",
+      "entry": "意盃蛇",
+      "page": 3,
+      "column": 6,
+      "ref": "𫎇",
+      "ocr": "蒙",
+      "out_pos": 1190,
+      "left": "不復來廣問其故荅曰前在坐",
+      "right": "賜酒方欲飲見盃中有蛇意甚",
+      "full": "原图/p03-c06.png",
+      "from": 36
+    },
+    {
+      "id": "A045",
+      "entry": "意盃蛇",
+      "page": 3,
+      "column": 7,
+      "ref": "廰",
+      "ocr": "聽",
+      "out_pos": 1213,
+      "left": "意甚惡之旣飲而疾于時河南",
+      "right": "事壁上有角弓畫作蛇廣意盃",
+      "full": "原图/p03-c07.png",
+      "from": 36
+    },
+    {
+      "id": "A046",
+      "entry": "意盃蛇",
+      "page": 3,
+      "column": 7,
+      "ref": "荅",
+      "ocr": "答",
+      "out_pos": 1246,
+      "left": "於前處謂曰酒中復有所見否",
+      "right": "曰所見如初廣乃告之以所以",
+      "full": "原图/p03-c07.png",
+      "from": 81
+    },
+    {
+      "id": "A047",
+      "entry": "三言市虎",
+      "page": 3,
+      "column": 8,
+      "ref": "龐",
+      "ocr": "龎",
+      "out_pos": 1276,
+      "left": "三言市虎",
+      "right": "共與太子質於邯鄲謂魏王曰",
+      "full": "原图/p03-c08.png",
+      "from": 81
+    },
+    {
+      "id": "A048",
+      "entry": "三言市虎",
+      "page": 3,
+      "column": 9,
+      "ref": "龐",
+      "ocr": "龎",
+      "out_pos": 1319,
+      "left": "不三人言王信乎曰寡人信之",
+      "right": "共曰夫市無虎明矣而三人言",
+      "full": "原图/p03-c09.png",
+      "from": 36
+    },
+    {
+      "id": "A049",
+      "entry": "三告投杼",
+      "page": 3,
+      "column": 9,
+      "ref": "三",
+      "ocr": "",
+      "out_pos": 1341,
+      "left": "",
+      "right": "告投杼秦王使甘茂約魏以伐",
+      "full": "原图/p03-c09.png",
+      "from": 36
+    },
+    {
+      "id": "A050",
+      "entry": "三告投杼",
+      "page": 3,
+      "column": 11,
+      "ref": "曽",
+      "ocr": "曾",
+      "out_pos": 1382,
+      "left": "數險行千里攻之難魯人有與",
+      "right": "參同姓名者殺人人告其母其",
+      "full": "原图/p03-c11.png",
+      "from": 107
+    },
+    {
+      "id": "A051",
+      "entry": "三告投杼",
+      "page": 3,
+      "column": 11,
+      "ref": "曽",
+      "ocr": "曾",
+      "out_pos": 1420,
+      "left": "杼下機踰墻而走臣之賢不若",
+      "right": "參王之信臣又不如其母疑臣",
+      "full": "原图/p03-c11.png",
+      "from": 107
+    },
+    {
+      "id": "A052",
+      "entry": "三告投杼",
+      "page": 3,
+      "column": 12,
+      "ref": "三",
+      "ocr": "二",
+      "out_pos": 1436,
+      "left": "信臣又不如其母疑臣者非特",
+      "right": "人臣恐大王之投杼也通監周",
+      "full": "原图/p03-c12.png",
+      "from": 81
+    },
+    {
+      "id": "A053",
+      "entry": "毛遂按劒",
+      "page": 3,
+      "column": 12,
+      "ref": "劒",
+      "ocr": "劍",
+      "out_pos": 1454,
+      "left": "毛遂按",
+      "right": "平原君至楚與楚王言合從之",
+      "full": "原图/p03-c12.png",
+      "from": 36
+    },
+    {
+      "id": "A054",
+      "entry": "毛遂按劒",
+      "page": 3,
+      "column": 13,
+      "ref": "决",
+      "ocr": "決",
+      "out_pos": 1496,
+      "left": "謂平原君曰從之利害兩言而",
+      "right": "耳今日中不决何也云云楚王",
+      "full": "原图/p03-c13.png",
+      "from": 107
+    },
+    {
+      "id": "A055",
+      "entry": "毛遂按劒",
+      "page": 3,
+      "column": 13,
+      "ref": "决",
+      "ocr": "決",
+      "out_pos": 1502,
+      "left": "之利害兩言而决耳今日中不",
+      "right": "何也云云楚王曰唯唯同上",
+      "full": "原图/p03-c13.png",
+      "from": 107
+    },
+    {
+      "id": "A058",
+      "entry": "毛遂按劒",
+      "page": 3,
+      "column": 13,
+      "ref": "上",
+      "ocr": "",
+      "out_pos": 1512,
+      "left": "不决何也云云楚王曰唯唯同",
+      "right": "",
+      "full": "原图/p03-c13.png",
+      "from": 36
+    },
+    {
+      "id": "A059",
+      "entry": "孟賁狐疑",
+      "page": 3,
+      "column": 14,
+      "ref": "説",
+      "ocr": "說",
+      "out_pos": 1519,
+      "left": "孟賁狐疑漢蒯通",
+      "right": "韓信曰隨厮養之役者失萬乗",
+      "full": "原图/p03-c14.png",
+      "from": 81
+    },
+    {
+      "id": "A060",
+      "entry": "楊敞猶與",
+      "page": 4,
+      "column": 4,
+      "ref": "楊",
+      "ocr": "",
+      "out_pos": 1695,
+      "left": "侯不疾應猶與無决先事誅矣",
+      "right": "敞傳猶獸名善疑與與豫同",
+      "full": "原图/p04-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A061",
+      "entry": "楊敞猶與",
+      "page": 4,
+      "column": 4,
+      "ref": "敞",
+      "ocr": "",
+      "out_pos": 1695,
+      "left": "不疾應猶與無决先事誅矣楊",
+      "right": "傳猶獸名善疑與與豫同",
+      "full": "原图/p04-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A062",
+      "entry": "楊敞猶與",
+      "page": 4,
+      "column": 4,
+      "ref": "疑",
+      "ocr": "",
+      "out_pos": 1700,
+      "left": "决先事誅矣楊敞傳猶獸名善",
+      "right": "與與豫同",
+      "full": "原图/p04-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A063",
+      "entry": "楊敞猶與",
+      "page": 4,
+      "column": 4,
+      "ref": "與",
+      "ocr": "類",
+      "out_pos": 1700,
+      "left": "先事誅矣楊敞傳猶獸名善疑",
+      "right": "與豫同",
+      "full": "原图/p04-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A064",
+      "entry": "腰疑有寳",
+      "page": 4,
+      "column": 9,
+      "ref": "傳",
+      "ocr": "",
+      "out_pos": 1912,
+      "left": "心恐乃解衣臝而佐刺舡陳平",
+      "right": "",
+      "full": "原图/p04-c09.png",
+      "from": 36
+    },
+    {
+      "id": "A065",
+      "entry": "意疑竊金",
+      "page": 4,
+      "column": 9,
+      "ref": "斍",
+      "ocr": "竟",
+      "out_pos": 1940,
+      "left": "誤持其同舍郎金已而同舍郎",
+      "right": "亡意不疑不疑謝有之買金償",
+      "full": "原图/p04-c09.png",
+      "from": 81
+    },
+    {
+      "id": "A066",
+      "entry": "韓退之師説",
+      "page": 4,
+      "column": 12,
+      "ref": "説",
+      "ocr": "說",
+      "out_pos": 2018,
+      "left": "韓退之師",
+      "right": "古之學者必有師師者所以傳",
+      "full": "原图/p04-c12.png",
+      "from": 81
+    },
+    {
+      "id": "A067",
+      "entry": "韓退之師説",
+      "page": 5,
+      "column": 1,
+      "ref": "耻",
+      "ocr": "恥",
+      "out_pos": 2176,
+      "left": "之衆人其去聖人也亦逺矣而",
+      "right": "學於師是故聖益聖愚益愚其",
+      "full": "原图/p05-c01.png",
+      "from": 81
+    },
+    {
+      "id": "A068",
+      "entry": "周茂叔通書",
+      "page": 5,
+      "column": 4,
+      "ref": "",
+      "ocr": "明",
+      "out_pos": 2298,
+      "left": "人者明不至則疑生謂能疑為",
+      "right": "明何啻千里公明篇",
+      "full": "原图/p05-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A069",
+      "entry": "周茂叔通書",
+      "page": 5,
+      "column": 4,
+      "ref": "",
+      "ocr": "當",
+      "out_pos": 2299,
+      "left": "人者明不至則疑生謂能疑為",
+      "right": "明何啻千里公明篇",
+      "full": "原图/p05-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A070",
+      "entry": "周茂叔通書",
+      "page": 5,
+      "column": 4,
+      "ref": "",
+      "ocr": "千",
+      "out_pos": 2300,
+      "left": "人者明不至則疑生謂能疑為",
+      "right": "明何啻千里公明篇",
+      "full": "原图/p05-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A071",
+      "entry": "周茂叔通書",
+      "page": 5,
+      "column": 4,
+      "ref": "",
+      "ocr": "里",
+      "out_pos": 2301,
+      "left": "人者明不至則疑生謂能疑為",
+      "right": "明何啻千里公明篇",
+      "full": "原图/p05-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A072",
+      "entry": "周茂叔通書",
+      "page": 5,
+      "column": 4,
+      "ref": "",
+      "ocr": "公",
+      "out_pos": 2302,
+      "left": "人者明不至則疑生謂能疑為",
+      "right": "明何啻千里公明篇",
+      "full": "原图/p05-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A073",
+      "entry": "周茂叔通書",
+      "page": 5,
+      "column": 4,
+      "ref": "",
+      "ocr": "篇",
+      "out_pos": 2303,
+      "left": "人者明不至則疑生謂能疑為",
+      "right": "明何啻千里公明篇",
+      "full": "原图/p05-c04.png",
+      "from": 36
+    },
+    {
+      "id": "A074",
+      "entry": "掇蜂",
+      "page": 5,
+      "column": 5,
+      "ref": "顔",
+      "ocr": "頗",
+      "out_pos": 2323,
+      "left": "掇蜂掇蜂滅天性拾塵貳孔",
+      "right": "陸機",
+      "full": "原图/p05-c05.png",
+      "from": 36
+    }
+  ],
+  "archivedErrors": [],
+  "archivedDeferred": []
+}

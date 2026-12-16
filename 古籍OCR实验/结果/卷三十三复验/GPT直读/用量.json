@@ -1,0 +1,25 @@
+{
+  "read": {
+    "input_tokens": 456595,
+    "cached_input_tokens": 435317,
+    "output_tokens": 3166,
+    "total_tokens": 459761,
+    "uncached": 21278
+  },
+  "turn": {
+    "input_tokens": 1871172,
+    "cached_input_tokens": 1832179,
+    "output_tokens": 9163,
+    "total_tokens": 1880335,
+    "uncached": 38993
+  },
+  "start": 4.0,
+  "end": 4.0,
+  "notes": "read 对应五次整页图像输入和转录，含各次上下文及工具调用。turn 包括本轮准备、评分和报告编写，截至记录点，不含后续验证和答复。",
+  "events": [
+    10168,
+    10201,
+    10237,
+    10318
+  ]
+}

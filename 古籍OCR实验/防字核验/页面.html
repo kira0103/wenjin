@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三卷「防」字影印核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#233e41;font:15px/1.6 'Microsoft YaHei',sans-serif}main{width:min(1180px,96%);margin:0 auto}header,nav,.pair,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin:15px 0}h1,h2,p{margin:0}h1{font:700 25px SimSun,serif}select,input,button{font:inherit;padding:6px 10px;border:1px solid #c6cfca;border-radius:4px;background:white;color:inherit}button,select{cursor:pointer}button:hover,.on{background:#dcebe8}nav{margin:14px 0}nav input{flex:1;min-width:140px}section{display:grid;grid-template-columns:260px 1fr 320px;gap:18px}aside,article,figure{margin:0;background:#fffefa;border:1px solid #deddd5;border-radius:6px;overflow:hidden}aside{height:calc(100vh - 152px);min-height:452px;overflow:auto}aside button{width:100%;border:none;border-radius:0;background:transparent;border-bottom:1px solid #e9e8e3;text-align:left;padding:10px 14px}aside small{float:right}aside b{font-size:18px}article{padding:22px}article h2{font-size:19px}small,label{color:#617578;font-size:14px}hr{border:0;border-top:1px solid #e4e5e0;margin:20px 0}.serif{font:23px/1.8 SimSun,'Noto Serif CJK TC',serif;overflow-wrap:anywhere}.pair{gap:18px}.pair strong{font:38px SimSun,serif}.row{justify-content:space-between}.tag,mark{background:#ffe6c6;color:#863914;padding:2px 6px}.tag[data-s="建议改"]{background:#dff1ec;color:#126157}.tag[data-s="保留"]{background:#e2edf6;color:#224c70}figure{text-align:center;background:#e8e5dc}figcaption{padding:10px 4px;background:#fffefa}#view{height:calc(100vh - 255px);min-height:355px;overflow:auto}#strip{position:relative;margin:auto;max-width:90%}img{display:block;width:100%}#spot{position:absolute;outline:2px solid #c5521c;outline-offset:3px;pointer-events:none}#note{margin-top:16px}#ctx{margin-top:8px}.minor{font-size:13px;color:#677979}footer{padding:6px 0}button:disabled{opacity:.42}#ref{margin:10px 0}a{color:#17635e} @media(max-width:970px){section{grid-template-columns:1fr 290px}aside{grid-column:1/3;height:110px;min-height:0}article{padding:14px}}@media(max-width:640px){section{display:flex;flex-direction:column}#view{height:480px}nav{gap:4px}header small{font-size:12px}hr{margin:12px 0}}
+
+#bar,.actions,.customRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#bar{padding:9px 12px;background:#e2ede8;border-radius:6px;font-size:14px}
+#saveState{margin-left:auto;font-size:13px}.warning,#feedback{color:#a34016}
+#export,button[aria-pressed=true]{background:#17665c;color:white;border-color:#17665c}
+#manual{margin:14px 0 9px;padding:12px;background:#edf2ee;border:1px solid #d5e1dc;border-radius:6px}
+#manual .row{margin-bottom:8px}#judgment{color:#146258}#undo{border:none;background:transparent;color:#496360;text-decoration:underline;padding:0}
+#other{width:108px}#memo{width:100%;margin-top:8px;font-size:14px}
+#feedback,#notice{font-size:13px}#notice:not(:empty){padding-top:5px}
+.customRow{margin-top:8px}#manual button{font-size:14px}
+aside button span{display:block;color:#11665c;font-size:13px}
+#info{padding:15px 18px}hr{margin:10px 0}#ctx,#word{font-size:21px;line-height:1.5}
+#note,#ref{margin:6px 0}nav,header{margin:9px 0}
+@media(min-width:971px){aside{height:calc(100vh - 188px)}#view{height:calc(100vh - 290px)}figure{position:sticky;top:6px;align-self:start}}
+@media(max-width:640px){section{display:grid;grid-template-columns:1fr}aside{grid-column:1}figure{grid-row:2}#view{height:265px;min-height:180px}}
+</style>
+<main><header><h1>三卷「防」字影印核对</h1><small>《古今合璧事類備要》　·　初判 113 处建议改，9 处保留，7 处待核</small></header>
+<div id="bar"><b id="progress"></b><span id="saveState" role="status"></span><button id="import">导入记录</button><input hidden id="file" type="file" accept=".json"><button id="export">导出全部记录</button></div><div id="notice" role="status"></div>
+<nav><select id="human" aria-label="人工核验"><option value="">全部人工核验</option><option value="pending">未核验</option><option value="yes">同意修改（含指定）</option><option value="custom">指定改字</option><option value="keep">保留防</option><option value="unsure">暂存疑</option></select><select id="vol" aria-label="卷"><option value="">全部卷</option></select><select id="state" aria-label="初判"><option value="">全部初判</option><option>待核</option><option>保留</option><option>建议改</option></select><select id="char" aria-label="拟字"><option value="">全部拟字</option></select><input id="q" placeholder="查编号、词句或原文" aria-label="搜索"><button id="reset">重置</button><span id="count"></span></nav>
+<section><aside id="list"></aside><article id="info"><div class="row"><h2 id="title"></h2><span class="tag" id="tag"></span></div><p class="minor" id="pos"></p><hr><label>点校稿原文</label><div class="serif" id="ctx"></div><hr>
+<div class="pair"><label>拟字</label><strong id="candidate"></strong><small id="uni"></small><span id="ocr"></span></div>
+<p id="word" class="serif"></p><div id="manual">
+<div class="row"><b>人工核验　<span id="judgment"></span></b><button id="undo">撤销判读</button></div>
+<div class="actions"><button id="approve"></button><button id="keep">保留防</button><button id="unsure">暂存疑</button></div>
+<div class="customRow"><input id="other" maxlength="20" placeholder="另填一字" aria-label="指定改字"><button id="custom">确认改字</button><span id="feedback" role="status"></span></div>
+<input id="memo" aria-label="核验备注" maxlength="2000" placeholder="核验备注（选填，自动保存）">
+</div><label id="kind"></label><p id="why"></p><p id="ref"></p><p class="minor" id="note">橙框提示大致范围。仅「同意改为」和「确认改字」列入回写清单。此页不会直接改动点校稿。</p><hr><div class="row"><button id="prev">← 上一处</button><span id="serial"></span><button id="next">下一处 →</button></div></article>
+<figure id="fig"><figcaption><b id="pg"></b><br><button id="minus">缩小</button> <button id="loc">回到字位</button> <button id="plus">放大</button></figcaption><div id="view"><div id="strip"><img id="pic" alt="本栏影印原图"><div id="spot"></div></div></div></figure></section>
+<footer class="minor">核验结束请导出 JSON。左右方向键可切换，页码为分卷 PDF 页序，栏从右起。影印已内嵌，可离线使用。</footer></main>
+<script>
+const {rows,src,imgs,refs,batch}=DATA;
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+let current,group=[],width=212;
+for(const [k,v] of Object.entries(src))el('vol').add(new Option(v.title,k));
+for(const c of new Set(rows.map(x=>x.c)))el('char').add(new Option(c,c));
+const prefix=batch+':', records=new Map(), dirty=new Set(), broken=new Set();
+const empty=()=>({action:'pending',value:'',draft:'',note:'',time:''});
+const get=x=>records.get(x.key)||empty();
+const validChar=v=>typeof v==='string'&&/^\p{Unified_Ideograph}$/u.test(v)&&v!=='防';
+function valid(x,r){
+ if(!r||typeof r.note!=='string'||typeof r.draft!=='string'||typeof r.time!=='string'||r.note.length>2000||r.draft.length>20)return false;
+ if(!r.time&&(r.action!=='pending'||r.note||r.draft))return false;
+ if(r.action==='approve')return r.value===x.c&&x.c!=='防'&&!r.draft;
+ if(r.action==='custom')return validChar(r.value)&&r.value===r.draft;
+ if(r.action==='keep')return r.value==='防'&&!r.draft;
+ return ['pending','unsure'].includes(r.action)&&r.value==='';
+}
+function status(x){
+ const r=get(x);
+ return ({approve:'同意改为 '+r.value,custom:'指定改为 '+r.value,keep:'保留防',unsure:'暂存疑',pending:r.draft?'草稿未确认':'未核验'})[r.action];
+}
+function readLocal(x){
+ try{
+  const s=localStorage.getItem(prefix+x.key);
+  if(!s)return;
+  const r=JSON.parse(s);
+  if(!valid(x,r))throw Error();
+  records.set(x.key,r);
+ }catch{broken.add(x.key)}
+}
+rows.forEach(readLocal);
+function summary(){
+ const count=a=>rows.filter(x=>get(x).action===a).length;
+ const changes=count('approve')+count('custom'),remaining=count('pending');
+ put('progress','已核验 '+(rows.length-remaining)+' / '+rows.length+'　同意改 '+changes+'　保留 '+count('keep')+'　存疑 '+count('unsure')+'　未核 '+remaining);
+ const warn=dirty.size||broken.size;
+ el('saveState').classList.toggle('warning',!!warn);
+ put('saveState',warn?'有记录无法读取或保存，请立即导出备份':'自动保存到本浏览器 · 换电脑前请导出');
+}
+function persist(x,r){
+ records.set(x.key,r);
+ try{
+  localStorage.setItem(prefix+x.key,JSON.stringify(r));
+  dirty.delete(x.key);broken.delete(x.key);
+ }catch{dirty.add(x.key)}
+}
+function reviewPanel(x,init){
+ const r=get(x);
+ if(init){el('memo').value=r.note;el('other').value=r.draft;put('feedback','')}
+ el('approve').hidden=x.c==='防';
+ put('approve','同意改为「'+x.c+'」');
+ for(const id of ['approve','keep','unsure','custom'])el(id).setAttribute('aria-pressed',r.action===id);
+ put('judgment',status(x));
+ el('undo').disabled=r.action==='pending'&&!r.draft;
+}
+function update(change,refresh=true){
+ const x=current, i=group.indexOf(x),r={...get(x),...change,time:new Date().toISOString()};
+ if(!valid(x,r))return;
+ persist(x,r);summary();
+ if(refresh){
+  filter(x.key,i);put('feedback',current!==x?x.key+' 已记录，已离开当前筛选范围':'');
+ }else{
+  reviewPanel(x,false);
+  const b=el('list').children[i];if(b)b.querySelector('span').textContent=status(x);
+ }
+}
+el('approve').onclick=()=>update({action:'approve',value:current.c,draft:''});
+el('keep').onclick=()=>update({action:'keep',value:'防',draft:''});
+el('unsure').onclick=()=>update({action:'unsure',value:''});
+el('undo').onclick=()=>update({action:'pending',value:'',draft:''});
+el('memo').oninput=e=>update({note:e.target.value},false);
+el('other').oninput=e=>{
+ const v=e.target.value.trim();
+ update({action:'pending',value:'',draft:v},false);
+ put('feedback',v?'尚未同意修改，请点击「确认改字」':'');
+};
+el('custom').onclick=()=>{
+ const v=el('other').value.trim();
+ if(!validChar(v)){put('feedback','请填一个汉字。原字不改请点「保留防」。');return}
+ update({action:'custom',value:v,draft:v});
+};
+function pack(){
+ return {schema:'fang-review/1',batch,exportedAt:new Date().toISOString(),src,
+ records:rows.map(x=>({key:x.key,tab:x.tab,line:x.line,pos:x.pos,original:'防',suggested:x.c,ctx:x.ctx,...get(x)}))};
+}
+el('export').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(pack(),null,2)],{type:'application/json;charset=utf-8'}));
+ a.download='三卷防字人工核验_'+new Date().toISOString().replace(/[-:.]/g,'').slice(0,15)+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ put('notice','已请求下载全部核验记录。请保留 JSON 文件，核验结束后可据此回写。');
+};
+function restore(data){
+ if(data.schema!=='fang-review/1'||data.batch!==batch||!Array.isArray(data.records)||data.records.length!==rows.length)throw Error('不是同一批核验记录。');
+ const map=new Map(data.records.map(r=>[r.key,r])),apply=[],conflicts=[];
+ for(const x of rows){
+  const r=map.get(x.key);
+  if(!valid(x,r)||r.tab!==x.tab||r.line!==x.line||r.pos!==x.pos||r.original!=='防'||r.suggested!==x.c||r.ctx!==x.ctx)throw Error(x.key+' 校验失败。');
+  const {action,value,draft,note,time}=r;
+  if(!time)continue;
+  const next={action,value,draft,note,time},old=get(x);
+  if(old.time&&['action','value','draft','note'].some(k=>old[k]!==r[k]))conflicts.push(x.key);
+  apply.push([x,next]);
+ }
+ if(conflicts.length&&!confirm('有 '+conflicts.length+' 处与本机不同（'+conflicts.slice(0,5).join('、')+'）。确定使用文件中的记录覆盖这些字位吗？取消将放弃本次导入。'))return '已取消导入。';
+ for(const [x,r] of apply)persist(x,r);
+ summary();filter(current?.key);return '已合并 '+apply.length+' 条记录，未操作的字位保留本机记录。';
+}
+el('import').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{put('notice',restore(JSON.parse(await f.text())))}
+ catch(err){put('notice','未导入。'+err.message)}
+ e.target.value='';
+};
+window.addEventListener('storage',e=>{
+ const x=rows.find(x=>e.key===prefix+x.key);
+ if(!x||dirty.has(x.key))return;
+ readLocal(x);summary();filter(current?.key);
+});
+window.addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue=''}});
+summary();
+function locate(){let p=el('pic');if(!p.complete||!current)return;el('view').scrollTop=p.height*current.y/100-el('view').clientHeight/2;}
+function show(x){
+ current=x;el('info').hidden=el('fig').hidden=!x;if(!x)return;
+ reviewPanel(x,true);
+ const i=group.indexOf(x);el('prev').disabled=i<=0;el('next').disabled=i>=group.length-1;
+ history.replaceState(null,'','#'+x.key);
+ for(const btn of el('list').children)btn.classList.toggle('on',btn.dataset.key===x.key);
+ let btn=el('list').children[i];if(btn)btn.scrollIntoView({block:'nearest'});
+ put('serial',(i+1)+' / '+group.length);put('title',x.key+'　'+src[x.tab].title);put('tag',x.state);el('tag').dataset.s=x.state;
+ put('pos','点校稿 v'+src[x.tab].rev+'　·　第 '+x.line+' 行，第 '+x.pos+' 字位　·　P1 '+x.cid);
+ let [a,b]=x.ctx.split('【防】');let mark=document.createElement('mark');mark.textContent='防';el('ctx').replaceChildren(a,mark,b);
+ put('candidate',x.c);put('uni',x.code);put('word',x.word);put('ocr','P1 识别　'+x.ocr);put('kind','影印依据　/　'+x.kind);put('why',x.why);put('pg',src[x.tab].file+'　页 '+x.page+' · 右起第 '+x.col+' 栏');
+ el('ref').replaceChildren();let ref=refs.find(r=>r[0].startsWith(x.key)||r[0].endsWith('、'+x.key.slice(-2))&&r[0].startsWith(x.key.slice(0,4)));if(ref){let a=document.createElement('a');a.href=ref[3];a.target='_blank';a.rel='noopener';a.textContent='参校 '+ref[1]+' ↗';el('ref').append(a)}
+ const f=el('spot').style;f.left=x.side==='l'?'1%':x.side==='r'?'51%':'1%';f.width=x.side==='m'?'98%':'48%';f.top=Math.max(0,Math.min(100-x.h,x.y-x.h/2))+'%';f.height=x.h+'%';
+ const p=el('pic');p.onload=locate;if(p.dataset.f!==x.img){p.dataset.f=x.img;p.src=imgs[x.img]}else locate();
+}
+function filter(id,index=0){
+ const human=el('human').value;
+ const matches=x=>!human||(human==='yes'?['approve','custom'].includes(get(x).action):get(x).action===human);
+ group=rows.filter(x=>matches(x)&&['vol','char','state'].every((k,i)=>!el(k).value||el(k).value===[x.tab,x.c,x.state][i])&&[x.key,x.ctx,x.word,x.why,x.code,get(x).note,get(x).value].join(' ').toLowerCase().includes(el('q').value.trim().toLowerCase()));
+ put('count',group.length+' 处');el('list').replaceChildren();
+ for(let x of group){let b=document.createElement('button');b.dataset.key=x.key;b.innerHTML='<small>'+x.state+'</small>'+x.key+'　<b>'+x.c+'</b><br>'+x.word+'<span></span>';b.querySelector('span').textContent=status(x);b.onclick=()=>show(x);el('list').append(b)}
+ if(!group.length)put('list','当前筛选已无字位。点上方「重置」查看全部，记录会保留。');
+ show(group.find(x=>x.key===id)||group[Math.min(index,group.length-1)]);
+}
+for(let k of ['vol','state','char','q','human'])el(k).oninput=()=>filter();
+function reset(){for(let k of ['vol','state','char','q','human'])el(k).value='';filter(location.hash.slice(1))}
+el('reset').onclick=reset;window.onhashchange=reset;
+el('prev').onclick=()=>show(group[group.indexOf(current)-1]);el('next').onclick=()=>show(group[group.indexOf(current)+1]);
+document.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName)||!current)return;if(e.key==='ArrowLeft')el('prev').click();if(e.key==='ArrowRight')el('next').click()};
+function zoom(n){width=Math.min(275,Math.max(100,width+n));el('strip').style.width=width+'px';locate()}
+el('plus').onclick=()=>zoom(30);el('minus').onclick=()=>zoom(-30);el('loc').onclick=locate;zoom(0);reset();
+</script></html>

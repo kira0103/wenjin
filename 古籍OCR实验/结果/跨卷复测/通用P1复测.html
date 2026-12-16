@@ -1,0 +1,451 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>通用 P1 · 逐卷复测</title><style>body{margin:0;background:#f7f5ef;color:#302d25;font:16px/1.75 "Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 4vw 90px}nav{display:flex;gap:24px;flex-wrap:wrap}
+h1,h2,h3{font-family:SimSun,serif;line-height:1.35}h1{font-size:31px}h2{font-size:25px}
+a{color:#873b27;text-underline-offset:4px}section{margin:30px 0;border-top:2px solid #453f34}
+small{color:#655e4f;font-size:14px}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:6px 10px;text-align:left;border-bottom:1px solid #dfdbce;vertical-align:top}
+th{background:#e9e5d9;white-space:nowrap}td:first-child{white-space:nowrap}
+details{padding:9px 0;border-bottom:1px solid #d7d1c3}summary{cursor:pointer;color:#754028}
+article{padding:12px 22px;background:#fffefa;border-left:3px solid #396558;margin-top:20px}
+article b{color:#245247}p{margin:9px 0}.wide{overflow:auto}figure{display:flex;gap:15px;align-items:flex-start;overflow:auto;margin:0}
+figure img{width:129px;display:block}.scroll{max-height:470px;overflow:auto;background:#eeeade;padding:10px}
+label{font-size:14px}select,input{margin:5px 9px 10px 0;padding:6px;font:inherit;max-width:100%}
+.hitlist{max-height:520px;overflow:auto}.hitlist thead{position:sticky;top:0}.hitlist table{min-width:920px}.hitlist td{overflow-wrap:anywhere}
+.hitlist td:nth-child(4),.hitlist td:nth-child(5){min-width:220px}.hitlist td:last-child{white-space:nowrap}
+@media(max-width:630px){td,th{padding:5px}article{padding:9px}h1{font-size:25px}h2{font-size:22px}}
+    .wide{overflow:auto}.wide td{white-space:nowrap}td{overflow-wrap:anywhere}.edits td:nth-child(3){min-width:190px}.edits td:last-child{min-width:175px}
+    </style><main><nav><a href="跨卷对照.html">返回选卷</a><a href="通用P0复测.html">上轮复测</a></nav>
+    <h1>同卷字形互证与重文校验</h1><p>每行使用同一份点校稿独立评分。先读本卷框题、大字和正文，核对多份识别结果。再用竖笔长度、跨栏分行和前后实字校验重文。两步均在读取点校稿前完成。</p>
+    <div class="wide"><table><tr><th>卷次</th><th>点校稿</th><th>字数</th><th>P0 差异</th><th>同卷互证后</th><th>重文校验后</th><th>P0 一致率</th><th>P1 一致率</th><th>消失 / 新增</th><th>剩余竖划</th></tr><tr><td><a href="#bj-023">别集第二十三卷</a></td><td>第 15 版</td>
+        <td>4393</td><td>426</td><td>426 · 90.30%</td><td>414</td>
+        <td>90.30%</td><td><b>90.58%</b></td><td>12 / 0</td><td>12 → 0</td></tr><tr><td><a href="#bj-068">别集第六十八卷</a></td><td>第 7 版</td>
+        <td>3546</td><td>309</td><td>298 · 91.60%</td><td>270</td>
+        <td>91.29%</td><td><b>92.39%</b></td><td>39 / 0</td><td>20 → 0</td></tr><tr><td><a href="#hj-060">后集第六十卷</a></td><td>第 21 版</td>
+        <td>13748</td><td>911</td><td>911 · 93.37%</td><td>820</td>
+        <td>93.37%</td><td><b>94.04%</b></td><td>91 / 0</td><td>59 → 0</td></tr></table></div><p>一致率按字位计算，忽略标点和空白。未给异体、污损或未展开的竖划免分。新增和消失按同一字位或插入空隙统计。已有差异换了读法仍不一致时单列。相关系数用于比较局部图形，不代表准确率。三卷参与了规则调试，实际准确率仍待人工核验。</p><h2>预计内容准确率</h2><table><tr><th>卷次</th><th>实测一致率</th><th>预计内容准确率</th><th>约 95% 模型区间</th></tr><tr><td>别集第二十三卷</td><td>90.58%</td><td><b>95.99%</b></td><td>95.33% 至 96.77%</td></tr><tr><td>别集第六十八卷</td><td>92.39%</td><td><b>97.24%</b></td><td>96.70% 至 97.86%</td></tr><tr><td>后集第六十卷</td><td>94.04%</td><td><b>98.04%</b></td><td>97.76% 至 98.45%</td></tr></table><p>仅适用于已复核的版本。与 P0 读法相同且仍有差异的字位，沿用 P0 分层抽样，按剩余各层的样本比例重新估算。改读后仍不同的字逐项初判，新增差异保守扣分。预设字形组按内容相同计，后集卷末 15 字书目标签移出分母。排除标签以外的相同字位假设正确。<a href="通用P0初判.html#method">查看抽样方法</a></p><p>模型区间只反映抽样波动。已用本批影印调试，不能据此推算未见卷的表现。更新点校稿或 OCR 后，版号摘要不匹配的卷自动撤下估算。</p><section id="bj-023"><h2>别集第二十三卷</h2>
+        <nav><a href="bj-023/通用P1/逐条核验.html">核验 P1</a><a href="bj-023/通用P0/逐条核验.html">P0 与原判读</a>
+        <a href="bj-023/通用P1/复核记录.csv" download>下载调整记录</a><a href="bj-023/通用P1/OCR.txt">OCR 全文</a></nav>
+        <p>同卷互证净减少 0 处，重文校验再净减少 12 处。读法变化后仍有 8 个字位与点校稿不同。∅ 表示该位置没有字。</p><details ><summary>新增差异 · 0 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr></table></div></details><details open><summary>读法改变后仍不同 · 8 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A196&amp;pack=7a33973dfcc6ea26">A196</a></td><td><a href="bj-023/通用P1/逐条核验.html#case=A192&amp;pack=9a10de4d2ed7a628">A192</a></td><td>姝無雙亭下瓊花樹玉骨雲腴【樂】府傾國除却州是處無天教</td>
+                <td>∅</td><td>傾</td>
+                <td><a href="bj-023/通用P0/原图/p04-c12.png">4 页 12 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A197&amp;pack=7a33973dfcc6ea26">A197</a></td><td><a href="bj-023/通用P1/逐条核验.html#case=A193&amp;pack=9a10de4d2ed7a628">A193</a></td><td>無雙亭下瓊花樹玉骨雲腴樂【府】傾國除却州是處無天教紅</td>
+                <td>|</td><td>國</td>
+                <td><a href="bj-023/通用P0/原图/p04-c12.png">4 页 12 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A198&amp;pack=7a33973dfcc6ea26">A198</a></td><td><a href="bj-023/通用P1/逐条核验.html#case=A194&amp;pack=9a10de4d2ed7a628">A194</a></td><td>雙亭下瓊花樹玉骨雲腴樂府【傾】國除却州是處無天教紅藥</td>
+                <td>|</td><td>稱</td>
+                <td><a href="bj-023/通用P0/原图/p04-c12.png">4 页 12 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A199&amp;pack=7a33973dfcc6ea26">A199</a></td><td><a href="bj-023/通用P1/逐条核验.html#case=A195&amp;pack=9a10de4d2ed7a628">A195</a></td><td>亭下瓊花樹玉骨雲腴樂府傾【國】除却州是處無天教紅藥来</td>
+                <td>|</td><td>姝</td>
+                <td><a href="bj-023/通用P0/原图/p04-c12.png">4 页 12 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A407&amp;pack=7a33973dfcc6ea26">A407</a></td><td><a href="bj-023/通用P1/逐条核验.html#case=A395&amp;pack=9a10de4d2ed7a628">A395</a></td><td>喧都市○甚時又分與揚州本【樂】府一朶難比曽向無雙亭畔半</td>
+                <td>∅</td><td>一</td>
+                <td><a href="bj-023/通用P0/原图/p08-c04.png">8 页 4 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A408&amp;pack=7a33973dfcc6ea26">A408</a></td><td><a href="bj-023/通用P1/逐条核验.html#case=A396&amp;pack=9a10de4d2ed7a628">A396</a></td><td>都市○甚時又分與揚州本樂【府】一朶難比曽向無雙亭畔半酣</td>
+                <td>|</td><td>朶</td>
+                <td><a href="bj-023/通用P0/原图/p08-c04.png">8 页 4 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A409&amp;pack=7a33973dfcc6ea26">A409</a></td><td><a href="bj-023/通用P1/逐条核验.html#case=A397&amp;pack=9a10de4d2ed7a628">A397</a></td><td>市○甚時又分與揚州本樂府【一】朶難比曽向無雙亭畔半酣獨</td>
+                <td>|</td><td>氷</td>
+                <td><a href="bj-023/通用P0/原图/p08-c04.png">8 页 4 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A410&amp;pack=7a33973dfcc6ea26">A410</a></td><td><a href="bj-023/通用P1/逐条核验.html#case=A398&amp;pack=9a10de4d2ed7a628">A398</a></td><td>○甚時又分與揚州本樂府一【朶】難比曽向無雙亭畔半酣獨倚</td>
+                <td>|</td><td>姿</td>
+                <td><a href="bj-023/通用P0/原图/p08-c04.png">8 页 4 栏</a></td></tr></table></div></details><p>樂府为框中分类。四划对应傾國稱姝，建议核对点校稿的樂府傾國。　<a href="bj-023/通用P1/逐条核验.html#case=A192&amp;pack=9a10de4d2ed7a628">A192</a>、<a href="bj-023/通用P1/逐条核验.html#case=A193&amp;pack=9a10de4d2ed7a628">A193</a>、<a href="bj-023/通用P1/逐条核验.html#case=A194&amp;pack=9a10de4d2ed7a628">A194</a>、<a href="bj-023/通用P1/逐条核验.html#case=A195&amp;pack=9a10de4d2ed7a628">A195</a></p><p>四划对应一朶氷姿。稿中樂府一朶可能误将分类带入。　<a href="bj-023/通用P1/逐条核验.html#case=A395&amp;pack=9a10de4d2ed7a628">A395</a>、<a href="bj-023/通用P1/逐条核验.html#case=A396&amp;pack=9a10de4d2ed7a628">A396</a>、<a href="bj-023/通用P1/逐条核验.html#case=A397&amp;pack=9a10de4d2ed7a628">A397</a>、<a href="bj-023/通用P1/逐条核验.html#case=A398&amp;pack=9a10de4d2ed7a628">A398</a></p><details ><summary>差异消失 · 12 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A030&amp;pack=7a33973dfcc6ea26">A030</a></td><td>—</td><td>不知實何木也俗謂之瓊花因【賦】詩以狀其態劉禹詩序</td>
+                <td>∅</td><td>賦</td>
+                <td><a href="bj-023/通用P0/原图/p01-c13.png">1 页 13 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A031&amp;pack=7a33973dfcc6ea26">A031</a></td><td>—</td><td>知實何木也俗謂之瓊花因賦【詩】以狀其態劉禹詩序</td>
+                <td>|</td><td>詩</td>
+                <td><a href="bj-023/通用P0/原图/p01-c13.png">1 页 13 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A032&amp;pack=7a33973dfcc6ea26">A032</a></td><td>—</td><td>實何木也俗謂之瓊花因賦詩【以】狀其態劉禹詩序</td>
+                <td>|</td><td>以</td>
+                <td><a href="bj-023/通用P0/原图/p01-c13.png">1 页 13 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A033&amp;pack=7a33973dfcc6ea26">A033</a></td><td>—</td><td>何木也俗謂之瓊花因賦詩以【狀】其態劉禹詩序</td>
+                <td>|</td><td>狀</td>
+                <td><a href="bj-023/通用P0/原图/p01-c13.png">1 页 13 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A269&amp;pack=7a33973dfcc6ea26">A269</a></td><td>—</td><td>勝絶邇者採伐童赭實不副名【覺】師培埴掃剔之志弗倦加以年</td>
+                <td>∅</td><td>覺</td>
+                <td><a href="bj-023/通用P0/原图/p06-c02.png">6 页 2 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A270&amp;pack=7a33973dfcc6ea26">A270</a></td><td>—</td><td>絶邇者採伐童赭實不副名覺【師】培埴掃剔之志弗倦加以年序</td>
+                <td>|</td><td>師</td>
+                <td><a href="bj-023/通用P0/原图/p06-c02.png">6 页 2 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A271&amp;pack=7a33973dfcc6ea26">A271</a></td><td>—</td><td>邇者採伐童赭實不副名覺師【培】埴掃剔之志弗倦加以年序蒼</td>
+                <td>|</td><td>培</td>
+                <td><a href="bj-023/通用P0/原图/p06-c02.png">6 页 2 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A272&amp;pack=7a33973dfcc6ea26">A272</a></td><td>—</td><td>者採伐童赭實不副名覺師培【埴】掃剔之志弗倦加以年序蒼翠</td>
+                <td>|</td><td>埴</td>
+                <td><a href="bj-023/通用P0/原图/p06-c02.png">6 页 2 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A337&amp;pack=7a33973dfcc6ea26">A337</a></td><td>—</td><td>瀛女偷乗鳳下来洞中潛歇弄【瓊】枝啼鳥不絶春饒舌青𤨏仙郎</td>
+                <td>沂</td><td>瓊</td>
+                <td><a href="bj-023/通用P0/原图/p07-c05.png">7 页 5 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A338&amp;pack=7a33973dfcc6ea26">A338</a></td><td>—</td><td>女偷乗鳳下来洞中潛歇弄瓊【枝】啼鳥不絶春饒舌青𤨏仙郎可</td>
+                <td>書</td><td>枝</td>
+                <td><a href="bj-023/通用P0/原图/p07-c05.png">7 页 5 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A347&amp;pack=7a33973dfcc6ea26">A347</a></td><td>—</td><td>歡嵗月移今来想顔色還似憶【瓊】枝李徳裕</td>
+                <td>沂</td><td>瓊</td>
+                <td><a href="bj-023/通用P0/原图/p07-c07.png">7 页 7 栏</a></td></tr><tr><td><a href="bj-023/通用P0/逐条核验.html#case=A348&amp;pack=7a33973dfcc6ea26">A348</a></td><td>—</td><td>嵗月移今来想顔色還似憶瓊【枝】李徳裕</td>
+                <td>書</td><td>枝</td>
+                <td><a href="bj-023/通用P0/原图/p07-c07.png">7 页 7 栏</a></td></tr></table></div></details><h3>逐组调整依据</h3><div class="wide"><table class="edits"><tr><th>P1 字位</th><th>影印</th><th>P1 上下文</th><th>P0</th><th>P1</th><th>依据</th></tr><tr><td>467</td><td><a href="bj-023/通用P0/原图/p01-c13.png">1 页 13 栏</a></td><td>木也也俗謂之瓊花因【賦詩以狀】其能劉禹錫詩序杜</td>
+            <td>|||</td><td>賦詩以狀</td><td>按影印划数校正整组 · 賦詩以狀</td></tr><tr><td>2309</td><td><a href="bj-023/通用P0/原图/p04-c12.png">4 页 12 栏</a></td><td>亭下瓊花樹玉骨雲腴【傾國稱姝】除却揚州是處無天</td>
+            <td>|||</td><td>傾國稱姝</td><td>按影印划数校正整组 · 傾國稱姝</td></tr><tr><td>3037</td><td><a href="bj-023/通用P0/原图/p06-c02.png">6 页 2 栏</a></td><td>者採伐童赭實不副名【覺師培埴】掃剔之志弗倦加以</td>
+            <td>|||</td><td>覺師培埴</td><td>两版题头与读数互证 · 覺師培埴</td></tr><tr><td>3795</td><td><a href="bj-023/通用P0/原图/p07-c05.png">7 页 5 栏</a></td><td>乗鳳下來洞中潛歇弄【瓊枝】不縁啼鳥春饒舌青</td>
+            <td>沂書</td><td>瓊枝</td><td>跨栏题头与两首诗的句长互证 · 瓊枝</td></tr><tr><td>3852</td><td><a href="bj-023/通用P0/原图/p07-c07.png">7 页 7 栏</a></td><td>移今來想顔色還似憶【瓊枝】李德裕雪英松風正</td>
+            <td>沂書</td><td>瓊枝</td><td>跨栏题头与两首诗的句长互证 · 瓊枝</td></tr><tr><td>4335</td><td><a href="bj-023/通用P0/原图/p08-c04.png">8 页 4 栏</a></td><td>市甚時又分與楊州本【一朶氷姿】難比曽向無雙亭邊</td>
+            <td>|||</td><td>一朶氷姿</td><td>按影印划数校正整组 · 一朶氷姿</td></tr></table></div></section><section id="bj-068"><h2>别集第六十八卷</h2>
+        <nav><a href="bj-068/通用P1/逐条核验.html">核验 P1</a><a href="bj-068/通用P0/逐条核验.html">P0 与原判读</a>
+        <a href="bj-068/通用P1/复核记录.csv" download>下载调整记录</a><a href="bj-068/通用P1/OCR.txt">OCR 全文</a></nav>
+        <p>同卷互证净减少 11 处，重文校验再净减少 28 处。读法变化后仍有 13 个字位与点校稿不同。∅ 表示该位置没有字。</p><details ><summary>新增差异 · 0 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr></table></div></details><details open><summary>读法改变后仍不同 · 13 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A103&amp;pack=0b98a23a83dd2ca7">A103</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A095&amp;pack=62fe7ec1c429c20b">A095</a></td><td>底處最堪憐傳聞望帝【寃】底處最堪憐蜀月初殘夜巴山</td>
+                <td>∅</td><td>𡨚</td>
+                <td><a href="bj-068/通用P0/原图/p03-c11.png">3 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A188&amp;pack=0b98a23a83dd2ca7">A188</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A172&amp;pack=62fe7ec1c429c20b">A172</a></td><td>防防野塘飛【防】防防防野樹頭張籍春隄曲</td>
+                <td>|</td><td>鵁</td>
+                <td><a href="bj-068/通用P0/原图/p05-c07.png">5 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A189&amp;pack=0b98a23a83dd2ca7">A189</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A173&amp;pack=62fe7ec1c429c20b">A173</a></td><td>防防野塘飛防【防】防防野樹頭張籍春隄曲</td>
+                <td>|</td><td>鶄</td>
+                <td><a href="bj-068/通用P0/原图/p05-c07.png">5 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A213&amp;pack=0b98a23a83dd2ca7">A213</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A196&amp;pack=62fe7ec1c429c20b">A196</a></td><td>人得其一則一者相思而死鸂【防】毛亦五采尾有毛如船枹小如</td>
+                <td>鵝</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p05-c11.png">5 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A230&amp;pack=0b98a23a83dd2ca7">A230</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A212&amp;pack=62fe7ec1c429c20b">A212</a></td><td>鸂【防】俄有飛下河南府尹闕前臨大</td>
+                <td>鵠</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p06-c05.png">6 页 5 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A233&amp;pack=0b98a23a83dd2ca7">A233</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A214&amp;pack=62fe7ec1c429c20b">A214</a></td><td>有小灘漲出石礫金沙常有鸂【防】一雙立牛僧儒為縣尉一旦忽</td>
+                <td>鵝</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p06-c06.png">6 页 6 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A236&amp;pack=0b98a23a83dd2ca7">A236</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A216&amp;pack=62fe7ec1c429c20b">A216</a></td><td>僧儒為縣尉一旦忽報灘出鸂【防】鸂防俄有不旬日拜西臺御史</td>
+                <td>∅</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p06-c06.png">6 页 6 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A238&amp;pack=0b98a23a83dd2ca7">A238</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A217&amp;pack=62fe7ec1c429c20b">A217</a></td><td>為縣尉一旦忽報灘出鸂防鸂【防】俄有不旬日拜西臺御史詳見</td>
+                <td>|</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p06-c06.png">6 页 6 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A272&amp;pack=0b98a23a83dd2ca7">A272</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A246&amp;pack=62fe7ec1c429c20b">A246</a></td><td>翠鬛紅毛翠【鬛】紅毛舞落暉水禽情似此禽稀</td>
+                <td>|</td><td>鬣</td>
+                <td><a href="bj-068/通用P0/原图/p07-c04.png">7 页 4 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A291&amp;pack=0b98a23a83dd2ca7">A291</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A255&amp;pack=62fe7ec1c429c20b">A255</a></td><td>幃長羨鷺鷥能潔白不隨鸂鶒【鬭】毛衣霞侵緑渚香衾暖樓倚青</td>
+                <td>|</td><td>∅</td>
+                <td><a href="bj-068/通用P0/原图/p07-c10.png">7 页 10 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A294&amp;pack=0b98a23a83dd2ca7">A294</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A258&amp;pack=62fe7ec1c429c20b">A258</a></td><td>鸂【防】孤飛故使籠寛織須知動損毛</td>
+                <td>鵝</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p07-c11.png">7 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A298&amp;pack=0b98a23a83dd2ca7">A298</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A261&amp;pack=62fe7ec1c429c20b">A261</a></td><td>悵失水任呼號六翮曾經剪鸂【防】卒未髙且無鷹隼患留滯莫辭</td>
+                <td>|</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p07-c11.png">7 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A301&amp;pack=0b98a23a83dd2ca7">A301</a></td><td><a href="bj-068/通用P1/逐条核验.html#case=A262&amp;pack=62fe7ec1c429c20b">A262</a></td><td>亂為羣至今鸂【防】亂為羣</td>
+                <td>鵝</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p07-c12.png">7 页 12 栏</a></td></tr></table></div></details><p>寃字的异体写法，按内容相通处理。　<a href="bj-068/通用P1/逐条核验.html#case=A095&amp;pack=62fe7ec1c429c20b">A095</a></p><p>按框题还原鵁鶄有据。　<a href="bj-068/通用P1/逐条核验.html#case=A172&amp;pack=62fe7ec1c429c20b">A172</a>、<a href="bj-068/通用P1/逐条核验.html#case=A173&amp;pack=62fe7ec1c429c20b">A173</a></p><p>框题及多处同形鸟名支持鶒，稿中为防。　<a href="bj-068/通用P1/逐条核验.html#case=A196&amp;pack=62fe7ec1c429c20b">A196</a>、<a href="bj-068/通用P1/逐条核验.html#case=A212&amp;pack=62fe7ec1c429c20b">A212</a>、<a href="bj-068/通用P1/逐条核验.html#case=A214&amp;pack=62fe7ec1c429c20b">A214</a>、<a href="bj-068/通用P1/逐条核验.html#case=A216&amp;pack=62fe7ec1c429c20b">A216</a>、<a href="bj-068/通用P1/逐条核验.html#case=A217&amp;pack=62fe7ec1c429c20b">A217</a>、<a href="bj-068/通用P1/逐条核验.html#case=A258&amp;pack=62fe7ec1c429c20b">A258</a>、<a href="bj-068/通用P1/逐条核验.html#case=A261&amp;pack=62fe7ec1c429c20b">A261</a>、<a href="bj-068/通用P1/逐条核验.html#case=A262&amp;pack=62fe7ec1c429c20b">A262</a></p><p>鬛与鬣按同字异体处理。　<a href="bj-068/通用P1/逐条核验.html#case=A246&amp;pack=62fe7ec1c429c20b">A246</a></p><p>鬭字可能因墨迹或漏识缺失，仍扣分。　<a href="bj-068/通用P1/逐条核验.html#case=A255&amp;pack=62fe7ec1c429c20b">A255</a></p><details ><summary>差异消失 · 39 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A077&amp;pack=0b98a23a83dd2ca7">A077</a></td><td>—</td><td>聲告人楚天空闊月成輪蜀【聲】聲似告人啼得血流無用處不</td>
+                <td>行</td><td>聲</td>
+                <td><a href="bj-068/通用P0/原图/p03-c04.png">3 页 4 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A078&amp;pack=0b98a23a83dd2ca7">A078</a></td><td>—</td><td>楚天空闊月成輪蜀聲聲似【∅】告人啼得血流無用處不如緘</td>
+                <td>聲</td><td>∅</td>
+                <td><a href="bj-068/通用P0/原图/p03-c04.png">3 页 4 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A084&amp;pack=0b98a23a83dd2ca7">A084</a></td><td>—</td><td>偏當【雨】裏聞南城啼楚鳥逺思更紛紛</td>
+                <td>兩</td><td>雨</td>
+                <td><a href="bj-068/通用P0/原图/p03-c07.png">3 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A086&amp;pack=0b98a23a83dd2ca7">A086</a></td><td>—</td><td>楚鳥逺思更紛紛况是街西夜【偏】當雨裏聞應投最髙樹似隔數</td>
+                <td>∅</td><td>偏</td>
+                <td><a href="bj-068/通用P0/原图/p03-c07.png">3 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A087&amp;pack=0b98a23a83dd2ca7">A087</a></td><td>—</td><td>鳥逺思更紛紛况是街西夜偏【當】雨裏聞應投最髙樹似隔數重</td>
+                <td>|</td><td>當</td>
+                <td><a href="bj-068/通用P0/原图/p03-c07.png">3 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A088&amp;pack=0b98a23a83dd2ca7">A088</a></td><td>—</td><td>逺思更紛紛况是街西夜偏當【雨】裏聞應投最髙樹似隔數重雲</td>
+                <td>|</td><td>雨</td>
+                <td><a href="bj-068/通用P0/原图/p03-c07.png">3 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A089&amp;pack=0b98a23a83dd2ca7">A089</a></td><td>—</td><td>思更紛紛况是街西夜偏當雨【裏】聞應投最髙樹似隔數重雲此</td>
+                <td>|</td><td>裏</td>
+                <td><a href="bj-068/通用P0/原图/p03-c07.png">3 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A090&amp;pack=0b98a23a83dd2ca7">A090</a></td><td>—</td><td>更紛紛况是街西夜偏當雨裏【聞】應投最髙樹似隔數重雲此處</td>
+                <td>|</td><td>聞</td>
+                <td><a href="bj-068/通用P0/原图/p03-c07.png">3 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A104&amp;pack=0b98a23a83dd2ca7">A104</a></td><td>—</td><td>底處最堪憐傳聞望帝寃【底】處最堪憐蜀月初殘夜巴山欲</td>
+                <td>𡨚</td><td>底</td>
+                <td><a href="bj-068/通用P0/原图/p03-c11.png">3 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A105&amp;pack=0b98a23a83dd2ca7">A105</a></td><td>—</td><td>底處最堪憐傳聞望帝寃底處【最】堪憐蜀月初殘夜巴山欲曙天</td>
+                <td>∅</td><td>最</td>
+                <td><a href="bj-068/通用P0/原图/p03-c11.png">3 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A106&amp;pack=0b98a23a83dd2ca7">A106</a></td><td>—</td><td>處最堪憐傳聞望帝寃底處最【堪】憐蜀月初殘夜巴山欲曙天宋</td>
+                <td>∅</td><td>堪</td>
+                <td><a href="bj-068/通用P0/原图/p03-c11.png">3 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A107&amp;pack=0b98a23a83dd2ca7">A107</a></td><td>—</td><td>最堪憐傳聞望帝寃底處最堪【憐】蜀月初殘夜巴山欲曙天宋子</td>
+                <td>∅</td><td>憐</td>
+                <td><a href="bj-068/通用P0/原图/p03-c11.png">3 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A112&amp;pack=0b98a23a83dd2ca7">A112</a></td><td>—</td><td>不棲鳥夜半聲嚶嚶似道思歸【∅】樂行人掩泣聽白居易</td>
+                <td>樂</td><td>∅</td>
+                <td><a href="bj-068/通用P0/原图/p03-c12.png">3 页 12 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A181&amp;pack=0b98a23a83dd2ca7">A181</a></td><td>—</td><td>鷸蚌相持寧同【鷸】頑忘但與鷸蚌相酉陽雜俎段</td>
+                <td>|</td><td>鷸</td>
+                <td><a href="bj-068/通用P0/原图/p05-c06.png">5 页 6 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A182&amp;pack=0b98a23a83dd2ca7">A182</a></td><td>—</td><td>鷸蚌相持寧同鷸頑忘但與鷸【蚌】相酉陽雜俎段成式聨句</td>
+                <td>|</td><td>蚌</td>
+                <td><a href="bj-068/通用P0/原图/p05-c06.png">5 页 6 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A183&amp;pack=0b98a23a83dd2ca7">A183</a></td><td>—</td><td>蚌相持寧同鷸頑忘但與鷸蚌【相】酉陽雜俎段成式聨句</td>
+                <td>|</td><td>相</td>
+                <td><a href="bj-068/通用P0/原图/p05-c06.png">5 页 6 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A192&amp;pack=0b98a23a83dd2ca7">A192</a></td><td>—</td><td>防防野塘飛防防防防【野】樹頭張籍春隄曲</td>
+                <td>|</td><td>野</td>
+                <td><a href="bj-068/通用P0/原图/p05-c07.png">5 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A229&amp;pack=0b98a23a83dd2ca7">A229</a></td><td>—</td><td>【鸂】防俄有飛下河南府尹闕前臨</td>
+                <td>鴻</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p06-c05.png">6 页 5 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A232&amp;pack=0b98a23a83dd2ca7">A232</a></td><td>—</td><td>先有小灘漲出石礫金沙常有【鸂】防一雙立牛僧儒為縣尉一旦</td>
+                <td>鷁</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p06-c05.png">6 页 5 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A235&amp;pack=0b98a23a83dd2ca7">A235</a></td><td>—</td><td>牛僧儒為縣尉一旦忽報灘出【鸂】防鸂防俄有不旬日拜西臺御</td>
+                <td>∅</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p06-c06.png">6 页 6 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A237&amp;pack=0b98a23a83dd2ca7">A237</a></td><td>—</td><td>儒為縣尉一旦忽報灘出鸂防【鸂】防俄有不旬日拜西臺御史詳</td>
+                <td>|</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p06-c06.png">6 页 6 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A241&amp;pack=0b98a23a83dd2ca7">A241</a></td><td>—</td><td>謝惠連【鸂】鶒賦質水禽之萬類信莫麗乎</td>
+                <td>鴻</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p06-c07.png">6 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A242&amp;pack=0b98a23a83dd2ca7">A242</a></td><td>—</td><td>謝惠連鸂【鶒】賦質水禽之萬類信莫麗乎鸂</td>
+                <td>鵠</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p06-c07.png">6 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A243&amp;pack=0b98a23a83dd2ca7">A243</a></td><td>—</td><td>鶒賦質水禽之萬類信莫麗乎【鸂】鶒服昭晰之先資揉玄黄之美</td>
+                <td>鴻</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p06-c07.png">6 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A244&amp;pack=0b98a23a83dd2ca7">A244</a></td><td>—</td><td>賦質水禽之萬類信莫麗乎鸂【鶒】服昭晰之先資揉玄黄之美色</td>
+                <td>鵠</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p06-c07.png">6 页 7 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A271&amp;pack=0b98a23a83dd2ca7">A271</a></td><td>—</td><td>翠鬛紅毛【翠】鬛紅毛舞落暉水禽情似此禽</td>
+                <td>∅</td><td>翠</td>
+                <td><a href="bj-068/通用P0/原图/p07-c04.png">7 页 4 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A273&amp;pack=0b98a23a83dd2ca7">A273</a></td><td>—</td><td>翠鬛紅毛翠鬛【紅】毛舞落暉水禽情似此禽稀暫</td>
+                <td>|</td><td>紅</td>
+                <td><a href="bj-068/通用P0/原图/p07-c04.png">7 页 4 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A274&amp;pack=0b98a23a83dd2ca7">A274</a></td><td>—</td><td>翠鬛紅毛翠鬛紅【毛】舞落暉水禽情似此禽稀暫分</td>
+                <td>|</td><td>毛</td>
+                <td><a href="bj-068/通用P0/原图/p07-c04.png">7 页 4 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A282&amp;pack=0b98a23a83dd2ca7">A282</a></td><td>—</td><td>共拂芭蕉雨浪細雙遊菡萏風【應】笑豪家鸚鵡畔年年徒被鎻金</td>
+                <td>鸚</td><td>應</td>
+                <td><a href="bj-068/通用P0/原图/p07-c09.png">7 页 9 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A283&amp;pack=0b98a23a83dd2ca7">A283</a></td><td>—</td><td>拂芭蕉雨浪細雙遊菡萏風應【笑】豪家鸚鵡畔年年徒被鎻金籠</td>
+                <td>鵡</td><td>笑</td>
+                <td><a href="bj-068/通用P0/原图/p07-c09.png">7 页 9 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A285&amp;pack=0b98a23a83dd2ca7">A285</a></td><td>—</td><td>不隨【鸂】鶒雙浮雙浴傍苔磯蓼浦蘭臯</td>
+                <td>鴻</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p07-c09.png">7 页 9 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A286&amp;pack=0b98a23a83dd2ca7">A286</a></td><td>—</td><td>不隨鸂【鶒】雙浮雙浴傍苔磯蓼浦蘭臯綉</td>
+                <td>鵠</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p07-c09.png">7 页 9 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A287&amp;pack=0b98a23a83dd2ca7">A287</a></td><td>—</td><td>蘭臯綉帳幃長羨鷺鷥能潔白【不】隨鸂鶒鬭毛衣霞侵緑渚香衾</td>
+                <td>∅</td><td>不</td>
+                <td><a href="bj-068/通用P0/原图/p07-c10.png">7 页 10 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A288&amp;pack=0b98a23a83dd2ca7">A288</a></td><td>—</td><td>臯綉帳幃長羨鷺鷥能潔白不【隨】鸂鶒鬭毛衣霞侵緑渚香衾暖</td>
+                <td>∅</td><td>隨</td>
+                <td><a href="bj-068/通用P0/原图/p07-c10.png">7 页 10 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A289&amp;pack=0b98a23a83dd2ca7">A289</a></td><td>—</td><td>綉帳幃長羨鷺鷥能潔白不隨【鸂】鶒鬭毛衣霞侵緑渚香衾暖樓</td>
+                <td>|</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p07-c10.png">7 页 10 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A290&amp;pack=0b98a23a83dd2ca7">A290</a></td><td>—</td><td>帳幃長羨鷺鷥能潔白不隨鸂【鶒】鬭毛衣霞侵緑渚香衾暖樓倚</td>
+                <td>|</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p07-c10.png">7 页 10 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A297&amp;pack=0b98a23a83dd2ca7">A297</a></td><td>—</td><td>惆悵失水任呼號六翮曾經剪【鸂】防卒未髙且無鷹隼患留滯莫</td>
+                <td>|</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p07-c11.png">7 页 11 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A299&amp;pack=0b98a23a83dd2ca7">A299</a></td><td>—</td><td>雙舞【鸂】鶒雙雙舞</td>
+                <td>鷄</td><td>鸂</td>
+                <td><a href="bj-068/通用P0/原图/p07-c12.png">7 页 12 栏</a></td></tr><tr><td><a href="bj-068/通用P0/逐条核验.html#case=A300&amp;pack=0b98a23a83dd2ca7">A300</a></td><td>—</td><td>雙舞鸂【鶒】雙雙舞</td>
+                <td>鵝</td><td>鶒</td>
+                <td><a href="bj-068/通用P0/原图/p07-c12.png">7 页 12 栏</a></td></tr></table></div></details><h3>逐组调整依据</h3><div class="wide"><table class="edits"><tr><th>P1 字位</th><th>影印</th><th>P1 上下文</th><th>P0</th><th>P1</th><th>依据</th></tr><tr><td>1297</td><td><a href="bj-068/通用P0/原图/p03-c04.png">3 页 4 栏</a></td><td>楚天空闊月成輪蜀鳧【聲聲】似告人啼得血流無</td>
+            <td>行聲</td><td>聲聲</td><td>分组按同一题头顺次取字 · 聲聲告人</td></tr><tr><td>1300</td><td><a href="bj-068/通用P0/原图/p03-c04.png">3 页 4 栏</a></td><td>闊月成輪蜀鳧聲聲似【告人】啼得血流無用處不</td>
+            <td>聲告人</td><td>告人</td><td>分组按同一题头顺次取字 · 聲聲告人</td></tr><tr><td>1389</td><td><a href="bj-068/通用P0/原图/p03-c07.png">3 页 7 栏</a></td><td>銜石疊滄溟羅隱偏當【雨裏】聞秦城啼楚鳥逺思</td>
+            <td>兩裏</td><td>雨裏</td><td>跨栏大字与半叶读数互证 · 独立大字、通古校半叶</td></tr><tr><td>1407</td><td><a href="bj-068/通用P0/原图/p03-c07.png">3 页 7 栏</a></td><td>思更紛紛况是街西夜【偏當雨裏聞】應投最髙樹似隔數</td>
+            <td>||||</td><td>偏當雨裏聞</td><td>两栏分行与跨栏题头互证 · 偏當雨裏聞</td></tr><tr><td>1550</td><td><a href="bj-068/通用P0/原图/p03-c11.png">3 页 11 栏</a></td><td>處最堪憐傳聞皇帝𡨚【底處最堪憐】蜀月初殘夜巴山欲</td>
+            <td>處</td><td>底處最堪憐</td><td>两版题头与读数互证 · 底處最堪憐</td></tr><tr><td>1587</td><td><a href="bj-068/通用P0/原图/p03-c12.png">3 页 12 栏</a></td><td>栖鳥夜半聲嚶嚶似道【思歸】樂行人掩泣聽白居</td>
+            <td>思歸樂</td><td>思歸</td><td>末字实刻，省写少一划 · 思歸樂</td></tr><tr><td>2234</td><td><a href="bj-068/通用P0/原图/p05-c06.png">5 页 6 栏</a></td><td>並杜甫鷸蚌相持寕同【鷸】頑忘但與鷸蚌相酉</td>
+            <td>|</td><td>鷸</td><td>独立框题首字省写 · 鷸蚌相持</td></tr><tr><td>2240</td><td><a href="bj-068/通用P0/原图/p05-c06.png">5 页 6 栏</a></td><td>持寕同鷸頑忘但與鷸【蚌相】酉陽雜俎叚成式聮</td>
+            <td>||</td><td>蚌相</td><td>框题首字已经实刻，接取后两字 · 鷸蚌相持</td></tr><tr><td>2256</td><td><a href="bj-068/通用P0/原图/p05-c07.png">5 页 7 栏</a></td><td>成式聮句鵁鶄野塘飛【鵁鶄】鵁鶄野樹頭張籍春</td>
+            <td>||</td><td>鵁鶄</td><td>按影印划数校正整组 · 鵁鶄</td></tr><tr><td>2260</td><td><a href="bj-068/通用P0/原图/p05-c07.png">5 页 7 栏</a></td><td>鵁鶄野塘飛鵁鶄鵁鶄【野】樹頭張籍春思曲浮</td>
+            <td>|</td><td>野</td><td>框题两字已实刻，接取后一个大字 · 鵁鶄野塘飛</td></tr><tr><td>2357</td><td><a href="bj-068/通用P0/原图/p05-c11.png">5 页 11 栏</a></td><td>其一則一者相思而死【鸂鶒】毛亦五采尾有毛如</td>
+            <td>鸂鵝</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校栏、通古校半叶、通古半叶、通古折栏 · 跨栏图形相关系数 0.50</td></tr><tr><td>2600</td><td><a href="bj-068/通用P0/原图/p06-c05.png">6 页 5 栏</a></td><td>朋夫婦之精𩲸搜神記【鸂鶒】俄有飛下河南府尹</td>
+            <td>鴻鵠</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校栏、通古校半叶、通古半叶、通古折栏 · 跨栏图形相关系数 0.65</td></tr><tr><td>2635</td><td><a href="bj-068/通用P0/原图/p06-c05.png">6 页 5 栏</a></td><td>灘漲出石礫金沙當有【鸂鶒】一雙立牛僧孺為縣</td>
+            <td>鷁鵝</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校栏、通古校半叶、通古半叶</td></tr><tr><td>2652</td><td><a href="bj-068/通用P0/原图/p06-c06.png">6 页 6 栏</a></td><td>為縣尉一旦忽報灘出【鸂鶒鸂鶒】飛下不旬日拜西臺</td>
+            <td>||</td><td>鸂鶒鸂鶒</td><td>框题省写后紧接同词实刻 · 鸂鶒</td></tr><tr><td>2676</td><td><a href="bj-068/通用P0/原图/p06-c07.png">6 页 7 栏</a></td><td>見後集縣尉門謝惠連【鸂鶒】賦質水禽之萬類信</td>
+            <td>鴻鵠</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校栏、通古校半叶、通古半叶、通古折栏 · 跨栏图形相关系数 0.53</td></tr><tr><td>2689</td><td><a href="bj-068/通用P0/原图/p06-c07.png">6 页 7 栏</a></td><td>水禽之萬類信莫麗乎【鸂鶒】服昭晰之先資揉元</td>
+            <td>鴻鵠</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校栏、通古校半叶、通古半叶 · 跨栏图形相关系数 0.33</td></tr><tr><td>3161</td><td><a href="bj-068/通用P0/原图/p07-c04.png">7 页 4 栏</a></td><td>愛分飛吳融翠鬣紅毛【翠鬣紅毛】舞落暉水禽情似此</td>
+            <td>|||</td><td>翠鬣紅毛</td><td>大字末段与紧随划数相同 · 翠鬣紅毛</td></tr><tr><td>3362</td><td><a href="bj-068/通用P0/原图/p07-c09.png">7 页 9 栏</a></td><td>蕉雨浪細雙遊菡萏風【應笑】豪家鸚鵡畔年年徒</td>
+            <td>鸚鵡</td><td>應笑</td><td>分组按同一题头顺次取字 · 應笑鸚鵡</td></tr><tr><td>3381</td><td><a href="bj-068/通用P0/原图/p07-c09.png">7 页 9 栏</a></td><td>被鎖金籠皮日休不隨【鸂鶒】雙浮雙浴傍苔磯蓼</td>
+            <td>鴻鵠</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校半叶、通古半叶、通古折栏 · 跨栏图形相关系数 0.46</td></tr><tr><td>3404</td><td><a href="bj-068/通用P0/原图/p07-c10.png">7 页 10 栏</a></td><td>帳幃長羨鷺鷥能潔白【不隨鸂鶒】毛衣霞侵緑渚香衾</td>
+            <td>|||</td><td>不隨鸂鶒</td><td>按影印划数校正整组 · 不隨鸂鶒</td></tr><tr><td>3440</td><td><a href="bj-068/通用P0/原图/p07-c10.png">7 页 10 栏</a></td><td>洞庭波煖又思歸盧弼【鸂鶒】孤飛故使籠寛織湏</td>
+            <td>鸂鵝</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校栏、通古校半叶、通古半叶、通古折栏</td></tr><tr><td>3469</td><td><a href="bj-068/通用P0/原图/p07-c11.png">7 页 11 栏</a></td><td>水任呼號六翮曽經剪【鸂鶒】卒未髙且無鷹隼患</td>
+            <td>||</td><td>鸂鶒</td><td>框内词头与两道竖划互证 · 鸂鶒孤</td></tr><tr><td>3488</td><td><a href="bj-068/通用P0/原图/p07-c12.png">7 页 12 栏</a></td><td>留滯莫辭勞杜甫雙舞【鸂鶒】雙雙舞亂為羣至今</td>
+            <td>鷄鵝</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校半叶、通古半叶 · 跨栏图形相关系数 0.45</td></tr><tr><td>3498</td><td><a href="bj-068/通用P0/原图/p07-c12.png">7 页 12 栏</a></td><td>鶒雙雙舞亂為羣至今【鸂鶒】亂為羣對浮沉一雙</td>
+            <td>鸂鵝</td><td>鸂鶒</td><td>同卷大字与局部读数互证 · 通古校栏、通古校半叶、通古半叶、通古折栏 · 跨栏图形相关系数 0.44</td></tr></table></div></section><section id="hj-060"><h2>后集第六十卷</h2>
+        <nav><a href="hj-060/通用P1/逐条核验.html">核验 P1</a><a href="hj-060/通用P0/逐条核验.html">P0 与原判读</a>
+        <a href="hj-060/通用P1/复核记录.csv" download>下载调整记录</a><a href="hj-060/通用P1/OCR.txt">OCR 全文</a></nav>
+        <p>同卷互证净减少 0 处，重文校验再净减少 91 处。读法变化后仍有 11 个字位与点校稿不同。∅ 表示该位置没有字。</p><details ><summary>新增差异 · 0 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr></table></div></details><details open><summary>读法改变后仍不同 · 11 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A036&amp;pack=230686f732caaee8">A036</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A035&amp;pack=b2783ef71dca4ab9">A035</a></td><td>齊王儉拜儀同三司章曰班同【兖】章</td>
+                <td>∅</td><td>兗</td>
+                <td><a href="hj-060/通用P0/原图/p02-c03.png">2 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A063&amp;pack=230686f732caaee8">A063</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A051&amp;pack=b2783ef71dca4ab9">A051</a></td><td>秩比三台禮隆八命秩比三【台】常衮加杜冕儀同制</td>
+                <td>∅</td><td>臺</td>
+                <td><a href="hj-060/通用P0/原图/p02-c08.png">2 页 8 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A128&amp;pack=230686f732caaee8">A128</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A104&amp;pack=b2783ef71dca4ab9">A104</a></td><td>進仍踐其位赫赫三事躬佩其【紱】曷日太平</td>
+                <td>|</td><td>綬</td>
+                <td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A236&amp;pack=230686f732caaee8">A236</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A195&amp;pack=b2783ef71dca4ab9">A195</a></td><td>事進我者非太尉耶毎觀我毛【髪】洒淅即日罷為檢校司徒荆南</td>
+                <td>|</td><td>髮</td>
+                <td><a href="hj-060/通用P0/原图/p07-c08.png">7 页 8 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A444&amp;pack=230686f732caaee8">A444</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A390&amp;pack=b2783ef71dca4ab9">A390</a></td><td>收長安郭子儀【收】長安李晟收長安秋毫無所犯</td>
+                <td>|</td><td>収</td>
+                <td><a href="hj-060/通用P0/原图/p15-c05.png">15 页 5 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A447&amp;pack=230686f732caaee8">A447</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A391&amp;pack=b2783ef71dca4ab9">A391</a></td><td>收長安郭子儀收長安李晟【收】長安秋毫無所犯</td>
+                <td>∅</td><td>収</td>
+                <td><a href="hj-060/通用P0/原图/p15-c05.png">15 页 5 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A613&amp;pack=230686f732caaee8">A613</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A549&amp;pack=b2783ef71dca4ab9">A549</a></td><td>蜀頗放肆用度無藝或一言之【悅】賞五百萬蜀雖富饒而峻掊亟</td>
+                <td>|</td><td>恱</td>
+                <td><a href="hj-060/通用P0/原图/p19-c01.png">19 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A677&amp;pack=230686f732caaee8">A677</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A607&amp;pack=b2783ef71dca4ab9">A607</a></td><td>議後毎遷必烏集升平第庭樹【防】架皆滿五日乃散由是不復集</td>
+                <td>烏</td><td>戟</td>
+                <td><a href="hj-060/通用P0/原图/p20-c11.png">20 页 11 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A769&amp;pack=230686f732caaee8">A769</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A685&amp;pack=b2783ef71dca4ab9">A685</a></td><td>之勲偶唐虞之代立方邵之勲【同】上</td>
+                <td>|</td><td>∅</td>
+                <td><a href="hj-060/通用P0/原图/p23-c01.png">23 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A770&amp;pack=230686f732caaee8">A770</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A686&amp;pack=b2783ef71dca4ab9">A686</a></td><td>勲偶唐虞之代立方邵之勲同【上】</td>
+                <td>|</td><td>∅</td>
+                <td><a href="hj-060/通用P0/原图/p23-c01.png">23 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A880&amp;pack=230686f732caaee8">A880</a></td><td><a href="hj-060/通用P1/逐条核验.html#case=A790&amp;pack=b2783ef71dca4ab9">A790</a></td><td>防門建牙吹角【防】門喧三十登壇衆所尊家散萬</td>
+                <td>|</td><td>戟</td>
+                <td><a href="hj-060/通用P0/原图/p26-c01.png">26 页 1 栏</a></td></tr></table></div></details><p>题头与展开的字形写法不同，按本处内容相通处理。　<a href="hj-060/通用P1/逐条核验.html#case=A035&amp;pack=b2783ef71dca4ab9">A035</a>、<a href="hj-060/通用P1/逐条核验.html#case=A051&amp;pack=b2783ef71dca4ab9">A051</a>、<a href="hj-060/通用P1/逐条核验.html#case=A195&amp;pack=b2783ef71dca4ab9">A195</a>、<a href="hj-060/通用P1/逐条核验.html#case=A390&amp;pack=b2783ef71dca4ab9">A390</a>、<a href="hj-060/通用P1/逐条核验.html#case=A391&amp;pack=b2783ef71dca4ab9">A391</a>、<a href="hj-060/通用P1/逐条核验.html#case=A549&amp;pack=b2783ef71dca4ab9">A549</a></p><p>三事佩紱与三事佩綬的末字待核。　<a href="hj-060/通用P1/逐条核验.html#case=A104&amp;pack=b2783ef71dca4ab9">A104</a></p><p>按题头戟架或戟門补戟有据，点校稿为防。　<a href="hj-060/通用P1/逐条核验.html#case=A607&amp;pack=b2783ef71dca4ab9">A607</a>、<a href="hj-060/通用P1/逐条核验.html#case=A790&amp;pack=b2783ef71dca4ab9">A790</a></p><p>同上两字疑为小注漏识，仍扣分。　<a href="hj-060/通用P1/逐条核验.html#case=A685&amp;pack=b2783ef71dca4ab9">A685</a>、<a href="hj-060/通用P1/逐条核验.html#case=A686&amp;pack=b2783ef71dca4ab9">A686</a></p><details ><summary>差异消失 · 91 位</summary><div class="wide"><table><tr><th>P0 编号</th><th>P1 编号</th><th>点校稿</th><th>P0</th><th>P1</th><th>影印</th></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A035&amp;pack=230686f732caaee8">A035</a></td><td>—</td><td>章齊王儉拜儀同三司章曰班【同】兖章</td>
+                <td>∅</td><td>同</td>
+                <td><a href="hj-060/通用P0/原图/p02-c03.png">2 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A037&amp;pack=230686f732caaee8">A037</a></td><td>—</td><td>王儉拜儀同三司章曰班同兖【章】</td>
+                <td>|</td><td>章</td>
+                <td><a href="hj-060/通用P0/原图/p02-c03.png">2 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A039&amp;pack=230686f732caaee8">A039</a></td><td>—</td><td>王公隋煬帝同漢魏之制其位【次】王公</td>
+                <td>∅</td><td>次</td>
+                <td><a href="hj-060/通用P0/原图/p02-c03.png">2 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A040&amp;pack=230686f732caaee8">A040</a></td><td>—</td><td>公隋煬帝同漢魏之制其位次【王】公</td>
+                <td>∅</td><td>王</td>
+                <td><a href="hj-060/通用P0/原图/p02-c03.png">2 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A041&amp;pack=230686f732caaee8">A041</a></td><td>—</td><td>隋煬帝同漢魏之制其位次王【公】</td>
+                <td>∅</td><td>公</td>
+                <td><a href="hj-060/通用P0/原图/p02-c03.png">2 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A042&amp;pack=230686f732caaee8">A042</a></td><td>—</td><td>為王儀同瑩初讓表云可以妄【參】鉉席靦貌槐庭</td>
+                <td>∅</td><td>參</td>
+                <td><a href="hj-060/通用P0/原图/p02-c04.png">2 页 4 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A043&amp;pack=230686f732caaee8">A043</a></td><td>—</td><td>王儀同瑩初讓表云可以妄參【鉉】席靦貌槐庭</td>
+                <td>∅</td><td>鉉</td>
+                <td><a href="hj-060/通用P0/原图/p02-c04.png">2 页 4 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A044&amp;pack=230686f732caaee8">A044</a></td><td>—</td><td>儀同瑩初讓表云可以妄參鉉【席】靦貌槐庭</td>
+                <td>|</td><td>席</td>
+                <td><a href="hj-060/通用P0/原图/p02-c04.png">2 页 4 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A045&amp;pack=230686f732caaee8">A045</a></td><td>—</td><td>亞槐庭宜進秩於八命儀【亞】槐庭常衮制</td>
+                <td>∅</td><td>亞</td>
+                <td><a href="hj-060/通用P0/原图/p02-c04.png">2 页 4 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A046&amp;pack=230686f732caaee8">A046</a></td><td>—</td><td>亞槐庭宜進秩於八命儀亞【槐】庭常衮制</td>
+                <td>∅</td><td>槐</td>
+                <td><a href="hj-060/通用P0/原图/p02-c04.png">2 页 4 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A047&amp;pack=230686f732caaee8">A047</a></td><td>—</td><td>亞槐庭宜進秩於八命儀亞槐【庭】常衮制</td>
+                <td>|</td><td>庭</td>
+                <td><a href="hj-060/通用P0/原图/p02-c04.png">2 页 4 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A062&amp;pack=230686f732caaee8">A062</a></td><td>—</td><td>秩比三台禮隆八命秩比【三】台常衮加杜冕儀同制</td>
+                <td>∅</td><td>三</td>
+                <td><a href="hj-060/通用P0/原图/p02-c08.png">2 页 8 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A064&amp;pack=230686f732caaee8">A064</a></td><td>—</td><td>秩視三公【秩】視三公南窻記</td>
+                <td>∅</td><td>秩</td>
+                <td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A065&amp;pack=230686f732caaee8">A065</a></td><td>—</td><td>秩視三公秩【視】三公南窻記</td>
+                <td>∅</td><td>視</td>
+                <td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A066&amp;pack=230686f732caaee8">A066</a></td><td>—</td><td>秩視三公秩視三【公】南窻記</td>
+                <td>臺</td><td>公</td>
+                <td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A067&amp;pack=230686f732caaee8">A067</a></td><td>—</td><td>心飛丹掖神夢紫霄【心】飛丹掖品同儀比媿鉉莫殊梁</td>
+                <td>∅</td><td>心</td>
+                <td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A068&amp;pack=230686f732caaee8">A068</a></td><td>—</td><td>心飛丹掖神夢紫霄心【飛】丹掖品同儀比媿鉉莫殊梁王</td>
+                <td>∅</td><td>飛</td>
+                <td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A069&amp;pack=230686f732caaee8">A069</a></td><td>—</td><td>心飛丹掖神夢紫霄心飛【丹】掖品同儀比媿鉉莫殊梁王僧</td>
+                <td>|</td><td>丹</td>
+                <td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A070&amp;pack=230686f732caaee8">A070</a></td><td>—</td><td>心飛丹掖神夢紫霄心飛丹【掖】品同儀比媿鉉莫殊梁王僧儒</td>
+                <td>|</td><td>掖</td>
+                <td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A080&amp;pack=230686f732caaee8">A080</a></td><td>—</td><td>吾武陵王拜儀同章曰臣宅慶【紫】霄聫休皇極</td>
+                <td>|</td><td>紫</td>
+                <td><a href="hj-060/通用P0/原图/p02-c13.png">2 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A081&amp;pack=230686f732caaee8">A081</a></td><td>—</td><td>武陵王拜儀同章曰臣宅慶紫【霄】聫休皇極</td>
+                <td>|</td><td>霄</td>
+                <td><a href="hj-060/通用P0/原图/p02-c13.png">2 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A125&amp;pack=230686f732caaee8">A125</a></td><td>—</td><td>信用巍巍特進仍踐其位赫赫【三】事躬佩其紱曷日太平</td>
+                <td>|</td><td>三</td>
+                <td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A126&amp;pack=230686f732caaee8">A126</a></td><td>—</td><td>用巍巍特進仍踐其位赫赫三【事】躬佩其紱曷日太平</td>
+                <td>|</td><td>事</td>
+                <td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A127&amp;pack=230686f732caaee8">A127</a></td><td>—</td><td>巍特進仍踐其位赫赫三事躬【佩】其紱曷日太平</td>
+                <td>|</td><td>佩</td>
+                <td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A129&amp;pack=230686f732caaee8">A129</a></td><td>—</td><td>二品崇階【二】品崇階徐騎省集謝匡防除特</td>
+                <td>∅</td><td>二</td>
+                <td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A130&amp;pack=230686f732caaee8">A130</a></td><td>—</td><td>二品崇階二【品】崇階徐騎省集謝匡防除特進</td>
+                <td>|</td><td>品</td>
+                <td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A131&amp;pack=230686f732caaee8">A131</a></td><td>—</td><td>二品崇階二品【崇】階徐騎省集謝匡防除特進制</td>
+                <td>|</td><td>崇</td>
+                <td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A132&amp;pack=230686f732caaee8">A132</a></td><td>—</td><td>二品崇階二品崇【階】徐騎省集謝匡防除特進制</td>
+                <td>|</td><td>階</td>
+                <td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A201&amp;pack=230686f732caaee8">A201</a></td><td>—</td><td>尊與相等景帝三年復置太尉【尊】與丞相等又漢書上欲用田蚡</td>
+                <td>|</td><td>尊</td>
+                <td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A202&amp;pack=230686f732caaee8">A202</a></td><td>—</td><td>與相等景帝三年復置太尉尊【與】丞相等又漢書上欲用田蚡為</td>
+                <td>|</td><td>與</td>
+                <td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A203&amp;pack=230686f732caaee8">A203</a></td><td>—</td><td>等景帝三年復置太尉尊與丞【相】等又漢書上欲用田蚡為丞相</td>
+                <td>|</td><td>相</td>
+                <td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A204&amp;pack=230686f732caaee8">A204</a></td><td>—</td><td>景帝三年復置太尉尊與丞相【等】又漢書上欲用田蚡為丞相籍</td>
+                <td>|</td><td>等</td>
+                <td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A206&amp;pack=230686f732caaee8">A206</a></td><td>—</td><td>籍福説蚡云云將軍必為太尉【尊】與丞相等</td>
+                <td>|</td><td>尊</td>
+                <td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A207&amp;pack=230686f732caaee8">A207</a></td><td>—</td><td>福説蚡云云將軍必為太尉尊【與】丞相等</td>
+                <td>|</td><td>與</td>
+                <td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A208&amp;pack=230686f732caaee8">A208</a></td><td>—</td><td>蚡云云將軍必為太尉尊與丞【相】等</td>
+                <td>|</td><td>相</td>
+                <td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A209&amp;pack=230686f732caaee8">A209</a></td><td>—</td><td>云云將軍必為太尉尊與丞相【等】</td>
+                <td>|</td><td>等</td>
+                <td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A226&amp;pack=230686f732caaee8">A226</a></td><td>—</td><td>秦王兼為唐武徳初【秦】王兼之永徽中無忌兼之六典</td>
+                <td>|</td><td>秦</td>
+                <td><a href="hj-060/通用P0/原图/p07-c07.png">7 页 7 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A227&amp;pack=230686f732caaee8">A227</a></td><td>—</td><td>秦王兼為唐武徳初秦【王】兼之永徽中無忌兼之六典注</td>
+                <td>|</td><td>王</td>
+                <td><a href="hj-060/通用P0/原图/p07-c07.png">7 页 7 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A228&amp;pack=230686f732caaee8">A228</a></td><td>—</td><td>秦王兼為唐武徳初秦王【兼】之永徽中無忌兼之六典注</td>
+                <td>|</td><td>兼</td>
+                <td><a href="hj-060/通用P0/原图/p07-c07.png">7 页 7 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A230&amp;pack=230686f732caaee8">A230</a></td><td>—</td><td>宣宗髪淅【宣】宗即位李徳裕奉冊大極殿帝</td>
+                <td>|</td><td>宣</td>
+                <td><a href="hj-060/通用P0/原图/p07-c07.png">7 页 7 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A231&amp;pack=230686f732caaee8">A231</a></td><td>—</td><td>宣宗髪淅宣【宗】即位李徳裕奉冊大極殿帝退</td>
+                <td>|</td><td>宗</td>
+                <td><a href="hj-060/通用P0/原图/p07-c07.png">7 页 7 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A237&amp;pack=230686f732caaee8">A237</a></td><td>—</td><td>我者非太尉耶毎觀我毛髪洒【淅】即日罷為檢校司徒荆南節度</td>
+                <td>|</td><td>淅</td>
+                <td><a href="hj-060/通用P0/原图/p07-c08.png">7 页 8 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A322&amp;pack=230686f732caaee8">A322</a></td><td>—</td><td>疇爵邑【疇】其爵邑注疇者算邑不復减也</td>
+                <td>|</td><td>疇</td>
+                <td><a href="hj-060/通用P0/原图/p12-c02.png">12 页 2 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A323&amp;pack=230686f732caaee8">A323</a></td><td>—</td><td>疇爵邑疇其【爵】邑注疇者算邑不復减也並同</td>
+                <td>|</td><td>爵</td>
+                <td><a href="hj-060/通用P0/原图/p12-c02.png">12 页 2 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A324&amp;pack=230686f732caaee8">A324</a></td><td>—</td><td>疇爵邑疇其爵【邑】注疇者算邑不復减也並同上</td>
+                <td>|</td><td>邑</td>
+                <td><a href="hj-060/通用P0/原图/p12-c02.png">12 页 2 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A327&amp;pack=230686f732caaee8">A327</a></td><td>—</td><td>君履昔五侯九伯以夾輔周室【賜】我先君履注所踐履之界也左</td>
+                <td>|</td><td>賜</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A328&amp;pack=230686f732caaee8">A328</a></td><td>—</td><td>昔五侯九伯以夾輔周室賜我【先】君履注所踐履之界也左傳</td>
+                <td>|</td><td>先</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A329&amp;pack=230686f732caaee8">A329</a></td><td>—</td><td>五侯九伯以夾輔周室賜我先【君】履注所踐履之界也左傳</td>
+                <td>|</td><td>君</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A330&amp;pack=230686f732caaee8">A330</a></td><td>—</td><td>侯九伯以夾輔周室賜我先君【履】注所踐履之界也左傳</td>
+                <td>|</td><td>履</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A331&amp;pack=230686f732caaee8">A331</a></td><td>—</td><td>周室賜我先君履注所踐履之【界】也左傳</td>
+                <td>∅</td><td>界</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A332&amp;pack=230686f732caaee8">A332</a></td><td>—</td><td>室賜我先君履注所踐履之界【也】左傳</td>
+                <td>∅</td><td>也</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A333&amp;pack=230686f732caaee8">A333</a></td><td>—</td><td>賜我先君履注所踐履之界也【左】傳</td>
+                <td>|</td><td>左</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A334&amp;pack=230686f732caaee8">A334</a></td><td>—</td><td>我先君履注所踐履之界也左【傳】</td>
+                <td>|</td><td>傳</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A335&amp;pack=230686f732caaee8">A335</a></td><td>—</td><td>【免】為庶人漢康衡字稚圭為丞相</td>
+                <td>∅</td><td>免</td>
+                <td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A445&amp;pack=230686f732caaee8">A445</a></td><td>—</td><td>收長安郭子儀收【長】安李晟收長安秋毫無所犯</td>
+                <td>|</td><td>長</td>
+                <td><a href="hj-060/通用P0/原图/p15-c05.png">15 页 5 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A446&amp;pack=230686f732caaee8">A446</a></td><td>—</td><td>收長安郭子儀收長【安】李晟收長安秋毫無所犯</td>
+                <td>|</td><td>安</td>
+                <td><a href="hj-060/通用P0/原图/p15-c05.png">15 页 5 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A448&amp;pack=230686f732caaee8">A448</a></td><td>—</td><td>收長安郭子儀收長安李晟收【長】安秋毫無所犯</td>
+                <td>|</td><td>長</td>
+                <td><a href="hj-060/通用P0/原图/p15-c05.png">15 页 5 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A449&amp;pack=230686f732caaee8">A449</a></td><td>—</td><td>長安郭子儀收長安李晟收長【安】秋毫無所犯</td>
+                <td>|</td><td>安</td>
+                <td><a href="hj-060/通用P0/原图/p15-c05.png">15 页 5 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A469&amp;pack=230686f732caaee8">A469</a></td><td>—</td><td>大亂後人亦厭禍暠謹奉職頗【∅】有治名</td>
+                <td>|</td><td>∅</td>
+                <td><a href="hj-060/通用P0/原图/p15-c13.png">15 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A470&amp;pack=230686f732caaee8">A470</a></td><td>—</td><td>大亂後人亦厭禍暠謹奉職頗【有】治名</td>
+                <td>|</td><td>有</td>
+                <td><a href="hj-060/通用P0/原图/p15-c13.png">15 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A471&amp;pack=230686f732caaee8">A471</a></td><td>—</td><td>亂後人亦厭禍暠謹奉職頗有【治】名</td>
+                <td>|</td><td>治</td>
+                <td><a href="hj-060/通用P0/原图/p15-c13.png">15 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A472&amp;pack=230686f732caaee8">A472</a></td><td>—</td><td>後人亦厭禍暠謹奉職頗有治【名】</td>
+                <td>|</td><td>名</td>
+                <td><a href="hj-060/通用P0/原图/p15-c13.png">15 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A611&amp;pack=230686f732caaee8">A611</a></td><td>—</td><td>州武在蜀頗放肆用度無藝或【一】言之悅賞五百萬蜀雖富饒而</td>
+                <td>∅</td><td>一</td>
+                <td><a href="hj-060/通用P0/原图/p19-c01.png">19 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A612&amp;pack=230686f732caaee8">A612</a></td><td>—</td><td>武在蜀頗放肆用度無藝或一【言】之悅賞五百萬蜀雖富饒而峻</td>
+                <td>|</td><td>言</td>
+                <td><a href="hj-060/通用P0/原图/p19-c01.png">19 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A614&amp;pack=230686f732caaee8">A614</a></td><td>—</td><td>頗放肆用度無藝或一言之悅【賞】五百萬蜀雖富饒而峻掊亟斂</td>
+                <td>|</td><td>賞</td>
+                <td><a href="hj-060/通用P0/原图/p19-c01.png">19 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A642&amp;pack=230686f732caaee8">A642</a></td><td>—</td><td>輒與罪也監軍表于帝帝以悰【有】大臣體乃詔罷進妓</td>
+                <td>∅</td><td>有</td>
+                <td><a href="hj-060/通用P0/原图/p19-c09.png">19 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A643&amp;pack=230686f732caaee8">A643</a></td><td>—</td><td>與罪也監軍表于帝帝以悰有【大】臣體乃詔罷進妓</td>
+                <td>∅</td><td>大</td>
+                <td><a href="hj-060/通用P0/原图/p19-c09.png">19 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A644&amp;pack=230686f732caaee8">A644</a></td><td>—</td><td>罪也監軍表于帝帝以悰有大【臣】體乃詔罷進妓</td>
+                <td>∅</td><td>臣</td>
+                <td><a href="hj-060/通用P0/原图/p19-c09.png">19 页 9 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A675&amp;pack=230686f732caaee8">A675</a></td><td>—</td><td>度使初仲郢為諫議後毎遷必【烏】集升平第庭樹防架皆滿五日</td>
+                <td>展</td><td>烏</td>
+                <td><a href="hj-060/通用P0/原图/p20-c11.png">20 页 11 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A676&amp;pack=230686f732caaee8">A676</a></td><td>—</td><td>使初仲郢為諫議後毎遷必烏【集】升平第庭樹防架皆滿五日乃</td>
+                <td>反</td><td>集</td>
+                <td><a href="hj-060/通用P0/原图/p20-c11.png">20 页 11 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A678&amp;pack=230686f732caaee8">A678</a></td><td>—</td><td>後毎遷必烏集升平第庭樹防【架】皆滿五日乃散由是不復集卒</td>
+                <td>集</td><td>架</td>
+                <td><a href="hj-060/通用P0/原图/p20-c11.png">20 页 11 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A680&amp;pack=230686f732caaee8">A680</a></td><td>—</td><td>節度使入辭帝曰卿自便而逺【我】非我去卿</td>
+                <td>∅</td><td>我</td>
+                <td><a href="hj-060/通用P0/原图/p20-c12.png">20 页 12 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A681&amp;pack=230686f732caaee8">A681</a></td><td>—</td><td>度使入辭帝曰卿自便而逺我【非】我去卿</td>
+                <td>∅</td><td>非</td>
+                <td><a href="hj-060/通用P0/原图/p20-c12.png">20 页 12 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A682&amp;pack=230686f732caaee8">A682</a></td><td>—</td><td>入辭帝曰卿自便而逺我非我【去】卿</td>
+                <td>戟</td><td>去</td>
+                <td><a href="hj-060/通用P0/原图/p20-c13.png">20 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A683&amp;pack=230686f732caaee8">A683</a></td><td>—</td><td>辭帝曰卿自便而逺我非我去【卿】</td>
+                <td>架</td><td>卿</td>
+                <td><a href="hj-060/通用P0/原图/p20-c13.png">20 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A718&amp;pack=230686f732caaee8">A718</a></td><td>—</td><td>十領節麾唐李聴晟之子【十】領節麾</td>
+                <td>∅</td><td>十</td>
+                <td><a href="hj-060/通用P0/原图/p21-c13.png">21 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A719&amp;pack=230686f732caaee8">A719</a></td><td>—</td><td>十領節麾唐李聴晟之子十【領】節麾</td>
+                <td>|</td><td>領</td>
+                <td><a href="hj-060/通用P0/原图/p21-c13.png">21 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A720&amp;pack=230686f732caaee8">A720</a></td><td>—</td><td>十領節麾唐李聴晟之子十領【節】麾</td>
+                <td>|</td><td>節</td>
+                <td><a href="hj-060/通用P0/原图/p21-c13.png">21 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A721&amp;pack=230686f732caaee8">A721</a></td><td>—</td><td>領節麾唐李聴晟之子十領節【麾】</td>
+                <td>|</td><td>麾</td>
+                <td><a href="hj-060/通用P0/原图/p21-c13.png">21 页 13 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A764&amp;pack=230686f732caaee8">A764</a></td><td>—</td><td>立方邵之勲偶唐虞之代【立】方邵之勲同上</td>
+                <td>∅</td><td>立</td>
+                <td><a href="hj-060/通用P0/原图/p23-c01.png">23 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A765&amp;pack=230686f732caaee8">A765</a></td><td>—</td><td>立方邵之勲偶唐虞之代立【方】邵之勲同上</td>
+                <td>∅</td><td>方</td>
+                <td><a href="hj-060/通用P0/原图/p23-c01.png">23 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A766&amp;pack=230686f732caaee8">A766</a></td><td>—</td><td>立方邵之勲偶唐虞之代立方【邵】之勲同上</td>
+                <td>∅</td><td>邵</td>
+                <td><a href="hj-060/通用P0/原图/p23-c01.png">23 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A767&amp;pack=230686f732caaee8">A767</a></td><td>—</td><td>方邵之勲偶唐虞之代立方邵【之】勲同上</td>
+                <td>|</td><td>之</td>
+                <td><a href="hj-060/通用P0/原图/p23-c01.png">23 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A768&amp;pack=230686f732caaee8">A768</a></td><td>—</td><td>邵之勲偶唐虞之代立方邵之【勲】同上</td>
+                <td>|</td><td>勲</td>
+                <td><a href="hj-060/通用P0/原图/p23-c01.png">23 页 1 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A802&amp;pack=230686f732caaee8">A802</a></td><td>—</td><td>許州觀察印以問宰相王旦曰【節】度軍州三印兵仗則節度判官</td>
+                <td>∅</td><td>節</td>
+                <td><a href="hj-060/通用P0/原图/p23-c12.png">23 页 12 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A803&amp;pack=230686f732caaee8">A803</a></td><td>—</td><td>州觀察印以問宰相王旦曰節【度】軍州三印兵仗則節度判官掌</td>
+                <td>∅</td><td>度</td>
+                <td><a href="hj-060/通用P0/原图/p23-c12.png">23 页 12 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A804&amp;pack=230686f732caaee8">A804</a></td><td>—</td><td>觀察印以問宰相王旦曰節度【軍】州三印兵仗則節度判官掌書</td>
+                <td>∅</td><td>軍</td>
+                <td><a href="hj-060/通用P0/原图/p23-c12.png">23 页 12 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A805&amp;pack=230686f732caaee8">A805</a></td><td>—</td><td>察印以問宰相王旦曰節度軍【州】三印兵仗則節度判官掌書記</td>
+                <td>∅</td><td>州</td>
+                <td><a href="hj-060/通用P0/原图/p23-c12.png">23 页 12 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A806&amp;pack=230686f732caaee8">A806</a></td><td>—</td><td>印以問宰相王旦曰節度軍州【三】印兵仗則節度判官掌書記推</td>
+                <td>∅</td><td>三</td>
+                <td><a href="hj-060/通用P0/原图/p23-c12.png">23 页 12 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A807&amp;pack=230686f732caaee8">A807</a></td><td>—</td><td>以問宰相王旦曰節度軍州三【印】兵仗則節度判官掌書記推官</td>
+                <td>∅</td><td>印</td>
+                <td><a href="hj-060/通用P0/原图/p23-c12.png">23 页 12 栏</a></td></tr><tr><td><a href="hj-060/通用P0/逐条核验.html#case=A881&amp;pack=230686f732caaee8">A881</a></td><td>—</td><td>防門建牙吹角防【門】喧三十登壇衆所尊家散萬金</td>
+                <td>|</td><td>門</td>
+                <td><a href="hj-060/通用P0/原图/p26-c01.png">26 页 1 栏</a></td></tr></table></div></details><h3>逐组调整依据</h3><div class="wide"><table class="edits"><tr><th>P1 字位</th><th>影印</th><th>P1 上下文</th><th>P0</th><th>P1</th><th>依据</th></tr><tr><td>622</td><td><a href="hj-060/通用P0/原图/p02-c03.png">2 页 3 栏</a></td><td>儉拜儀同三司章曰班【同兗章】次王公隋煬帝同漢</td>
+            <td>|</td><td>同兗章</td><td>按影印划数校正整组 · 同兗章</td></tr><tr><td>637</td><td><a href="hj-060/通用P0/原图/p02-c03.png">2 页 3 栏</a></td><td>隋煬帝同漢魏之制位【次王公】參鉉席梁王筠為王</td>
+            <td>∅</td><td>次王公</td><td>原图连续竖划与多版断行补整组 · 次王公</td></tr><tr><td>658</td><td><a href="hj-060/通用P0/原图/p02-c04.png">2 页 4 栏</a></td><td>同瑩初讓表云可以妄【參鉉席】靦貌槐庭亞槐庭宜</td>
+            <td>|</td><td>參鉉席</td><td>按影印划数校正整组 · 參鉉席</td></tr><tr><td>675</td><td><a href="hj-060/通用P0/原图/p02-c04.png">2 页 4 栏</a></td><td>槐庭宜進秩於八命儀【亞槐庭】常衮制以勲授隋何</td>
+            <td>|</td><td>亞槐庭</td><td>按影印划数校正整组 · 亞槐庭</td></tr><tr><td>815</td><td><a href="hj-060/通用P0/原图/p02-c08.png">2 页 8 栏</a></td><td>紀秩比三臺禮隆八命【秩比三臺】常衮加杜冕儀同制</td>
+            <td>秩比</td><td>秩比三臺</td><td>按影印划数校正整组 · 秩比三臺</td></tr><tr><td>831</td><td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td><td>杜冕儀同制秩視三公【秩視三公】南窻記心飛丹掖神</td>
+            <td>三臺</td><td>秩視三公</td><td>按影印划数校正整组 · 秩視三公</td></tr><tr><td>846</td><td><a href="hj-060/通用P0/原图/p02-c09.png">2 页 9 栏</a></td><td>記心飛丹掖神夢紫霄【心飛丹掖】品同儀比媿鉉莫殊</td>
+            <td>||</td><td>心飛丹掖</td><td>按影印划数校正整组 · 心飛丹掖</td></tr><tr><td>1011</td><td><a href="hj-060/通用P0/原图/p02-c13.png">2 页 13 栏</a></td><td>王拜儀同章曰臣宅慶【紫霄】聮休皇極榮優文品</td>
+            <td>||</td><td>紫霄</td><td>题头后半已见于下文 · 紫霄皇極</td></tr><tr><td>1865</td><td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td><td>巍特進仍踐其位赫赫【三事】躬佩其綬曷日太平</td>
+            <td>||</td><td>三事</td><td>分组按同一题头顺次取字 · 三事佩綬</td></tr><tr><td>1868</td><td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td><td>仍踐其位赫赫三事躬【佩】其綬曷日太平二品</td>
+            <td>|</td><td>佩</td><td>分组按同一题头顺次取字 · 三事佩綬</td></tr><tr><td>1870</td><td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td><td>其位赫赫三事躬佩其【綬】曷日太平二品崇階</td>
+            <td>|</td><td>綬</td><td>分组按同一题头顺次取字 · 三事佩綬</td></tr><tr><td>1879</td><td><a href="hj-060/通用P0/原图/p04-c09.png">4 页 9 栏</a></td><td>綬曷日太平二品崇階【二品崇階】徐騎省集謝匡䇿除</td>
+            <td>|||</td><td>二品崇階</td><td>双栏读数同题，紧邻整组省写 · 二品崇階</td></tr><tr><td>3039</td><td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td><td>等景帝三年復置太尉【尊與】丞相等又漢書上欲</td>
+            <td>||</td><td>尊與</td><td>分组按同一题头顺次取字 · 尊與相等</td></tr><tr><td>3042</td><td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td><td>三年復置太尉尊與丞【相等】又漢書上欲用田蚡</td>
+            <td>||</td><td>相等</td><td>分组按同一题头顺次取字 · 尊與相等</td></tr><tr><td>3067</td><td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td><td>蚡云云將軍必為太尉【尊與】丞相等每朝自卑第</td>
+            <td>||</td><td>尊與</td><td>分组按同一题头顺次取字 · 尊與相等</td></tr><tr><td>3070</td><td><a href="hj-060/通用P0/原图/p06-c13.png">6 页 13 栏</a></td><td>將軍必為太尉尊與丞【相等】每朝自卑第五倫為</td>
+            <td>||</td><td>相等</td><td>分组按同一题头顺次取字 · 尊與相等</td></tr><tr><td>3340</td><td><a href="hj-060/通用P0/原图/p07-c07.png">7 页 7 栏</a></td><td>事秦王兼為唐武德初【秦王兼】之永徽中無忌兼之</td>
+            <td>|||</td><td>秦王兼</td><td>按实见划数保留下文代词 · 秦王兼為</td></tr><tr><td>3358</td><td><a href="hj-060/通用P0/原图/p07-c07.png">7 页 7 栏</a></td><td>兼之六典注宣宗髮淅【宣宗】即位李德裕奉冊太</td>
+            <td>||</td><td>宣宗</td><td>紧邻题头分次展开，防止重复取首字 · 宣宗髮淅</td></tr><tr><td>3387</td><td><a href="hj-060/通用P0/原图/p07-c08.png">7 页 8 栏</a></td><td>者非太尉耶每觀我毛【髮】洒淅即日罷為檢校</td>
+            <td>|</td><td>髮</td><td>紧邻题头分次展开，防止重复取首字 · 宣宗髮淅</td></tr><tr><td>3389</td><td><a href="hj-060/通用P0/原图/p07-c08.png">7 页 8 栏</a></td><td>太尉耶每觀我毛髮洒【淅】即日罷為檢校司徒</td>
+            <td>|</td><td>淅</td><td>紧邻题头分次展开，防止重复取首字 · 宣宗髮淅</td></tr><tr><td>5659</td><td><a href="hj-060/通用P0/原图/p12-c02.png">12 页 2 栏</a></td><td>車服命之車服疇爵邑【疇】其爵邑注疇者筭邑</td>
+            <td>|</td><td>疇</td><td>分组按同一题头顺次取字 · 疇爵邑</td></tr><tr><td>5661</td><td><a href="hj-060/通用P0/原图/p12-c02.png">12 页 2 栏</a></td><td>命之車服疇爵邑疇其【爵邑】注疇者筭邑不復減</td>
+            <td>||</td><td>爵邑</td><td>分组按同一题头顺次取字 · 疇爵邑</td></tr><tr><td>5689</td><td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td><td>五侯九伯以夾輔周室【賜】我先君履注所踐履</td>
+            <td>|</td><td>賜</td><td>分组按同一题头顺次取字 · 賜先君履</td></tr><tr><td>5691</td><td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td><td>九伯以夾輔周室賜我【先君履】注所踐履之界也左</td>
+            <td>|||</td><td>先君履</td><td>分组按同一题头顺次取字 · 賜先君履</td></tr><tr><td>5699</td><td><a href="hj-060/通用P0/原图/p12-c03.png">12 页 3 栏</a></td><td>我先君履注所踐履之【界也左傳免】為庶人漢康衡字稚</td>
+            <td>||</td><td>界也左傳免</td><td>三份读数与下一大字互证，原处为实字</td></tr><tr><td>7469</td><td><a href="hj-060/通用P0/原图/p15-c05.png">15 页 5 栏</a></td><td>以為榮収長安郭子儀【収長安】李晟収長安秋毫無</td>
+            <td>|||</td><td>収長安</td><td>按影印划数校正整组 · 収長安</td></tr><tr><td>7474</td><td><a href="hj-060/通用P0/原图/p15-c05.png">15 页 5 栏</a></td><td>安郭子儀収長安李晟【収長安】秋毫無所犯入蔡州</td>
+            <td>||</td><td>収長安</td><td>按影印划数校正整组 · 収長安</td></tr><tr><td>7761</td><td><a href="hj-060/通用P0/原图/p15-c13.png">15 页 13 栏</a></td><td>人亦厭禍暠謹奉職頗【有治名】商賈饒徐申進嶺南</td>
+            <td>||||</td><td>有治名</td><td>前栏末与后栏首同组，前后题头均已定位 · 有治名</td></tr><tr><td>9516</td><td><a href="hj-060/通用P0/原图/p19-c01.png">19 页 1 栏</a></td><td>蜀頗放津用度無藝或【一言】之恱賞至百力蜀雖</td>
+            <td>|</td><td>一言</td><td>分组按同一题头顺次取字 · 一言恱賞</td></tr><tr><td>9519</td><td><a href="hj-060/通用P0/原图/p19-c01.png">19 页 1 栏</a></td><td>津用度無藝或一言之【恱賞】至百力蜀雖富饒而</td>
+            <td>||</td><td>恱賞</td><td>分组按同一题头顺次取字 · 一言恱賞</td></tr><tr><td>9846</td><td><a href="hj-060/通用P0/原图/p19-c09.png">19 页 9 栏</a></td><td>也監軍表于帝帝以悰【有大臣體】乃詔罷進妓極一時</td>
+            <td>體</td><td>有大臣體</td><td>按影印划数校正整组 · 有大臣體</td></tr><tr><td>10540</td><td><a href="hj-060/通用P0/原图/p20-c11.png">20 页 11 栏</a></td><td>仲郢為諫議後每遷必【烏集】升平第庭樹戟架皆</td>
+            <td>展反</td><td>烏集</td><td>分组按同一题头顺次取字 · 烏集戟架</td></tr><tr><td>10547</td><td><a href="hj-060/通用P0/原图/p20-c11.png">20 页 11 栏</a></td><td>遷必烏集升平第庭樹【戟架】皆滿五日乃散由是</td>
+            <td>烏集</td><td>戟架</td><td>分组按同一题头顺次取字 · 烏集戟架</td></tr><tr><td>10586</td><td><a href="hj-060/通用P0/原图/p20-c13.png">20 页 13 栏</a></td><td>帝曰曰卿自便而逺我【非我去卿】使民自便劉瑑進宣</td>
+            <td>戟架</td><td>非我去卿</td><td>按影印划数校正整组 · 非我去卿</td></tr><tr><td>11138</td><td><a href="hj-060/通用P0/原图/p21-c13.png">21 页 13 栏</a></td><td>領節麾唐李聽晟之子【十領節麾】俱授弓鉞公子公武</td>
+            <td>|||</td><td>十領節麾</td><td>两版题头与读数互证 · 十領節麾</td></tr><tr><td>11727</td><td><a href="hj-060/通用P0/原图/p23-c01.png">23 页 1 栏</a></td><td>方邵之勲偶唐虞之代【立方邵之勲】賦朝天獻壽詩張建</td>
+            <td>||||</td><td>立方邵之勲</td><td>两版题头与读数互证 · 立方邵之勲</td></tr><tr><td>12150</td><td><a href="hj-060/通用P0/原图/p23-c12.png">23 页 12 栏</a></td><td>察印以問宰相王旦曰【節度軍州三印】兵仗則節度判官掌</td>
+            <td>∅</td><td>節度軍州三印</td><td>原图连续竖划与多版断行补整组 · 節度軍州三印</td></tr><tr><td>13503</td><td><a href="hj-060/通用P0/原图/p26-c01.png">26 页 1 栏</a></td><td>驅紅斾戟門建牙吹角【戟門】喧三十登壇衆所尊</td>
+            <td>||</td><td>戟門</td><td>分行题头与实刻行末、两道竖划互证 · 戟門</td></tr></table></div></section></main></html>

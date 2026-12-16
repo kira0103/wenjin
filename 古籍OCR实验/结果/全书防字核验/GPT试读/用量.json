@@ -1,0 +1,24 @@
+{
+  "开始周用量": 3.0,
+  "结束周用量": 3.0,
+  "有效样图": {
+    "input_tokens": 68910,
+    "cached_input_tokens": 66888,
+    "output_tokens": 538,
+    "total_tokens": 69448,
+    "uncached": 2022
+  },
+  "本轮截至记录点": {
+    "input_tokens": 915716,
+    "cached_input_tokens": 853221,
+    "output_tokens": 6032,
+    "total_tokens": 921748,
+    "uncached": 62495
+  },
+  "事件编号": [
+    10044,
+    10123,
+    10130,
+    10155
+  ]
+}
