@@ -1,0 +1,12 @@
+[
+  {
+    "id":"shenyi-front","k":"wj-035","page":10,"g":4798,"pdf":8,"pdfPage":255,"book":112,"bookPage":12,
+    "name":"深衣圖式","side":"正面","anchor":"黑履","next":"紫衫","entry":"深衣制度并圖",
+    "description":"两襟交叠，黑色衣缘自领口斜下，左下可见「續衽」「鉤邊」。"
+  },
+  {
+    "id":"shenyi-back","k":"wj-035","page":11,"g":4799,"pdf":8,"pdfPage":256,"book":112,"bookPage":13,
+    "name":"深衣圖式","side":"背面","anchor":"黑履","next":"紫衫","entry":"深衣制度并圖",
+    "description":"背缝居中，标有「背後縫上下」「一直如繩」。右下有墨迹。"
+  }
+]
